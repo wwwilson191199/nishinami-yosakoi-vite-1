@@ -189,20 +189,30 @@ export const GALLERY_ITEMS = [
     link: 'https://www.facebook.com/Nishinamiyosakoi'
   },
   ...FESTIVAL_GALLERY_ITEMS,
-  ...REPERTOIRE.map((dance) => ({
-    id: `era_${dance.id}`,
-    category: 'era',
-    badge: dance.eraTag,
-    title: dance.title,
-    subtitle: {
-      en: `${dance.year} · ${dance.subtitle.en}`,
-      vi: `${dance.year} · ${dance.subtitle.vi}`
-    },
-    description: dance.description,
-    image: dance.image,
-    images: dance.images && dance.images.length ? dance.images : [dance.image],
-    imgPos: dance.imgPos,
-    initialIndex: 0,
-    link: dance.link
-  }))
+  ...REPERTOIRE.flatMap((dance) => {
+    const imgs = dance.images && dance.images.length ? dance.images : [dance.image];
+    return imgs.map((imgSrc, idx) => ({
+      id: imgs.length > 1 ? `era_${dance.id}_${idx + 1}` : `era_${dance.id}`,
+      category: 'era',
+      badge: dance.eraTag,
+      title:
+        imgs.length > 1
+          ? {
+              en: `${dance.title.en} (${idx + 1}/${imgs.length})`,
+              vi: `${dance.title.vi} (${idx + 1}/${imgs.length})`
+            }
+          : dance.title,
+      subtitle: {
+        en: `${dance.year} · ${dance.subtitle.en}`,
+        vi: `${dance.year} · ${dance.subtitle.vi}`
+      },
+      description: dance.description,
+      image: imgSrc,
+      thumb: imgSrc,
+      images: imgs,
+      imgPos: dance.imgPos,
+      initialIndex: idx,
+      link: dance.link
+    }));
+  })
 ];

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Lora:ital,wght@0,600;0,700;1,600;1,700&family=Noto+Serif+JP:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,500;1,600&display=swap');
 
 /* ==========================================================================
    Nishinami Yosakoi (西波 よさこい チーム) — Consolidated Stylesheet (v19)
@@ -26,10 +26,7 @@
 
   --fd: 'Lora', Georgia, serif;
   --fb: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --fs-emblem: 'Cinzel', 'Playfair Display', 'Lora', Georgia, serif;
-  --fs-jp: 'Noto Serif JP', 'Cormorant Garamond', 'Lora', serif;
-  --fs-stylized: 'Playfair Display', 'Cormorant Garamond', 'Lora', Georgia, serif;
-  --fs-lyric: 'Cormorant Garamond', 'Playfair Display', 'Lora', Georgia, serif;
+  --f-jp: 'Lora', 'Hiragino Mincho ProN', 'Yu Mincho', 'MS PMincho', Georgia, serif;
 
   --nav: 72px;
   --r: 18px;
@@ -118,10 +115,11 @@ button, input, select, textarea {
 
 .st {
   font-family: var(--fd);
-  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-size: clamp(1.85rem, 3.5vw, 2.65rem);
   font-weight: 700;
-  line-height: 1.2;
-  margin: 0 0 0.8rem;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+  margin: 0 0 0.75rem;
 }
 
 .ss {
@@ -291,7 +289,6 @@ button, input, select, textarea {
 }
 
 /* Symmetric all-4-sides inner perimeter aura across image & feature cards */
-.gcard::after,
 .htl-card::after,
 .ecard::after,
 .ab-pillar::after {
@@ -305,7 +302,6 @@ button, input, select, textarea {
   transition: opacity var(--dur-contrast) var(--ease-contrast);
 }
 
-.gcard::after,
 .htl-card::after,
 .ab-pillar::after {
   box-shadow:
@@ -319,7 +315,6 @@ button, input, select, textarea {
     inset 0 0 32px rgba(245, 196, 81, 0.16);
 }
 
-.gcard:hover::after,
 .htl-card:hover::after,
 .ecard:hover::after,
 .ab-pillar:hover::after {
@@ -536,7 +531,9 @@ button, input, select, textarea {
 }
 
 .bj {
+  font-family: var(--f-jp);
   font-size: 0.66rem;
+  letter-spacing: 0.06em;
   color: var(--gold-l);
   display: block;
 }
@@ -1066,14 +1063,14 @@ button, input, select, textarea {
   filter: drop-shadow(0 2px 8px rgba(2, 8, 24, 0.65));
 }
 
-/* Larger Single-Color Team Wordmark */
+/* Larger Single-Color Team Wordmark (Unified Display Serif) */
 .htitle {
-  font-family: var(--fs-emblem);
-  font-size: clamp(2.45rem, 5.35vw, 4.42rem);
+  font-family: var(--fd);
+  font-size: clamp(2.4rem, 5.2vw, 4.25rem);
   font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: 0.085em;
-  margin: 0 0 0.3rem;
+  line-height: 1.08;
+  letter-spacing: 0.06em;
+  margin: 0 0 0.32rem;
   color: #ffffff;
   text-shadow:
     0 2px 4px rgba(2, 6, 22, 0.95),
@@ -1101,7 +1098,7 @@ button, input, select, textarea {
 
 .hsub {
   display: block;
-  font-family: var(--fs-jp);
+  font-family: var(--f-jp);
   font-weight: 600;
   font-size: clamp(0.94rem, 1.6vw, 1.18rem);
   letter-spacing: 0.24em;
@@ -1149,12 +1146,12 @@ button, input, select, textarea {
 }
 
 .hslogan-txt {
-  font-family: var(--fs-lyric);
+  font-family: var(--fd);
   font-style: italic;
-  font-weight: 700;
-  font-size: clamp(1.22rem, 2.3vw, 1.66rem);
-  letter-spacing: 0.045em;
-  line-height: 1.25;
+  font-weight: 600;
+  font-size: clamp(1.08rem, 1.95vw, 1.42rem);
+  letter-spacing: 0.03em;
+  line-height: 1.3;
   background: linear-gradient(
     180deg,
     #ffffff 0%,
@@ -1224,7 +1221,7 @@ button, input, select, textarea {
 }
 
 .hsv {
-  font-family: var(--fs-stylized);
+  font-family: var(--fd);
   font-size: clamp(1.28rem, 2.05vw, 1.72rem);
   font-weight: 700;
   line-height: 1.2;
@@ -1352,29 +1349,28 @@ button, input, select, textarea {
 }
 
 .ab-title {
-  font-family: var(--fs-stylized);
+  font-family: var(--fd);
   font-weight: 700;
-  font-style: italic;
-  letter-spacing: 0.02em;
-  font-size: clamp(2rem, 3.75vw, 3.05rem);
-  line-height: 1.16;
+  font-style: normal;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.95rem, 3.55vw, 2.8rem);
+  line-height: 1.18;
   color: #ffffff;
   margin: 0 0 0.35rem;
   text-shadow:
     0 3px 16px rgba(2, 6, 22, 0.96),
-    0 1px 3px rgba(2, 6, 22, 0.98),
-    0 0 28px rgba(245, 196, 81, 0.22);
+    0 1px 3px rgba(2, 6, 22, 0.98);
 }
 
 .ab-lead {
-  font-family: var(--fs-lyric);
-  font-weight: 600;
-  font-size: clamp(1.06rem, 1.65vw, 1.26rem);
-  line-height: 1.56;
-  letter-spacing: 0.015em;
-  color: #ffffff;
-  max-width: 760px;
-  margin: 0.25rem auto 0;
+  font-family: var(--fb);
+  font-weight: 500;
+  font-size: clamp(0.95rem, 1.48vw, 1.06rem);
+  line-height: 1.7;
+  letter-spacing: 0;
+  color: rgba(244, 249, 255, 0.95);
+  max-width: 740px;
+  margin: 0.3rem auto 0;
   text-shadow:
     0 2px 12px rgba(2, 6, 22, 0.98),
     0 1px 3px rgba(2, 6, 22, 0.98);
@@ -1431,12 +1427,12 @@ button, input, select, textarea {
 
 .ab-quote {
   margin: 0;
-  font-family: var(--fs-lyric);
+  font-family: var(--fd);
   font-style: italic;
-  font-weight: 700;
-  font-size: clamp(1.16rem, 1.85vw, 1.44rem);
-  line-height: 1.46;
-  letter-spacing: 0.015em;
+  font-weight: 600;
+  font-size: clamp(1.04rem, 1.55vw, 1.26rem);
+  line-height: 1.56;
+  letter-spacing: 0.005em;
   color: #ffffff;
   text-shadow:
     0 3px 16px rgba(2, 6, 22, 0.98),
@@ -1522,11 +1518,12 @@ button, input, select, textarea {
 }
 
 .ab-pillar h3 {
-  font-family: var(--fs-stylized);
-  font-style: italic;
+  font-family: var(--fd);
+  font-style: normal;
   font-weight: 700;
-  font-size: 1.06rem;
-  letter-spacing: 0.02em;
+  font-size: 1.02rem;
+  line-height: 1.28;
+  letter-spacing: 0;
   color: #ffffff;
   margin: 0 0 0.26rem;
   text-shadow: 0 2px 8px rgba(2, 6, 22, 0.9);
@@ -1541,7 +1538,7 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   8. Filter Chips, Gallery & Repertoire Sections
+   8. Filter Chips, Gallery Filmstrip Theater & Repertoire Sections
    ========================================================================== */
 .fbar {
   display: flex;
@@ -1588,8 +1585,21 @@ button, input, select, textarea {
   box-shadow: 0 4px 14px rgba(245, 196, 81, 0.25);
 }
 
-/* Gallery Grid & Masked Collapse */
-.gwrap,
+/* Shared Pill Tag Badge (used across Repertoire, Booking & Modal) */
+.gcat {
+  align-self: flex-start;
+  padding: 0.18rem 0.58rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(14, 165, 233, 0.34);
+  border: 1px solid rgba(147, 197, 253, 0.5);
+  color: #ffffff;
+  margin-bottom: 0.3rem;
+}
+
 .ewrap,
 .bk-side {
   position: relative;
@@ -1599,120 +1609,6 @@ button, input, select, textarea {
   margin-top: 1rem;
 }
 
-.gclip {
-  padding: 28px 42px 32px;
-  margin: -28px -42px 0;
-}
-
-.gclip.is-collapsed {
-  max-height: 422px;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000000 0%,
-    #000000 48%,
-    rgba(0, 0, 0, 0.88) 58%,
-    rgba(0, 0, 0, 0.68) 68%,
-    rgba(0, 0, 0, 0.42) 78%,
-    rgba(0, 0, 0, 0.18) 88%,
-    rgba(0, 0, 0, 0.04) 95%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000000 0%,
-    #000000 48%,
-    rgba(0, 0, 0, 0.88) 58%,
-    rgba(0, 0, 0, 0.68) 68%,
-    rgba(0, 0, 0, 0.42) 78%,
-    rgba(0, 0, 0, 0.18) 88%,
-    rgba(0, 0, 0, 0.04) 95%,
-    transparent 100%
-  );
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-}
-
-.ggrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.2rem;
-}
-
-.gcard {
-  position: relative;
-  border-radius: var(--r);
-  overflow: hidden;
-  cursor: pointer;
-  border: 1px solid rgba(147, 197, 253, 0.28);
-  background: var(--s900);
-  box-shadow: 0 12px 28px rgba(2, 8, 28, 0.44);
-  transition:
-    border-color var(--dur-contrast) var(--ease-contrast),
-    box-shadow var(--dur-contrast) var(--ease-contrast);
-}
-
-.gcard:hover {
-  border-color: rgba(253, 224, 141, 0.78);
-  animation: cardUnderglowDark 3.8s ease-in-out infinite alternate;
-}
-
-.gmed {
-  position: relative;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-}
-
-.gmed img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.gov {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 35%, rgba(5, 11, 31, 0.92));
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 0.95rem;
-  transition: background-color var(--dur-contrast) var(--ease-contrast);
-}
-
-.gcard:hover .gov {
-  background-color: rgba(14, 165, 233, 0.07);
-}
-
-.gcat {
-  align-self: flex-start;
-  padding: 0.18rem 0.58rem;
-  border-radius: 999px;
-  font-size: 0.66rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  background: rgba(14, 165, 233, 0.34);
-  border: 1px solid rgba(147, 197, 253, 0.5);
-  color: #ffffff;
-  margin-bottom: 0.3rem;
-}
-
-.gov h3 {
-  font-family: var(--fd);
-  font-size: 0.96rem;
-  margin: 0;
-  color: #ffffff;
-}
-
-.gov p {
-  margin: 0.15rem 0 0;
-  font-size: 0.76rem;
-  color: var(--tdm);
-}
-
-.gfade,
 .efade {
   position: absolute;
   left: 0;
@@ -1725,15 +1621,230 @@ button, input, select, textarea {
   pointer-events: none;
 }
 
-.gfade .gmore-btn,
 .efade .gmore-btn {
   pointer-events: auto;
-}
-
-.efade .gmore-btn {
   box-shadow:
     0 10px 26px rgba(14, 116, 204, 0.34),
     0 0 0 5px rgba(235, 245, 255, 0.85);
+}
+
+/* Gallery Single-Photo Theater Stage + Bottom Filmstrip Scrubber */
+@keyframes gStageFadeIn {
+  0% {
+    opacity: 0.18;
+    transform: scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.gviewer {
+  width: 100%;
+  max-width: 960px;
+  margin: 0.85rem auto 0;
+  overflow: hidden;
+  background: #030714;
+  border: 1px solid rgba(147, 197, 253, 0.24);
+  border-radius: var(--r);
+  outline: none;
+}
+
+.gviewer:focus-visible {
+  border-color: var(--gold-l);
+}
+
+.gstage {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 54svh, 500px);
+  background: radial-gradient(
+    ellipse 70% 70% at 50% 52%,
+    rgba(12, 27, 66, 0.42) 0%,
+    #020510 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: zoom-in;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.gstage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: gStageFadeIn 0.44s var(--ease-bezier);
+}
+
+/* Frosted Top-Center Metadata Capsule (iOS Photos Reference Style) */
+.gmeta-pill {
+  position: absolute;
+  top: 0.72rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  max-width: calc(100% - 6.5rem);
+  padding: 0.28rem 0.95rem 0.32rem;
+  border-radius: 999px;
+  background: rgba(12, 24, 56, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 18px rgba(2, 6, 20, 0.48);
+  text-align: center;
+  pointer-events: none;
+}
+
+.gmeta-title {
+  display: block;
+  font-family: var(--fb);
+  font-size: 0.77rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gmeta-sub {
+  display: block;
+  font-family: var(--fb);
+  font-size: 0.66rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: rgba(203, 224, 248, 0.86);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Sleek Frosted Edge Navigation Tabs */
+.gstage-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 30px;
+  height: 58px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(12, 24, 56, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.35rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-btn) var(--ease-contrast),
+    color var(--dur-btn) var(--ease-contrast),
+    border-color var(--dur-btn) var(--ease-contrast);
+}
+
+.gstage-nav.is-prev {
+  left: 0;
+  border-left: none;
+  border-radius: 0 11px 11px 0;
+}
+
+.gstage-nav.is-next {
+  right: 0;
+  border-right: none;
+  border-radius: 11px 0 0 11px;
+}
+
+.gstage-nav:hover {
+  background: var(--gold-l);
+  color: var(--s950);
+  border-color: var(--gold);
+}
+
+.gstage-cnt {
+  position: absolute;
+  right: 0.78rem;
+  bottom: 0.65rem;
+  z-index: 4;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(6, 13, 34, 0.68);
+  border: 1px solid rgba(147, 197, 253, 0.22);
+  color: rgba(226, 238, 255, 0.88);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+}
+
+/* Bottom iOS-Style Continuous Filmstrip Scrubber */
+.gstrip-wrap {
+  position: relative;
+  background: rgba(3, 8, 22, 0.96);
+  border-top: 1px solid rgba(147, 197, 253, 0.14);
+  padding: 0.5rem 0.65rem 0.55rem;
+}
+
+.gstrip {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  overflow-x: auto;
+  padding: 2px 44%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.gstrip::-webkit-scrollbar {
+  display: none;
+}
+
+.gthumb {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 32, 74, 0.55);
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.52;
+  transition:
+    flex-basis 0.36s var(--ease-bezier),
+    width 0.36s var(--ease-bezier),
+    height 0.36s var(--ease-bezier),
+    opacity 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.gthumb:hover {
+  opacity: 0.86;
+  border-color: rgba(147, 197, 253, 0.55);
+}
+
+.gthumb.is-act {
+  flex: 0 0 60px;
+  width: 60px;
+  height: 48px;
+  margin: 0 4px;
+  border-radius: 6px;
+  opacity: 1;
+  border: 1.5px solid var(--gold-l);
+  box-shadow: 0 0 12px rgba(245, 196, 81, 0.42);
+}
+
+.gthumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* Repertoire Cards & Masked Collapse */
@@ -2811,6 +2922,14 @@ footer {
   padding: 1.2rem 1.4rem 1.4rem;
 }
 
+.mtitle {
+  font-family: var(--fd);
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.28;
+  margin: 0.45rem 0 0.3rem;
+}
+
 .toast {
   position: fixed;
   bottom: 1.2rem;
@@ -3110,8 +3229,7 @@ main > section:not(#hero):not(#about) .jp-orn,
 main > section:not(#hero):not(#about) .ss,
 main > section:not(#hero):not(#about) .fbar .fc,
 main > section:not(#hero):not(#about) .htl-hint,
-main > section:not(#hero):not(#about) .gcard,
-main > section:not(#hero):not(#about) .gfade,
+main > section:not(#hero):not(#about) .gviewer,
 main > section:not(#hero):not(#about) .ecard,
 main > section:not(#hero):not(#about) .efade,
 main > section:not(#hero):not(#about) .htl-stage,
@@ -3148,8 +3266,7 @@ main > section:not(#hero):not(#about).is-inview .jp-orn,
 main > section:not(#hero):not(#about).is-inview .ss,
 main > section:not(#hero):not(#about).is-inview .fbar .fc,
 main > section:not(#hero):not(#about).is-inview .htl-hint,
-main > section:not(#hero):not(#about).is-inview .gcard,
-main > section:not(#hero):not(#about).is-inview .gfade,
+main > section:not(#hero):not(#about).is-inview .gviewer,
 main > section:not(#hero):not(#about).is-inview .ecard,
 main > section:not(#hero):not(#about).is-inview .efade,
 main > section:not(#hero):not(#about).is-inview .htl-stage,
@@ -3197,24 +3314,20 @@ main > section:not(#hero):not(#about).is-inview:not(.is-settled) .cstrip .cbox:n
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .fbar .fc:nth-child(4),
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .cstrip .cbox:nth-child(4) { transition-delay: 0.61s; }
 
-main > section:not(#hero):not(#about).is-inview:not(.is-settled) .gcard:nth-child(1),
+main > section:not(#hero):not(#about).is-inview:not(.is-settled) .gviewer,
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .ecard:nth-child(1),
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .htl-stage,
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .htl-slot:nth-child(1),
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .fcard { transition-delay: 0.48s; }
 
-main > section:not(#hero):not(#about).is-inview:not(.is-settled) .gcard:nth-child(2),
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .ecard:nth-child(2),
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .htl-slot:nth-child(2) { transition-delay: 0.58s; }
 
-main > section:not(#hero):not(#about).is-inview:not(.is-settled) .gcard:nth-child(3),
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .ecard:nth-child(3),
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .htl-slot:nth-child(3) { transition-delay: 0.68s; }
 
-main > section:not(#hero):not(#about).is-inview:not(.is-settled) .gcard:nth-child(n+4),
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .ecard:nth-child(n+4),
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .htl-slot:nth-child(n+4),
-main > section:not(#hero):not(#about).is-inview:not(.is-settled) .gfade,
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .efade,
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .tier-mini,
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .fgr,
@@ -3252,15 +3365,11 @@ footer.is-inview:not(.is-settled) p { transition-delay: 0.20s; }
     min-height: 0;
   }
   .egrid,
-  .ggrid,
   .cstrip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .eclip.is-collapsed {
     max-height: 456px;
-  }
-  .gclip.is-collapsed {
-    max-height: 420px;
   }
 }
 
@@ -3340,7 +3449,6 @@ footer.is-inview:not(.is-settled) p { transition-delay: 0.20s; }
 
 @media (max-width: 560px) {
   .egrid,
-  .ggrid,
   .cstrip,
   .fg,
   .pg3,
@@ -3350,8 +3458,22 @@ footer.is-inview:not(.is-settled) p { transition-delay: 0.20s; }
   .eclip.is-collapsed {
     max-height: 540px;
   }
-  .gclip.is-collapsed {
-    max-height: 520px;
+  .gstage {
+    height: clamp(240px, 44svh, 340px);
+  }
+  .gmeta-pill {
+    max-width: calc(100% - 4.6rem);
+    padding: 0.24rem 0.72rem;
+  }
+  .gthumb {
+    flex: 0 0 26px;
+    width: 26px;
+    height: 38px;
+  }
+  .gthumb.is-act {
+    flex: 0 0 50px;
+    width: 50px;
+    height: 42px;
   }
   .hslogan-wing {
     width: 30px;
@@ -3406,15 +3528,14 @@ footer.is-inview:not(.is-settled) p { transition-delay: 0.20s; }
   .wv-garland-sparkles,
   .wv-clouds,
   .jp-orn-wave,
+  .gstage-img,
   .hstats:hover,
   .cd:hover,
   .cl:hover,
-  .gcard:hover,
   .ab-pillar:hover,
   .cbox:hover,
   .tier-mini:hover,
-  .gcard:hover::after,
-  .htl-card:hover::after,
+    .htl-card:hover::after,
   .ecard:hover::after,
   .ab-pillar:hover::after {
     animation: none !important;
@@ -3430,8 +3551,7 @@ footer.is-inview:not(.is-settled) p { transition-delay: 0.20s; }
   main > section:not(#hero) .ab-pillar,
   main > section:not(#hero) .fbar .fc,
   main > section:not(#hero) .htl-hint,
-  main > section:not(#hero) .gcard,
-  main > section:not(#hero) .gfade,
+  main > section:not(#hero) .gviewer,
   main > section:not(#hero) .ecard,
   main > section:not(#hero) .efade,
   main > section:not(#hero) .htl-stage,

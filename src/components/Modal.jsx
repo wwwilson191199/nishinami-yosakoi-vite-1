@@ -117,7 +117,7 @@ export default memo(function Modal({ item, onClose, t }) {
               )}
             </div>
 
-            <h3 style={{ fontFamily: 'var(--fd)', margin: '0.45rem 0 0.3rem' }}>
+            <h3 className="mtitle">
               {item.title}
             </h3>
 

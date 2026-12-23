@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+.env
+.env.local
+.vercel
+nishinami_yosakoi_local_hd.html

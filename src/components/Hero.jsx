@@ -3,35 +3,102 @@ import { ASSETS } from '../data/assets';
 import { KasumiCloud } from './JapaneseMotifs';
 import { upscaleHeroWithFacialIntegrity } from '../utils/upscaleHeroImage';
 
-function GoldFiligreeWing({ flip = false }) {
+function CrestHaloRing() {
   return (
     <svg
-      className={`hslogan-wing ${flip ? 'is-flip' : ''}`}
-      viewBox="0 0 92 18"
+      className="hcrest-ring"
+      viewBox="0 0 132 132"
       fill="none"
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id={flip ? 'hwg-r' : 'hwg-l'} x1="0%" y1="50%" x2="100%" y2="50%">
-          <stop offset="0%" stopColor="#fde08d" stopOpacity="0" />
-          <stop offset="55%" stopColor="#fde08d" stopOpacity="0.82" />
-          <stop offset="100%" stopColor="#f5c451" stopOpacity="1" />
+        <linearGradient id="hcr-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#fffef7" />
+          <stop offset="45%" stopColor="#fde68a" />
+          <stop offset="100%" stopColor="#d99b26" />
+        </linearGradient>
+        <linearGradient id="hcr-sky" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#e0f2fe" />
+          <stop offset="55%" stopColor="#38bdf8" />
+          <stop offset="100%" stopColor="#fde08d" />
+        </linearGradient>
+      </defs>
+      {/* Outer dashed Kinpaku gold orbit */}
+      <circle
+        cx="66"
+        cy="66"
+        r="62"
+        stroke="url(#hcr-gold)"
+        strokeOpacity="0.62"
+        strokeWidth="1.15"
+        strokeDasharray="4 4"
+      />
+      {/* Mid West Lake sky-crystal & gold ring */}
+      <circle
+        cx="66"
+        cy="66"
+        r="56.5"
+        stroke="url(#hcr-sky)"
+        strokeOpacity="0.82"
+        strokeWidth="1.45"
+      />
+      {/* 4 Cardinal 4-point star finials */}
+      <path
+        d="M66 0.5 Q66 4.5 70 4.5 Q66 4.5 66 8.5 Q66 4.5 62 4.5 Q66 4.5 66 0.5 Z"
+        fill="#fff7d6"
+      />
+      <path
+        d="M66 123.5 Q66 127.5 70 127.5 Q66 127.5 66 131.5 Q66 127.5 62 127.5 Q66 127.5 66 123.5 Z"
+        fill="#fde68a"
+      />
+      <path
+        d="M0.5 66 Q4.5 66 4.5 62 Q4.5 66 8.5 66 Q4.5 66 4.5 70 Q4.5 66 0.5 66 Z"
+        fill="#7dd3fc"
+      />
+      <path
+        d="M123.5 66 Q127.5 66 127.5 62 Q127.5 66 131.5 66 Q127.5 66 127.5 70 Q127.5 66 123.5 66 Z"
+        fill="#7dd3fc"
+      />
+    </svg>
+  );
+}
+
+function GoldFiligreeWing({ flip = false }) {
+  const gradId = flip ? 'hwg-r' : 'hwg-l';
+  const skyGradId = flip ? 'hws-r' : 'hws-l';
+  return (
+    <svg
+      className={`hslogan-wing ${flip ? 'is-flip' : ''}`}
+      viewBox="0 0 100 18"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id={gradId} x1="0%" y1="50%" x2="100%" y2="50%">
+          <stop offset="0%" stopColor="#7dd3fc" stopOpacity="0" />
+          <stop offset="45%" stopColor="#bae6fd" stopOpacity="0.65" />
+          <stop offset="100%" stopColor="#fde68a" stopOpacity="0.98" />
+        </linearGradient>
+        <linearGradient id={skyGradId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#fffef7" />
+          <stop offset="55%" stopColor="#fde68a" />
+          <stop offset="100%" stopColor="#38bdf8" />
         </linearGradient>
       </defs>
       <path
-        d="M 2 9 H 54"
-        stroke={`url(#${flip ? 'hwg-r' : 'hwg-l'})`}
+        d="M 2 9 H 58"
+        stroke={`url(#${gradId})`}
         strokeWidth="1.35"
         strokeLinecap="round"
       />
       <path
-        d="M 54 9 C 59 4, 65 4, 69 9 C 72 13, 76 12, 78 9"
-        stroke="#fde68a"
-        strokeWidth="1.45"
+        d="M 58 9 C 63 3.8, 70 3.8, 74 9 C 77 13, 82 12, 84 9"
+        stroke={`url(#${skyGradId})`}
+        strokeWidth="1.5"
         strokeLinecap="round"
       />
       <path
-        d="M 85 3.2 Q 85 9 90.8 9 Q 85 9 85 14.8 Q 85 9 79.2 9 Q 85 9 85 3.2 Z"
+        d="M 92 2.8 Q 92 9 98.2 9 Q 92 9 92 15.2 Q 92 9 85.8 9 Q 92 9 92 2.8 Z"
         fill="#fde68a"
       />
     </svg>
@@ -46,12 +113,12 @@ function SloganSeparator() {
       fill="none"
       aria-hidden="true"
     >
-      <circle cx="3" cy="7" r="1.15" fill="#fde68a" fillOpacity="0.85" />
+      <circle cx="3" cy="7" r="1.2" fill="#7dd3fc" fillOpacity="0.9" />
       <path
-        d="M 11 2.1 Q 11 7 15.9 7 Q 11 7 11 11.9 Q 11 7 6.1 7 Q 11 7 11 2.1 Z"
+        d="M 11 1.8 Q 11 7 16.2 7 Q 11 7 11 12.2 Q 11 7 5.8 7 Q 11 7 11 1.8 Z"
         fill="#fde68a"
       />
-      <circle cx="19" cy="7" r="1.15" fill="#fde68a" fillOpacity="0.85" />
+      <circle cx="19" cy="7" r="1.2" fill="#7dd3fc" fillOpacity="0.9" />
     </svg>
   );
 }
@@ -124,11 +191,24 @@ export default memo(function Hero({ t }) {
 
       <div className="c hgrid">
         <div className="htop">
-          <div className="hcrest">
-            <img src={ASSETS.crest} alt="Official Nishinami Yosakoi Crest" />
+          <div className="hcrest-wrap">
+            <span className="hcrest-aura" aria-hidden="true" />
+            <CrestHaloRing />
+            <div className="hcrest">
+              <img src={ASSETS.crest} alt="Official Nishinami Yosakoi Crest" />
+            </div>
           </div>
-          <h1 className="htitle">Nishinami Yosakoi</h1>
-          <span className="hsub">{t.hero_sub}</span>
+
+          <h1 className="htitle" aria-label="Nishinami Yosakoi">
+            <span className="htitle-main">NISHINAMI</span>
+            <span className="htitle-accent">YOSAKOI</span>
+          </h1>
+
+          <div className="hsub-row">
+            <span className="hsub-line" aria-hidden="true" />
+            <span className="hsub">{t.hero_sub}</span>
+            <span className="hsub-line is-r" aria-hidden="true" />
+          </div>
 
           <div className="hslogan" aria-label={t.hero_slogan}>
             <GoldFiligreeWing />
@@ -145,21 +225,6 @@ export default memo(function Hero({ t }) {
         </div>
 
         <div className="hsp" />
-
-        <div className="hstats">
-          <div>
-            <div className="hsv">~100</div>
-            <div className="hsl">{t.st_mem}</div>
-          </div>
-          <div>
-            <div className="hsv">{t.st_yrs_val}</div>
-            <div className="hsl">{t.st_yrs}</div>
-          </div>
-          <div>
-            <div className="hsv">9+</div>
-            <div className="hsl">{t.st_rep}</div>
-          </div>
-        </div>
       </div>
     </section>
   );

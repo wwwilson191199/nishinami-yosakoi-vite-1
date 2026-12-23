@@ -19,6 +19,21 @@ export default memo(function About({ t }) {
       <KasumiCloud className="sec-cloud-br" variant="light" shape="zuiun-trail" />
 
       <div className="c ab-inner">
+        <div className="hstats ab-stats">
+          <div className="hstat-i">
+            <div className="hsv">~100</div>
+            <div className="hsl">{t.st_mem}</div>
+          </div>
+          <div className="hstat-i">
+            <div className="hsv">{t.st_yrs_val}</div>
+            <div className="hsl">{t.st_yrs}</div>
+          </div>
+          <div className="hstat-i">
+            <div className="hsv">9+</div>
+            <div className="hsl">{t.st_rep}</div>
+          </div>
+        </div>
+
         <div className="tc ab-head">
           <span className="eye l ab-eye">{t.ab_eye}</span>
           <h2 className="st ab-title">{t.ab_title}</h2>

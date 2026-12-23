@@ -200,22 +200,16 @@ export default memo(function Booking({ lang, t, showToast }) {
         </div>
 
         {/* Viewport-Fitted 2-Column Bento: [Left: Booking Form] | [Right: Formats + FAQ with Fade-Out Show More] */}
-        <div className="blow">
+        <div className={`blow ${expanded || Boolean(summaryText) || Boolean(errorMsg) ? 'is-expanded' : ''}`}>
           <div className="cd fcard" id="bformCard">
-            <h3 style={{ fontFamily: 'var(--fd)', margin: '0 0 0.2rem', fontSize: '1.08rem' }}>
-              {t.fm_t}
-            </h3>
-            <p
-              style={{
-                fontSize: '0.79rem',
-                color: 'var(--tdm)',
-                margin: '0 0 0.75rem'
-              }}
-            >
-              {isLiveConfigured ? t.fm_s_live : t.fm_s_local}
-            </p>
+            <div className="bk-col-head">
+              <h3 className="bk-col-title">{t.fm_t}</h3>
+              <p className="bk-col-sub">
+                {isLiveConfigured ? t.fm_s_live : t.fm_s_local}
+              </p>
+            </div>
 
-            <form onSubmit={handleSubmit} noValidate>
+            <form className="bk-form" onSubmit={handleSubmit} noValidate>
               <input
                 type="checkbox"
                 name="botcheck"
@@ -303,14 +297,7 @@ export default memo(function Booking({ lang, t, showToast }) {
                 </div>
               </div>
 
-              <div
-                style={{
-                  marginTop: '0.75rem',
-                  display: 'flex',
-                  gap: '0.55rem',
-                  flexWrap: 'wrap'
-                }}
-              >
+              <div className="bk-actions">
                 <button
                   type="submit"
                   className="btn btn-g btn-sm"
@@ -370,17 +357,13 @@ export default memo(function Booking({ lang, t, showToast }) {
 
           {/* Right Column: Selectable Format Tiers + Organizer FAQ with Fade-Out "Show More" */}
           <div className="cd fcard bk-side">
+            <div className="bk-col-head">
+              <h3 className="bk-col-title is-gold">{t.faq_t}</h3>
+              <p className="bk-col-sub">{t.faq_sub}</p>
+            </div>
+
+            <div className="bk-side-body">
             <div className={`bk-side-inner ${!expanded ? 'is-collapsed' : ''}`}>
-            <h3
-              style={{
-                fontFamily: 'var(--fd)',
-                color: 'var(--gold-l)',
-                margin: '0 0 0.65rem',
-                fontSize: '1.06rem'
-              }}
-            >
-              {t.faq_t}
-            </h3>
 
             <div className="tiers-mini">
               {BOOKING_TIERS.map((tier) => {
@@ -452,7 +435,7 @@ export default memo(function Booking({ lang, t, showToast }) {
             )}
 
             {expanded && (
-              <div className="tc" style={{ marginTop: '0.85rem' }}>
+              <div className="bk-less-row tc">
                 <button
                   type="button"
                   className="btn btn-ol btn-sm"
@@ -462,6 +445,7 @@ export default memo(function Booking({ lang, t, showToast }) {
                 </button>
               </div>
             )}
+            </div>
           </div>
         </div>
       </div>

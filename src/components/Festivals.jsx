@@ -125,6 +125,8 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
   const [fadeState, setFadeState] = useState({ left: false, right: true });
   const trackRef = useRef(null);
   const dragState = useRef({ active: false, startX: 0, scrollStart: 0, moved: false });
+  const snapReleaseTimerRef = useRef(0);
+  const targetIdxRef = useRef({ idx: 0, until: 0 });
   const scrollRafRef = useRef(0);
 
   const items = useMemo(
@@ -135,14 +137,29 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
     [filter]
   );
 
+  const getTrackMetrics = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return null;
+    const slots = el.querySelectorAll('.htl-slot');
+    if (!slots.length) return null;
+    const firstLeft = slots[0].offsetLeft;
+    const stride =
+      slots.length > 1
+        ? slots[1].offsetLeft - firstLeft
+        : slots[0].offsetWidth;
+    const visibleCount = stride > 0 && el.clientWidth / stride >= 1.55 ? 2 : 1;
+    const maxIdx = Math.max(0, slots.length - visibleCount);
+    return { el, slots, firstLeft, stride, visibleCount, maxIdx };
+  }, []);
+
   const updateEdgeFades = useCallback(() => {
     if (scrollRafRef.current) return;
     scrollRafRef.current = requestAnimationFrame(() => {
       scrollRafRef.current = 0;
       const el = trackRef.current;
       if (!el) return;
-      const nextLeft = el.scrollLeft > 12;
-      const nextRight = el.scrollWidth - el.clientWidth - el.scrollLeft > 12;
+      const nextLeft = el.scrollLeft > 8;
+      const nextRight = el.scrollWidth - el.clientWidth - el.scrollLeft > 8;
       setFadeState((prev) =>
         prev.left === nextLeft && prev.right === nextRight
           ? prev
@@ -154,20 +171,40 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
   useEffect(() => {
     const el = trackRef.current;
     if (!el) return;
+    targetIdxRef.current = { idx: 0, until: 0 };
     el.scrollTo({ left: 0, behavior: 'smooth' });
     const raf = requestAnimationFrame(updateEdgeFades);
-    window.addEventListener('resize', updateEdgeFades);
+    const handleResize = () => {
+      const m = getTrackMetrics();
+      if (m && m.stride > 0) {
+        const clampedIdx = Math.min(m.maxIdx, Math.max(0, Math.round(m.el.scrollLeft / m.stride)));
+        m.el.scrollTo({ left: m.slots[clampedIdx].offsetLeft - m.firstLeft, behavior: 'auto' });
+      }
+      updateEdgeFades();
+    };
+    window.addEventListener('resize', handleResize);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('resize', updateEdgeFades);
+      window.removeEventListener('resize', handleResize);
+      if (snapReleaseTimerRef.current) clearTimeout(snapReleaseTimerRef.current);
     };
-  }, [filter, items.length, updateEdgeFades]);
+  }, [filter, items.length, getTrackMetrics, updateEdgeFades]);
 
   function scrollByCards(direction) {
-    const el = trackRef.current;
-    if (!el) return;
-    const step = Math.max(300, Math.round(el.clientWidth * 0.72));
-    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+    const m = getTrackMetrics();
+    if (!m || m.stride <= 0) return;
+
+    const now = performance.now();
+    const baseIdx =
+      now < targetIdxRef.current.until
+        ? targetIdxRef.current.idx
+        : Math.round(m.el.scrollLeft / m.stride);
+
+    const nextIdx = Math.max(0, Math.min(m.maxIdx, baseIdx + direction * m.visibleCount));
+    targetIdxRef.current = { idx: nextIdx, until: now + 520 };
+
+    const targetLeft = m.slots[nextIdx].offsetLeft - m.firstLeft;
+    m.el.scrollTo({ left: targetLeft, behavior: 'smooth' });
   }
 
   function openFestivalPopup(item) {
@@ -191,6 +228,11 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
     const el = trackRef.current;
     if (!el) return;
+    if (snapReleaseTimerRef.current) {
+      clearTimeout(snapReleaseTimerRef.current);
+      snapReleaseTimerRef.current = 0;
+    }
+    el.classList.add('is-dragging');
     dragState.current = {
       active: true,
       startX: e.clientX,
@@ -213,6 +255,26 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
   function onPointerUp() {
     if (!dragState.current.active) return;
     dragState.current.active = false;
+    const m = getTrackMetrics();
+    if (m && m.stride > 0) {
+      if (dragState.current.moved) {
+        const nearestIdx = Math.max(
+          0,
+          Math.min(m.maxIdx, Math.round(m.el.scrollLeft / m.stride))
+        );
+        targetIdxRef.current = { idx: nearestIdx, until: performance.now() + 440 };
+        m.el.scrollTo({
+          left: m.slots[nearestIdx].offsetLeft - m.firstLeft,
+          behavior: 'smooth'
+        });
+        snapReleaseTimerRef.current = window.setTimeout(() => {
+          m.el.classList.remove('is-dragging');
+          snapReleaseTimerRef.current = 0;
+        }, 420);
+      } else {
+        m.el.classList.remove('is-dragging');
+      }
+    }
     setTimeout(() => {
       dragState.current.moved = false;
     }, 60);

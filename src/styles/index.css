@@ -1730,8 +1730,13 @@ button, input, select, textarea {
 }
 
 .htl-stage {
+  --htl-pad: 22px;
+  --htl-gap: 24px;
   position: relative;
-  padding: 0 0.5rem;
+  width: 100%;
+  max-width: 852px;
+  margin: 0 auto;
+  padding: 0;
 }
 
 .htl-outer {
@@ -1742,15 +1747,13 @@ button, input, select, textarea {
   -webkit-mask-image: linear-gradient(
     90deg,
     #000 0%,
-    #000 calc(100% - 165px),
-    rgba(0, 0, 0, 0.35) calc(100% - 64px),
+    #000 calc(100% - var(--htl-pad)),
     transparent 100%
   );
   mask-image: linear-gradient(
     90deg,
     #000 0%,
-    #000 calc(100% - 165px),
-    rgba(0, 0, 0, 0.35) calc(100% - 64px),
+    #000 calc(100% - var(--htl-pad)),
     transparent 100%
   );
 }
@@ -1759,15 +1762,13 @@ button, input, select, textarea {
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.35) 48px,
-    #000 120px,
+    #000 var(--htl-pad),
     #000 100%
   );
   mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.35) 48px,
-    #000 120px,
+    #000 var(--htl-pad),
     #000 100%
   );
 }
@@ -1776,19 +1777,15 @@ button, input, select, textarea {
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.35) 48px,
-    #000 120px,
-    #000 calc(100% - 165px),
-    rgba(0, 0, 0, 0.35) calc(100% - 64px),
+    #000 var(--htl-pad),
+    #000 calc(100% - var(--htl-pad)),
     transparent 100%
   );
   mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.35) 48px,
-    #000 120px,
-    #000 calc(100% - 165px),
-    rgba(0, 0, 0, 0.35) calc(100% - 64px),
+    #000 var(--htl-pad),
+    #000 calc(100% - var(--htl-pad)),
     transparent 100%
   );
 }
@@ -1796,14 +1793,22 @@ button, input, select, textarea {
 .htl-track {
   display: flex;
   align-items: stretch;
+  gap: var(--htl-gap);
   overflow-x: auto;
-  padding: 1rem 2rem 2.35rem 1.75rem;
-  margin: -0.45rem -0.6rem 0;
-  scroll-snap-type: x proximity;
+  padding: 1rem 0 2.35rem;
+  margin: -0.45rem 0 0;
+  scroll-padding-inline: var(--htl-pad);
+  scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   scrollbar-color: rgba(147, 197, 253, 0.35) rgba(5, 11, 31, 0.4);
   cursor: grab;
   user-select: none;
+}
+
+.htl-track.is-dragging {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  cursor: grabbing;
 }
 
 .htl-track:active {
@@ -1825,11 +1830,19 @@ button, input, select, textarea {
 }
 
 .htl-slot {
-  flex: 0 0 300px;
-  padding-right: 1.2rem;
+  flex: 0 0 calc((100% - (2 * var(--htl-pad)) - var(--htl-gap)) / 2);
+  min-width: 0;
   display: flex;
   flex-direction: column;
   scroll-snap-align: start;
+}
+
+.htl-slot:first-child {
+  margin-left: var(--htl-pad);
+}
+
+.htl-slot:last-child {
+  margin-right: var(--htl-pad);
 }
 
 .htl-slot.ar .htl-card {
@@ -1853,7 +1866,7 @@ button, input, select, textarea {
   content: "";
   position: absolute;
   left: 14px;
-  right: -1.2rem;
+  right: calc(-1 * var(--htl-gap) - 2px);
   top: 7px;
   height: 2px;
   background: linear-gradient(90deg, rgba(245, 196, 81, 0.75), rgba(56, 189, 248, 0.45));
@@ -1861,6 +1874,7 @@ button, input, select, textarea {
 }
 
 .htl-slot:last-child .htl-axis::after {
+  right: 0;
   background: linear-gradient(90deg, rgba(56, 189, 248, 0.45), transparent);
 }
 
@@ -1909,7 +1923,7 @@ button, input, select, textarea {
 
 .htl-thumb {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 8.4;
   overflow: hidden;
   background: var(--s950);
   border-bottom: 1px solid rgba(147, 197, 253, 0.18);
@@ -1919,6 +1933,7 @@ button, input, select, textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 36%;
 }
 
 .htl-badges {
@@ -1955,7 +1970,7 @@ button, input, select, textarea {
 }
 
 .htl-body {
-  padding: 0.78rem 0.95rem 0.9rem;
+  padding: 0.78rem 1rem 0.92rem;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1963,8 +1978,8 @@ button, input, select, textarea {
 
 .htl-body h3 {
   font-family: var(--fd);
-  font-size: 0.96rem;
-  line-height: 1.3;
+  font-size: 0.98rem;
+  line-height: 1.32;
   margin: 0 0 0.25rem;
   color: #ffffff;
 }
@@ -1976,8 +1991,8 @@ button, input, select, textarea {
 
 .tnote {
   margin: 0.3rem 0 0.45rem;
-  font-size: 0.79rem;
-  line-height: 1.44;
+  font-size: 0.8rem;
+  line-height: 1.45;
   color: var(--gold-l);
   flex: 1;
   display: -webkit-box;
@@ -2004,8 +2019,8 @@ button, input, select, textarea {
   top: 54%;
   transform: translateY(-50%);
   z-index: 10;
-  width: 62px;
-  height: 62px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   padding: 0;
   border: none;
@@ -2019,11 +2034,11 @@ button, input, select, textarea {
 }
 
 .htl-side-btn.is-left {
-  left: max(-4.25rem, calc(50% - 48.8vw));
+  left: -3.85rem;
 }
 
 .htl-side-btn.is-right {
-  right: max(-4.25rem, calc(50% - 48.8vw));
+  right: -3.85rem;
 }
 
 .htl-side-btn .fa-svg {
@@ -2991,15 +3006,21 @@ footer.is-inview:not(.is-settled) p { transition-delay: 0.20s; }
 /* ==========================================================================
    14. Consolidated Responsive Breakpoints & Reduced-Motion Accessibility
    ========================================================================== */
-@media (max-width: 1280px) {
+@media (max-width: 1040px) {
   .htl-stage {
-    padding: 0 2.6rem;
+    --htl-pad: 18px;
+    --htl-gap: 20px;
+    padding: 0 3.1rem;
+  }
+  .htl-side-btn {
+    width: 54px;
+    height: 54px;
   }
   .htl-side-btn.is-left {
-    left: -0.75rem;
+    left: -0.35rem;
   }
   .htl-side-btn.is-right {
-    right: -0.75rem;
+    right: -0.35rem;
   }
 }
 
@@ -3054,29 +3075,27 @@ footer.is-inview:not(.is-settled) p { transition-delay: 0.20s; }
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 680px) {
   .htl-hint {
     display: none;
   }
   .htl-stage {
-    padding: 0 1.8rem;
+    --htl-pad: 14px;
+    --htl-gap: 16px;
+    padding: 0 2.3rem;
   }
   .htl-slot {
-    flex: 0 0 282px;
+    flex: 0 0 calc(100% - (2 * var(--htl-pad)));
   }
   .htl-side-btn {
-    width: 48px;
-    height: 48px;
+    width: 46px;
+    height: 46px;
   }
   .htl-side-btn.is-left {
-    left: -0.45rem;
+    left: -0.35rem;
   }
   .htl-side-btn.is-right {
-    right: -0.45rem;
-  }
-  .htl-outer.fade-r {
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 88px), transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 88px), transparent 100%);
+    right: -0.35rem;
   }
 }
 

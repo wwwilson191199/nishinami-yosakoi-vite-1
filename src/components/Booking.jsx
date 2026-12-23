@@ -1,5 +1,5 @@
 import { memo, useState, useRef } from 'react';
-import { BOOKING_TIERS, EVENT_TYPES, ORGANIZER_FAQ } from '../data/booking';
+import { EVENT_TYPES, ORGANIZER_FAQ } from '../data/booking';
 import { KasumiCloud, SeigaihaPattern, WaveOrnament } from './JapaneseMotifs';
 
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || '';
@@ -19,16 +19,9 @@ export default memo(function Booking({ lang, t, showToast }) {
   const [summaryText, setSummaryText] = useState('');
   const [deliveredRemote, setDeliveredRemote] = useState(false);
   const [openFaq, setOpenFaq] = useState(ORGANIZER_FAQ[0].id);
-  const [expanded, setExpanded] = useState(false);
 
   const sectionRef = useRef(null);
-  const nameInputRef = useRef(null);
   const isLiveConfigured = Boolean(WEB3FORMS_KEY || FORMSPREE_ENDPOINT);
-
-  function selectTier(tierEventValue) {
-    setEventType(tierEventValue);
-    nameInputRef.current?.focus({ preventScroll: true });
-  }
 
   function buildBrief() {
     const lines = [
@@ -40,7 +33,8 @@ export default memo(function Booking({ lang, t, showToast }) {
       `• Target Date: ${targetDate}`,
       notes.trim() ? `• Venue / Routine Notes: ${notes.trim()}` : null
     ].filter(Boolean);
-    return lines.join('\n');
+    return lines.join('
+');
   }
 
   async function handleSubmit(e) {
@@ -153,7 +147,7 @@ export default memo(function Booking({ lang, t, showToast }) {
       className="sec-d sec-fit"
       id="booking"
       ref={sectionRef}
-      data-expanded={expanded || Boolean(summaryText) ? 'true' : 'false'}
+      data-expanded={Boolean(summaryText) ? 'true' : 'false'}
     >
       <SeigaihaPattern className="sec-seigaiha-tr" variant="dark" />
       <KasumiCloud className="sec-cloud-tl" variant="light" shape="suyari-c" />
@@ -199,8 +193,8 @@ export default memo(function Booking({ lang, t, showToast }) {
           </a>
         </div>
 
-        {/* Viewport-Fitted 2-Column Bento: [Left: Booking Form] | [Right: Formats + FAQ with Fade-Out Show More] */}
-        <div className={`blow ${expanded || Boolean(summaryText) || Boolean(errorMsg) ? 'is-expanded' : ''}`}>
+        {/* Viewport-Fitted 2-Column Bento: [Left: Booking Form] | [Right: Organizer FAQ] */}
+        <div className={`blow ${Boolean(summaryText) || Boolean(errorMsg) ? 'is-expanded' : ''}`}>
           <div className="cd fcard" id="bformCard">
             <div className="bk-col-head">
               <h3 className="bk-col-title">{t.fm_t}</h3>
@@ -224,7 +218,6 @@ export default memo(function Booking({ lang, t, showToast }) {
                   <label htmlFor="bfName">{t.fm_name}</label>
                   <input
                     id="bfName"
-                    ref={nameInputRef}
                     className="fc2"
                     type="text"
                     value={name}
@@ -355,43 +348,11 @@ export default memo(function Booking({ lang, t, showToast }) {
             )}
           </div>
 
-          {/* Right Column: Selectable Format Tiers + Organizer FAQ with Fade-Out "Show More" */}
+          {/* Right Column: Organizer FAQ */}
           <div className="cd fcard bk-side">
             <div className="bk-col-head">
               <h3 className="bk-col-title is-gold">{t.faq_t}</h3>
               <p className="bk-col-sub">{t.faq_sub}</p>
-            </div>
-
-            <div className="bk-side-body">
-            <div className={`bk-side-inner ${!expanded ? 'is-collapsed' : ''}`}>
-
-            <div className="tiers-mini">
-              {BOOKING_TIERS.map((tier) => {
-                const isSelected = eventType === tier.eventValue;
-                return (
-                  <button
-                    key={tier.id}
-                    type="button"
-                    className={`tier-mini ${isSelected ? 'act' : ''}`}
-                    onClick={() => selectTier(tier.eventValue)}
-                  >
-                    <div className="tier-mini-top">
-                      <span className="gcat" style={{ margin: 0 }}>{tier.badge[lang]}</span>
-                      <span className="tier-mini-pick">{isSelected ? '✓' : '→'}</span>
-                    </div>
-                    <strong>{tier.title[lang]}</strong>
-                    {expanded ? (
-                      <ul className="tier-mini-list">
-                        {tier.items[lang].map((line, i) => (
-                          <li key={i}>{line}</li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <small>{tier.items[lang][0]}</small>
-                    )}
-                  </button>
-                );
-              })}
             </div>
 
             <div className="faq-list">
@@ -406,7 +367,7 @@ export default memo(function Booking({ lang, t, showToast }) {
                       onClick={() => setOpenFaq(isOpen ? '' : item.id)}
                     >
                       <span>{item.q[lang]}</span>
-                      <span style={{ color: 'var(--gold-l)', marginLeft: '0.5rem' }}>
+                      <span className="faq-icon" aria-hidden="true">
                         {isOpen ? '−' : '+'}
                       </span>
                     </button>
@@ -419,32 +380,6 @@ export default memo(function Booking({ lang, t, showToast }) {
                   </div>
                 );
               })}
-            </div>
-
-            </div>
-            {!expanded && (
-              <div className="bk-fade">
-                <button
-                  type="button"
-                  className="btn btn-g btn-sm gmore-btn"
-                  onClick={() => setExpanded(true)}
-                >
-                  ✦ {t.bk_more}
-                </button>
-              </div>
-            )}
-
-            {expanded && (
-              <div className="bk-less-row tc">
-                <button
-                  type="button"
-                  className="btn btn-ol btn-sm"
-                  onClick={() => setExpanded(false)}
-                >
-                  {t.bk_less}
-                </button>
-              </div>
-            )}
             </div>
           </div>
         </div>

@@ -2562,130 +2562,16 @@ button, input, select, textarea {
   color: #ffe4e6;
 }
 
-.bk-side-body {
-  position: relative;
+.faq-list {
   display: flex;
   flex-direction: column;
   flex: 1;
-}
-
-.bk-side-inner {
-  padding: 16px 18px 0.35rem;
-  margin: -16px -18px 0;
-}
-
-.bk-side-inner.is-collapsed {
-  max-height: 248px;
-  padding-bottom: 2.35rem;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000000 0%,
-    #000000 58%,
-    rgba(0, 0, 0, 0.82) 70%,
-    rgba(0, 0, 0, 0.48) 82%,
-    rgba(0, 0, 0, 0.14) 93%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000000 0%,
-    #000000 58%,
-    rgba(0, 0, 0, 0.82) 70%,
-    rgba(0, 0, 0, 0.48) 82%,
-    rgba(0, 0, 0, 0.14) 93%,
-    transparent 100%
-  );
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-}
-
-.tiers-mini {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.62rem 0.75rem;
-  align-items: stretch;
-  margin-bottom: 0.7rem;
-}
-
-.tier-mini {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start;
-  text-align: left;
-  padding: 0.56rem 0.7rem;
-  border-radius: 11px;
-  background: rgba(5, 11, 31, 0.58);
-  border: 1px solid rgba(147, 197, 253, 0.24);
-  color: #ffffff;
-  cursor: pointer;
-  transition:
-    background-color var(--dur-contrast) var(--ease-contrast),
-    border-color var(--dur-contrast) var(--ease-contrast),
-    box-shadow var(--dur-contrast) var(--ease-contrast);
-}
-
-.tier-mini.act {
-  background-color: rgba(14, 165, 233, 0.22);
-  border-color: rgba(253, 224, 141, 0.82);
-}
-
-.tier-mini:hover {
-  background-color: rgba(18, 42, 98, 0.82);
-  border-color: rgba(253, 224, 141, 0.82);
-  animation: cardUnderglowDark 3.8s ease-in-out infinite alternate;
-}
-
-.tier-mini-top {
-  width: 100%;
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.24rem;
-}
-
-.tier-mini-pick {
-  font-size: 0.78rem;
-  color: var(--gold-l);
-  font-weight: 700;
-}
-
-.tier-mini strong {
-  display: block;
-  font-family: var(--fd);
-  font-size: 0.86rem;
-  line-height: 1.28;
-  margin-bottom: 0.14rem;
-}
-
-.tier-mini small {
-  display: block;
-  font-size: 0.72rem;
-  color: var(--tdm);
-  line-height: 1.35;
-}
-
-.tier-mini-list {
-  list-style: none;
-  padding: 0;
-  margin: 0.35rem 0 0;
-  font-size: 0.73rem;
-  color: var(--tdm);
-  display: grid;
-  gap: 0.22rem;
-}
-
-.tier-mini-list li::before {
-  content: "✦ ";
-  color: var(--gold-l);
+  border-top: 1px solid rgba(147, 197, 253, 0.16);
 }
 
 .faq-i {
-  border-bottom: 1px solid rgba(147, 197, 253, 0.18);
+  border-bottom: 1px solid rgba(147, 197, 253, 0.16);
 }
 
 .faq-t {
@@ -2693,12 +2579,14 @@ button, input, select, textarea {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.56rem 0;
+  gap: 0.75rem;
+  padding: 0.72rem 0;
   background: transparent;
   border: 0;
   color: #ffffff;
   font-weight: 600;
-  font-size: 0.83rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
   text-align: left;
   cursor: pointer;
   transition: color var(--dur-btn) var(--ease-contrast);
@@ -2708,36 +2596,23 @@ button, input, select, textarea {
   color: var(--gold-l);
 }
 
+.faq-icon {
+  color: var(--gold-l);
+  font-size: 1.05rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
 .faq-c {
   overflow: hidden;
   transition: max-height 0.35s var(--ease-bezier);
 }
 
 .faq-c p {
-  margin: 0 0 0.6rem;
-  font-size: 0.79rem;
+  margin: 0 0 0.72rem;
+  font-size: 0.81rem;
+  line-height: 1.56;
   color: var(--tdm);
-}
-
-.bk-fade {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 6;
-  pointer-events: none;
-}
-
-.bk-fade .gmore-btn {
-  pointer-events: auto;
-}
-
-.bk-less-row {
-  margin-top: auto;
-  padding-top: 0.85rem;
 }
 
 /* ==========================================================================
@@ -2746,7 +2621,7 @@ button, input, select, textarea {
 footer {
   background: #030716;
   border-top: 1px solid rgba(245, 196, 81, 0.28);
-  padding: 2.2rem 0 1.6rem;
+  padding: 1.35rem 0;
   color: var(--tdm);
   font-size: 0.82rem;
 }
@@ -2757,8 +2632,10 @@ footer {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding-bottom: 1.1rem;
-  border-bottom: 1px solid rgba(147, 197, 253, 0.14);
+}
+
+.fcopy {
+  margin: 0;
 }
 
 .mbk {
@@ -3236,7 +3113,6 @@ main > section:not(#hero):not(#about) .htl-stage,
 main > section:not(#hero):not(#about) .htl-slot,
 main > section:not(#hero):not(#about) .cstrip .cbox,
 main > section:not(#hero):not(#about) .fcard,
-main > section:not(#hero):not(#about) .tier-mini,
 main > section:not(#hero):not(#about) .fgr,
 main > section:not(#hero):not(#about) .faq-i,
 footer .fin,
@@ -3273,7 +3149,6 @@ main > section:not(#hero):not(#about).is-inview .htl-stage,
 main > section:not(#hero):not(#about).is-inview .htl-slot,
 main > section:not(#hero):not(#about).is-inview .cstrip .cbox,
 main > section:not(#hero):not(#about).is-inview .fcard,
-main > section:not(#hero):not(#about).is-inview .tier-mini,
 main > section:not(#hero):not(#about).is-inview .fgr,
 main > section:not(#hero):not(#about).is-inview .faq-i,
 footer.is-inview .fin,
@@ -3329,7 +3204,6 @@ main > section:not(#hero):not(#about).is-inview:not(.is-settled) .htl-slot:nth-c
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .ecard:nth-child(n+4),
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .htl-slot:nth-child(n+4),
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .efade,
-main > section:not(#hero):not(#about).is-inview:not(.is-settled) .tier-mini,
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .fgr,
 main > section:not(#hero):not(#about).is-inview:not(.is-settled) .faq-i { transition-delay: 0.64s; }
 
@@ -3451,8 +3325,7 @@ footer.is-inview:not(.is-settled) p { transition-delay: 0.20s; }
   .egrid,
   .cstrip,
   .fg,
-  .pg3,
-  .tiers-mini {
+  .pg3 {
     grid-template-columns: 1fr;
   }
   .eclip.is-collapsed {
@@ -3518,6 +3391,10 @@ footer.is-inview:not(.is-settled) p { transition-delay: 0.20s; }
     max-width: 88%;
     padding: 0.55rem 1rem;
   }
+  .fin {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3534,7 +3411,6 @@ footer.is-inview:not(.is-settled) p { transition-delay: 0.20s; }
   .cl:hover,
   .ab-pillar:hover,
   .cbox:hover,
-  .tier-mini:hover,
     .htl-card:hover::after,
   .ecard:hover::after,
   .ab-pillar:hover::after {
@@ -3558,7 +3434,6 @@ footer.is-inview:not(.is-settled) p { transition-delay: 0.20s; }
   main > section:not(#hero) .htl-slot,
   main > section:not(#hero) .cstrip .cbox,
   main > section:not(#hero) .fcard,
-  main > section:not(#hero) .tier-mini,
   main > section:not(#hero) .fgr,
   main > section:not(#hero) .faq-i,
   footer .fin,

@@ -1,5 +1,4 @@
 import { memo } from 'react';
-import { ASSETS } from '../data/assets';
 
 export default memo(function Footer({ t, onNavigate }) {
   function handleTop(e) {
@@ -11,19 +10,11 @@ export default memo(function Footer({ t, onNavigate }) {
 
   return (
     <footer id="footer">
-      <div className="c">
-        <div className="fin">
-          <a href="#hero" className="brand" onClick={handleTop}>
-            <span className="crest">
-              <img src={ASSETS.crest} alt="Nishinami" />
-            </span>
-            <span className="bn">NISHINAMI YOSAKOI</span>
-          </a>
-          <a href="#hero" className="btn btn-ol btn-sm" onClick={handleTop}>
-            {t.ft_top}
-          </a>
-        </div>
-        <p style={{ margin: '0.9rem 0 0' }}>{t.ft_copy}</p>
+      <div className="c fin">
+        <p className="fcopy">{t.ft_copy}</p>
+        <a href="#hero" className="btn btn-ol btn-sm" onClick={handleTop}>
+          {t.ft_top}
+        </a>
       </div>
     </footer>
   );

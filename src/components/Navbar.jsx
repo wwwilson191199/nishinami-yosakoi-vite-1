@@ -6,9 +6,9 @@ export default memo(function Navbar({ lang, setLang, t, activeSection, onNavigat
 
   const navItems = [
     { id: 'about', href: '#about', label: t.nav_about },
-    { id: 'gallery', href: '#gallery', label: t.nav_gallery },
     { id: 'repertoire', href: '#repertoire', label: t.nav_rep },
     { id: 'festivals', href: '#festivals', label: t.nav_fest },
+    { id: 'gallery', href: '#gallery', label: t.nav_gallery },
     { id: 'booking', href: '#booking', label: t.nav_book }
   ];
 

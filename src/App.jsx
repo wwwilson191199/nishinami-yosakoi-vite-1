@@ -11,13 +11,13 @@ import Footer from './components/Footer';
 import Modal from './components/Modal';
 import WaveDivider from './components/WaveDivider';
 
-const SECTION_IDS = ['hero', 'about', 'gallery', 'repertoire', 'festivals', 'booking', 'footer'];
+const SECTION_IDS = ['hero', 'about', 'repertoire', 'festivals', 'gallery', 'booking', 'footer'];
 const DOT_SECTIONS = [
   { id: 'hero', key: 'Hero' },
   { id: 'about', key: 'nav_about' },
-  { id: 'gallery', key: 'nav_gallery' },
   { id: 'repertoire', key: 'nav_rep' },
   { id: 'festivals', key: 'nav_fest' },
+  { id: 'gallery', key: 'nav_gallery' },
   { id: 'booking', key: 'nav_book' }
 ];
 
@@ -456,15 +456,15 @@ export default function App() {
 
         <About t={t} />
 
-        <Gallery lang={lang} t={t} onOpenModal={setModalItem} />
-
-        <WaveDivider bg="#0f2454" fill="#f4f9ff" />
+        <WaveDivider bg="#050b1f" fill="#f4f9ff" />
 
         <Repertoire lang={lang} t={t} onOpenModal={setModalItem} />
 
         <WaveDivider bg="#e7f2ff" fill="#050b1f" />
 
         <Festivals lang={lang} t={t} onOpenModal={setModalItem} />
+
+        <Gallery lang={lang} t={t} onOpenModal={setModalItem} />
 
         <Booking lang={lang} t={t} showToast={showToast} />
       </main>

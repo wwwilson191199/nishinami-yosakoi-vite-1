@@ -157,17 +157,18 @@ button, input, select, textarea {
   justify-content: center;
 }
 
+/* Seamless dark-section joins across #festivals -> #gallery -> #booking */
+#festivals.sec-d,
 #gallery.sec-d {
-  padding-top: 2.6rem;
-}
-
-/* Seamless #festivals -> #booking join (with WaveDivider removed between them) */
-#festivals.sec-d {
   background:
     linear-gradient(180deg, var(--s950) 0px, rgba(5, 11, 31, 0.72) 52px, rgba(5, 11, 31, 0) 150px),
     linear-gradient(0deg, var(--s950) 0px, rgba(5, 11, 31, 0.82) 64px, rgba(5, 11, 31, 0) 170px),
     radial-gradient(ellipse 72% 42% at 18% 50%, rgba(56, 189, 248, 0.13), transparent 64%),
     linear-gradient(180deg, var(--s950) 0%, var(--s900) 52%, var(--s950) 100%);
+}
+
+#gallery.sec-d {
+  padding-top: 2.5rem;
 }
 
 #booking.sec-d {

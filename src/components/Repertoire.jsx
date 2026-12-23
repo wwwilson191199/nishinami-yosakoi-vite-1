@@ -41,58 +41,68 @@ export default memo(function Repertoire({ lang, t, onOpenModal }) {
         <div className="ewrap">
           <div className={`eclip ${isCollapsed ? 'is-collapsed' : ''}`}>
             <div className="egrid">
-              {visibleDances.map((dance) => (
-                <article
-                  key={dance.id}
-                  className="cl ecard"
-                  onClick={() =>
-                    onOpenModal({
-                      image: dance.image,
-                      images: [dance.image],
-                      initialIndex: 0,
-                      badge: `${dance.year} · ${dance.eraTag[lang]}`,
-                      title: dance.title[lang],
-                      description: dance.description[lang],
-                      link: dance.link
-                    })
-                  }
-                >
-                  <div className="eb">
-                    <img
-                      src={dance.image}
-                      alt={dance.title[lang]}
-                      loading="lazy"
-                      decoding="async"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = ASSETS.era.hac_rua;
-                      }}
-                    />
-                    <div className="ebs">
-                      <span className="gcat" style={{ margin: 0 }}>
-                        {dance.eraTag[lang]}
-                      </span>
-                      <span className="ey">{dance.year}</span>
+              {visibleDances.map((dance) => {
+                const imgs =
+                  dance.images && dance.images.length ? dance.images : [dance.image];
+                return (
+                  <article
+                    key={dance.id}
+                    className="cl ecard"
+                    onClick={() =>
+                      onOpenModal({
+                        image: imgs[0],
+                        images: imgs,
+                        initialIndex: 0,
+                        badge: `${dance.year} · ${dance.eraTag[lang]}`,
+                        title: dance.title[lang],
+                        description: dance.description[lang],
+                        link: dance.link
+                      })
+                    }
+                  >
+                    <div className="eb">
+                      <img
+                        src={dance.image}
+                        alt={dance.title[lang]}
+                        loading="lazy"
+                        decoding="async"
+                        style={dance.imgPos ? { objectPosition: dance.imgPos } : undefined}
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = ASSETS.era.hac_rua;
+                        }}
+                      />
+                      {imgs.length > 1 && (
+                        <span className="eb-cnt">
+                          {imgs.length} {t.f_photos}
+                        </span>
+                      )}
+                      <div className="ebs">
+                        <span className="gcat" style={{ margin: 0 }}>
+                          {dance.eraTag[lang]}
+                        </span>
+                        <span className="ey">{dance.year}</span>
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="ebody">
-                    <h3>{dance.title[lang]}</h3>
-                    <small className="esub">{dance.subtitle[lang]}</small>
-                    <div className="efoot">
-                      <a
-                        href={dance.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-p btn-sm"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        {t.rep_watch}
-                      </a>
+                    <div className="ebody">
+                      <h3>{dance.title[lang]}</h3>
+                      <small className="esub">{dance.subtitle[lang]}</small>
+                      <div className="efoot">
+                        <a
+                          href={dance.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-p btn-sm"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          {t.rep_watch}
+                        </a>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           </div>
 

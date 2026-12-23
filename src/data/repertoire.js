@@ -5,7 +5,7 @@ export const REPERTOIRE = [
   {
     id: 'hac_rua',
     year: '2026',
-    eraTag: { en: 'Original · Super Yosakoi 2026', vi: 'Tự biên · Super Yosakoi 2026' },
+    eraTag: { en: 'Original', vi: 'Tự biên' },
     title: { en: 'Hạc trên lưng rùa', vi: 'Hạc trên lưng rùa' },
     subtitle: {
       en: 'Crane on the Turtle’s Back · 15th Anniversary & Tokyo Debut',
@@ -21,7 +21,7 @@ export const REPERTOIRE = [
   {
     id: 'ishin',
     year: '2016 · 2025',
-    eraTag: { en: 'Bakankiheitai Sister Bond', vi: 'Bản quyền Bakankiheitai' },
+    eraTag: { en: 'Bakankiheitai License', vi: 'Bản quyền Bakankiheitai' },
     title: { en: 'Ishin no Kotodama', vi: 'Ishin no Kotodama' },
     subtitle: {
       en: '維新の言霊 · Spirit Words of the Restoration',
@@ -36,8 +36,8 @@ export const REPERTOIRE = [
   },
   {
     id: 'yamatodamashii',
-    year: '2021 · 2024',
-    eraTag: { en: 'Bakankiheitai Heritage', vi: 'Bản quyền Bakankiheitai' },
+    year: '2020–2022',
+    eraTag: { en: 'Bakankiheitai License', vi: 'Bản quyền Bakankiheitai' },
     title: { en: 'Yamatodamashii', vi: 'Yamatodamashii' },
     subtitle: {
       en: '大和魂 · Indomitable Spirit',
@@ -45,8 +45,8 @@ export const REPERTOIRE = [
     },
     image: ASSETS.era.yamatodamashii,
     description: {
-      en: 'A commanding, high-intensity routine from sister team Bakankiheitai (music by Tagawa), performed at Vietnam Yosakoi Festival 2021 and reunited on stage with Bakankiheitai dancers in Hanoi in 2024.',
-      vi: 'Bài diễn mang khí chất mạnh mẽ của đội chị em Bakankiheitai, được Nishinami trình diễn tại Lễ hội Yosakoi Việt Nam 2021 và cùng giao lưu chung sân khấu với các thành viên Bakankiheitai năm 2024.'
+      en: 'A commanding, high-intensity routine licensed from sister team Bakankiheitai (music by Tagawa), performed across the 2020–2022 seasons including Vietnam Yosakoi Festival 2021 and reunited on stage with Bakankiheitai dancers in Hanoi.',
+      vi: 'Bài diễn bản quyền mang khí chất mạnh mẽ của đội chị em Bakankiheitai, gắn liền với giai đoạn 2020–2022 của Nishinami tại Lễ hội Yosakoi Việt Nam 2021 và các sân khấu giao lưu cùng thành viên Bakankiheitai.'
     },
     link: 'https://www.youtube.com/watch?v=1tPsVgfNwu4'
   },
@@ -54,22 +54,22 @@ export const REPERTOIRE = [
     id: 'genpei',
     year: '2024',
     eraTag: { en: 'Sanuki Maibito License', vi: 'Bản quyền Sanuki Maibito' },
-    title: { en: 'Genpei', vi: 'Genpei' },
+    title: { en: 'Genpei Hanagatari', vi: 'Genpei Hanagatari' },
     subtitle: {
-      en: '源平花語 · Genpei Hanagatari',
-      vi: '源平花語 · Khúc tráng ca Genpei Hanagatari'
+      en: '源平花語 · Epic Floral Chronicle',
+      vi: '源平花語 · Khúc tráng ca hoa ngữ'
     },
     image: ASSETS.era.genpei,
     description: {
-      en: 'Licensed from Sanuki Maibito (Kagawa Prefecture, Japan), dramatizing the epic Genpei floral chronicle with sweeping fan choreography at Vietnam Yosakoi Festival 2024 and Kanagawa Festival 2024.',
-      vi: 'Thuộc bản quyền đội Sanuki Maibito (tỉnh Kagawa, Nhật Bản), tái hiện khúc ca Genpei hào hùng và bi tráng tại Liên hoan Yosakoi Việt Nam 2024 và Lễ hội Kanagawa 2024.'
+      en: 'Licensed from Sanuki Maibito (Kagawa Prefecture, Japan), dramatizing the epic Genpei Hanagatari (源平花語) floral chronicle with sweeping fan choreography at Vietnam Yosakoi Festival 2024 and Kanagawa Festival 2024.',
+      vi: 'Thuộc bản quyền đội Sanuki Maibito (tỉnh Kagawa, Nhật Bản), tái hiện khúc tráng ca Genpei Hanagatari (源平花語) hào hùng và bi tráng tại Liên hoan Yosakoi Việt Nam 2024 và Lễ hội Kanagawa 2024.'
     },
     link: 'https://www.youtube.com/watch?v=k4g48C_7n10'
   },
   {
     id: 'neverland',
     year: '2023',
-    eraTag: { en: 'Fantasy Era · 2023', vi: 'Sắc màu Diệu kỳ · 2023' },
+    eraTag: { en: 'Original', vi: 'Tự biên' },
     title: { en: 'Neverland', vi: 'Neverland' },
     subtitle: {
       en: 'NEVERLAND · Youthful Wonder & Flight',
@@ -77,15 +77,15 @@ export const REPERTOIRE = [
     },
     image: ASSETS.era.neverland,
     description: {
-      en: 'A vibrant, theatrical routine celebrating boundless youth, adventure, and radiant smiles on the Vietnam Yosakoi Festival 2023 main stage.',
-      vi: 'Bài diễn rực rỡ sắc màu cổ tích và năng lượng tuổi trẻ bùng nổ trên sân khấu Liên hoan Yosakoi Việt Nam 2023.'
+      en: 'Original 2023 theatrical routine by Nishinami celebrating boundless youth, adventure, and radiant smiles on the Vietnam Yosakoi Festival 2023 main stage.',
+      vi: 'Bài diễn tự biên năm 2023 của Nishinami rực rỡ sắc màu cổ tích và năng lượng tuổi trẻ bùng nổ trên sân khấu Liên hoan Yosakoi Việt Nam 2023.'
     },
     link: 'https://www.youtube.com/watch?v=2WSnTO5flUc'
   },
   {
     id: 'hitotsu',
     year: '2019',
-    eraTag: { en: 'Unity Era · 2019', vi: 'Gắn kết · 2019' },
+    eraTag: { en: 'WAN! Yosakoi License', vi: 'Bản quyền WAN! Yosakoi' },
     title: { en: 'Hitotsu', vi: 'Hitotsu' },
     subtitle: {
       en: '「ひとつ」 · As One Heart',
@@ -93,15 +93,15 @@ export const REPERTOIRE = [
     },
     image: ASSETS.era.hitotsu,
     description: {
-      en: 'Performed at Hanoi Cherry Blossom Festival (Sakura Matsuri) 2019, embodying solidarity as dozens of dancers move and strike naruko as a single pulse.',
-      vi: 'Dấu ấn rực rỡ tại Lễ hội Hoa Anh Đào Hà Nội 2019, thể hiện tinh thần đoàn kết khi hàng chục vũ công cùng gõ nhịp Naruko hòa làm một.'
+      en: 'Licensed from WAN! Yosakoi and performed at Hanoi Cherry Blossom Festival (Sakura Matsuri) 2019, embodying solidarity as dozens of dancers move and strike naruko as a single pulse.',
+      vi: 'Bài diễn bản quyền từ đội WAN! Yosakoi ghi dấu ấn rực rỡ tại Lễ hội Hoa Anh Đào Hà Nội 2019, thể hiện tinh thần gắn kết khi hàng chục vũ công cùng gõ nhịp Naruko hòa làm một.'
     },
     link: 'https://www.youtube.com/watch?v=8MTtPXcMskw'
   },
   {
     id: 'the_dream',
     year: '2018',
-    eraTag: { en: 'Matenrou Era · 2018', vi: 'Khát vọng · 2018' },
+    eraTag: { en: 'Yubukai (勇舞会) License', vi: 'Bản quyền Yubukai (勇舞会)' },
     title: { en: 'The Dream', vi: 'The Dream' },
     subtitle: {
       en: 'THE DREAM 摩天楼 · Skyscraper Ambition',
@@ -109,31 +109,31 @@ export const REPERTOIRE = [
     },
     image: ASSETS.era.the_dream,
     description: {
-      en: 'Dynamic 2018 showcase fusing modern theatrical flair and sharp synchronized formations under the banner “THE DREAM — Matenrou”.',
-      vi: 'Bài diễn mùa lễ hội 2018 mang phong cách hiện đại, đội hình biến hóa sắc nét cùng khát vọng vươn cao không ngừng của đại gia đình nhà Sóng.'
+      en: 'Licensed from Yubukai (勇舞会), this dynamic 2018 showcase fuses modern theatrical flair and sharp synchronized formations under the banner “THE DREAM — Matenrou”.',
+      vi: 'Bài diễn bản quyền từ đội Yubukai (勇舞会) trong mùa lễ hội 2018, mang phong cách hiện đại, đội hình biến hóa sắc nét cùng khát vọng vươn cao không ngừng của đại gia đình nhà Sóng.'
     },
     link: 'https://www.youtube.com/watch?v=tdmhO7bd7qk'
   },
   {
     id: 'shunpuu',
-    year: 'Era Classic',
-    eraTag: { en: 'Spring Breeze Archive', vi: 'Ký ức Ngọn gió Xuân' },
-    title: { en: 'Shunpuu', vi: 'Shunpuu' },
+    year: '2017',
+    eraTag: { en: 'Bakankiheitai License', vi: 'Bản quyền Bakankiheitai' },
+    title: { en: 'Shunpuu no Todoroki', vi: 'Shunpuu no Todoroki' },
     subtitle: {
-      en: '春風 · Breeze of Spring',
-      vi: '春風 · Ngọn gió mùa xuân'
+      en: '瞬風の轟 · Roar of the Swift Gale',
+      vi: '瞬風の轟 · Tiếng vang của ngọn gió lốc'
     },
     image: ASSETS.era.shunpuu,
     description: {
-      en: 'A beloved classic from Nishinami’s foundational Bakankiheitai exchange years, pairing flowing sleeves with joyful, uplifting spring rhythms.',
-      vi: 'Một trong những bài diễn kinh điển gắn liền với thời kỳ giao lưu cùng các bác Bakankiheitai, mang giai điệu tươi sáng như làn gió xuân.'
+      en: 'Licensed from sister team Bakankiheitai — Shunpuu no Todoroki (瞬風の轟) was performed by Nishinami during the 2017 season, pairing surging rhythms with fierce, gale-force Yosakoi energy.',
+      vi: 'Bài diễn bản quyền từ đội kết nghĩa Bakankiheitai — Shunpuu no Todoroki (瞬風の轟) được Nishinami trình diễn trong mùa lễ hội 2017 với nhịp phách dồn dập và khí thế mạnh mẽ như ngọn gió lốc.'
     },
     link: 'https://nishinami.wordpress.com/'
   },
   {
     id: 'bakan_no_kodou',
-    year: 'Era Classic',
-    eraTag: { en: 'Bakankiheitai Classic', vi: 'Ký ức Bakankiheitai' },
+    year: '2015',
+    eraTag: { en: 'Bakankiheitai License', vi: 'Bản quyền Bakankiheitai' },
     title: { en: 'Bakan no Kodou', vi: 'Bakan no Kodou' },
     subtitle: {
       en: '馬関の鼓動 · Heartbeat of Bakan',
@@ -141,8 +141,26 @@ export const REPERTOIRE = [
     },
     image: ASSETS.era.bakan_no_kodou,
     description: {
-      en: 'Resounding taiko percussion and bold martial Yosakoi stances celebrating Shimonoseki (Bakan) and our enduring bond with Bakankiheitai.',
-      vi: 'Tiếng trống hào sảng và thế đứng mạnh mẽ tôn vinh vùng đất Shimonoseki (Bakan), mở đầu cho chặng đường gắn kết giữa Nishinami và Bakankiheitai.'
+      en: 'Licensed from Bakankiheitai for Nishinami’s 2015 season, featuring resounding taiko percussion and bold martial Yosakoi stances celebrating Shimonoseki (Bakan) and our enduring sister-team bond.',
+      vi: 'Bài diễn bản quyền từ đội kết nghĩa Bakankiheitai năm 2015 với tiếng trống hào sảng và thế đứng mạnh mẽ tôn vinh vùng đất Shimonoseki (Bakan), mở đầu cho chặng đường gắn kết giữa hai đội.'
+    },
+    link: 'https://nishinami.wordpress.com/'
+  },
+  {
+    id: 'otokonara',
+    year: '2014',
+    eraTag: { en: 'Sō-odori', vi: 'Nhảy tập thể' },
+    title: { en: 'Otokonara', vi: 'Otokonara' },
+    subtitle: {
+      en: '男なら · Early-Days Ensemble Rhythm',
+      vi: '男なら · Nhịp phách gắn kết thuở ban đầu'
+    },
+    image: ASSETS.era.otokonara,
+    images: ASSETS.era.otokonaraGallery,
+    imgPos: 'center 42%',
+    description: {
+      en: 'The classic Yosakoi ensemble routine (Sō-odori) Otokonara (男なら) from Nishinami’s 2014 season—cherished memories of early-generation members performing in the team’s signature blue-and-white Chu Văn An pomelo-crest costumes.',
+      vi: 'Bài nhảy tập thể (Sō-odori) Otokonara (男なら) gắn liền với mùa hoạt động năm 2014—lưu giữ kỷ niệm của những thế hệ đầu tiên nhà Sóng trong tà áo xanh trắng mang họa tiết hoa và lá bưởi Chu Văn An.'
     },
     link: 'https://nishinami.wordpress.com/'
   }
@@ -182,7 +200,8 @@ export const GALLERY_ITEMS = [
     },
     description: dance.description,
     image: dance.image,
-    images: [dance.image],
+    images: dance.images && dance.images.length ? dance.images : [dance.image],
+    imgPos: dance.imgPos,
     initialIndex: 0,
     link: dance.link
   }))

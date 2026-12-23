@@ -102,6 +102,7 @@ export default memo(function Gallery({ lang, t, onOpenModal }) {
                       alt={item.title[lang]}
                       loading="lazy"
                       decoding="async"
+                      style={item.imgPos ? { objectPosition: item.imgPos } : undefined}
                       onError={(e) => {
                         e.currentTarget.onerror = null;
                         e.currentTarget.src = ASSETS.era.hac_rua;

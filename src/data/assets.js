@@ -1,3 +1,8 @@
+import otokonara1 from '../assets/era/otokonara_1.jpg';
+import otokonara2 from '../assets/era/otokonara_2.jpg';
+import otokonara3 from '../assets/era/otokonara_3.jpg';
+import otokonara4 from '../assets/era/otokonara_4.jpg';
+
 export const ASSETS = {
   hero: '/images/vyf2.jpg',
   heroFallbacks: [
@@ -18,7 +23,9 @@ export const ASSETS = {
     genpei: '/images/era/genpei.jpg',
     neverland: '/images/era/neverland.jpg',
     shunpuu: '/images/era/shunpuu.jpg',
-    bakan_no_kodou: '/images/era/bakan_no_kodou.jpg'
+    bakan_no_kodou: '/images/era/bakan_no_kodou.jpg',
+    otokonara: otokonara1,
+    otokonaraGallery: [otokonara1, otokonara2, otokonara3, otokonara4]
   },
   festivals: {
     akithanhthuy: '/images/festivals/akithanhthuy.jpg',

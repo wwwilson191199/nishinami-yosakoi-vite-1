@@ -63,7 +63,7 @@ export default memo(function About({ t }) {
                 <div className="hsl">{t.st_yrs}</div>
               </div>
               <div className="hstat-i">
-                <div className="hsv">9+</div>
+                <div className="hsv">10+</div>
                 <div className="hsl">{t.st_rep}</div>
               </div>
             </div>

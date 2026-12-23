@@ -354,7 +354,17 @@ export default function App() {
     }
 
     function onWheel(e) {
-      if (modalItem || e.ctrlKey || e.metaKey || window.innerWidth <= 820) return;
+      if (
+        modalItem ||
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.body.classList.contains('is-gallery-fs') ||
+        e.ctrlKey ||
+        e.metaKey ||
+        window.innerWidth <= 820
+      ) {
+        return;
+      }
 
       // Allow horizontal wheel/trackpad swipe on the horizontal Festivals timeline
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) return;
@@ -394,7 +404,15 @@ export default function App() {
     }
 
     function onKeyDown(e) {
-      if (modalItem || window.innerWidth <= 820) return;
+      if (
+        modalItem ||
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.body.classList.contains('is-gallery-fs') ||
+        window.innerWidth <= 820
+      ) {
+        return;
+      }
       const tag = e.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) {
         return;

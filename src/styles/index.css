@@ -1915,6 +1915,103 @@ button, input, select, textarea {
   fill: #0f2454;
 }
 
+/* View in Full Screen / Exit Full Screen Stage Controls */
+.gal-c {
+  position: relative;
+  z-index: 1;
+}
+
+body.is-gallery-fs-lock {
+  overflow: hidden;
+}
+
+#gallery[data-fs="true"] {
+  z-index: 2100;
+}
+
+#gallery[data-fs="true"] .gal-c {
+  z-index: 2100;
+}
+
+.gstage-fs {
+  position: absolute;
+  left: 1.05rem;
+  bottom: 0.9rem;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.24rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(6, 13, 32, 0.52);
+  border: 1px solid rgba(253, 224, 141, 0.36);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(2, 6, 20, 0.36);
+  color: rgba(244, 248, 255, 0.94);
+  font-family: var(--fb);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-btn) var(--ease-contrast),
+    border-color var(--dur-btn) var(--ease-contrast),
+    color var(--dur-btn) var(--ease-contrast),
+    box-shadow var(--dur-btn) var(--ease-contrast);
+}
+
+.gstage-fs-ico {
+  width: 12.5px;
+  height: 12.5px;
+  flex-shrink: 0;
+  color: var(--gold-l);
+  transition: color var(--dur-btn) var(--ease-contrast);
+}
+
+.gstage-fs:hover {
+  background: var(--gold-l);
+  border-color: var(--gold);
+  color: var(--s950);
+  box-shadow: 0 6px 18px rgba(245, 196, 81, 0.34);
+}
+
+.gstage-fs:hover .gstage-fs-ico {
+  color: var(--s950);
+}
+
+.gstage-fs-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 1.05rem;
+  z-index: 6;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(253, 224, 141, 0.44);
+  background: rgba(5, 11, 31, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 1.28rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(2, 6, 20, 0.62);
+  transition:
+    background-color var(--dur-btn) var(--ease-contrast),
+    border-color var(--dur-btn) var(--ease-contrast),
+    color var(--dur-btn) var(--ease-contrast);
+}
+
+.gstage-fs-close:hover {
+  background: var(--gold-l);
+  border-color: var(--gold);
+  color: var(--s950);
+}
+
 /* Simplified, Low-Opacity Counter Pillbox (Tabular Numerals = Zero Width Shift) */
 .gstage-cnt {
   position: absolute;
@@ -1923,15 +2020,15 @@ button, input, select, textarea {
   z-index: 5;
   display: inline-flex;
   align-items: center;
-  padding: 0.16rem 0.58rem;
+  padding: 0.22rem 0.62rem;
   border-radius: 999px;
-  background: rgba(6, 13, 32, 0.34);
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(6, 13, 32, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: rgba(240, 246, 255, 0.86);
+  color: rgba(240, 246, 255, 0.88);
   font-family: var(--fb);
-  font-size: 0.67rem;
+  font-size: 0.68rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
@@ -2052,6 +2149,91 @@ button, input, select, textarea {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* Fullscreen Gallery Mode (Native Top-Layer :fullscreen + Fixed Viewport Fallback .is-fs) */
+.gviewer.is-fs {
+  position: fixed;
+  inset: 0;
+  z-index: 2150;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.gviewer:fullscreen,
+.gviewer:-webkit-full-screen,
+.gviewer.is-fs {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  border-radius: 0;
+  border: 0;
+  background: #020510;
+  box-shadow: none;
+  contain: layout paint;
+}
+
+.gviewer:fullscreen .gstage,
+.gviewer:-webkit-full-screen .gstage,
+.gviewer.is-fs .gstage {
+  flex: 1 1 0%;
+  min-height: 0;
+  height: auto;
+  cursor: default;
+  contain: layout paint;
+  background:
+    radial-gradient(
+      ellipse 72% 72% at 50% 52%,
+      rgba(12, 30, 74, 0.36) 0%,
+      rgba(3, 8, 22, 0.97) 74%,
+      #01030a 100%
+    );
+}
+
+.gviewer:fullscreen .gstage-nav,
+.gviewer:-webkit-full-screen .gstage-nav,
+.gviewer.is-fs .gstage-nav {
+  width: 56px;
+  height: 56px;
+}
+
+.gviewer:fullscreen .gstage-nav.is-prev,
+.gviewer:-webkit-full-screen .gstage-nav.is-prev,
+.gviewer.is-fs .gstage-nav.is-prev {
+  left: 1.35rem;
+}
+
+.gviewer:fullscreen .gstage-nav.is-next,
+.gviewer:-webkit-full-screen .gstage-nav.is-next,
+.gviewer.is-fs .gstage-nav.is-next {
+  right: 1.35rem;
+}
+
+.gviewer:fullscreen .gstrip-wrap,
+.gviewer:-webkit-full-screen .gstrip-wrap,
+.gviewer.is-fs .gstrip-wrap {
+  flex: 0 0 76px;
+  height: 76px;
+  padding: 6px 1.1rem max(6px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(5, 12, 34, 0.98) 0%, #020510 100%);
+}
+
+.gviewer:fullscreen .gstrip,
+.gviewer:-webkit-full-screen .gstrip,
+.gviewer.is-fs .gstrip {
+  --gth-w: 54px;
+  --gth-gap: 7px;
+  height: 62px;
+}
+
+.gviewer:fullscreen .gthumb,
+.gviewer:-webkit-full-screen .gthumb,
+.gviewer.is-fs .gthumb {
+  height: 46px;
 }
 
 /* Repertoire Cards & Masked Collapse */
@@ -3562,10 +3744,45 @@ footer.is-inview:not(.is-settled) p { transition-delay: 0.20s; }
   .gstage-nav.is-next {
     right: 0.55rem;
   }
+  .gstage-fs {
+    left: 0.68rem;
+    bottom: 0.65rem;
+    padding: 0.2rem 0.58rem;
+    font-size: 0.63rem;
+  }
+  .gstage-fs-close {
+    top: 0.65rem;
+    right: 0.68rem;
+    width: 34px;
+    height: 34px;
+    font-size: 1.15rem;
+  }
+  .gviewer.is-fs .gmeta-row,
+  .gviewer:fullscreen .gmeta-row,
+  .gviewer:-webkit-full-screen .gmeta-row {
+    left: 3.1rem;
+    right: 3.1rem;
+  }
+  .gviewer.is-fs .gstage-nav,
+  .gviewer:fullscreen .gstage-nav,
+  .gviewer:-webkit-full-screen .gstage-nav {
+    width: 42px;
+    height: 42px;
+  }
+  .gviewer.is-fs .gstage-nav.is-prev,
+  .gviewer:fullscreen .gstage-nav.is-prev,
+  .gviewer:-webkit-full-screen .gstage-nav.is-prev {
+    left: 0.65rem;
+  }
+  .gviewer.is-fs .gstage-nav.is-next,
+  .gviewer:fullscreen .gstage-nav.is-next,
+  .gviewer:-webkit-full-screen .gstage-nav.is-next {
+    right: 0.65rem;
+  }
   .gstage-cnt {
     right: 0.68rem;
     bottom: 0.65rem;
-    padding: 0.16rem 0.52rem;
+    padding: 0.18rem 0.52rem;
   }
   .gstrip-wrap {
     height: 58px;

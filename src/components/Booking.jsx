@@ -33,8 +33,7 @@ export default memo(function Booking({ lang, t, showToast }) {
       `• Target Date: ${targetDate}`,
       notes.trim() ? `• Venue / Routine Notes: ${notes.trim()}` : null
     ].filter(Boolean);
-    return lines.join('
-');
+    return lines.join('\n');
   }
 
   async function handleSubmit(e) {

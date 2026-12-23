@@ -3,66 +3,6 @@ import { ASSETS } from '../data/assets';
 import { KasumiCloud } from './JapaneseMotifs';
 import { upscaleHeroWithFacialIntegrity } from '../utils/upscaleHeroImage';
 
-function CrestHaloRing() {
-  return (
-    <svg
-      className="hcrest-ring"
-      viewBox="0 0 132 132"
-      fill="none"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="hcr-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#fffef7" />
-          <stop offset="45%" stopColor="#fde68a" />
-          <stop offset="100%" stopColor="#d99b26" />
-        </linearGradient>
-        <linearGradient id="hcr-sky" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#e0f2fe" />
-          <stop offset="55%" stopColor="#38bdf8" />
-          <stop offset="100%" stopColor="#fde08d" />
-        </linearGradient>
-      </defs>
-      {/* Outer dashed Kinpaku gold orbit */}
-      <circle
-        cx="66"
-        cy="66"
-        r="62"
-        stroke="url(#hcr-gold)"
-        strokeOpacity="0.62"
-        strokeWidth="1.15"
-        strokeDasharray="4 4"
-      />
-      {/* Mid West Lake sky-crystal & gold ring */}
-      <circle
-        cx="66"
-        cy="66"
-        r="56.5"
-        stroke="url(#hcr-sky)"
-        strokeOpacity="0.82"
-        strokeWidth="1.45"
-      />
-      {/* 4 Cardinal 4-point star finials */}
-      <path
-        d="M66 0.5 Q66 4.5 70 4.5 Q66 4.5 66 8.5 Q66 4.5 62 4.5 Q66 4.5 66 0.5 Z"
-        fill="#fff7d6"
-      />
-      <path
-        d="M66 123.5 Q66 127.5 70 127.5 Q66 127.5 66 131.5 Q66 127.5 62 127.5 Q66 127.5 66 123.5 Z"
-        fill="#fde68a"
-      />
-      <path
-        d="M0.5 66 Q4.5 66 4.5 62 Q4.5 66 8.5 66 Q4.5 66 4.5 70 Q4.5 66 0.5 66 Z"
-        fill="#7dd3fc"
-      />
-      <path
-        d="M123.5 66 Q127.5 66 127.5 62 Q127.5 66 131.5 66 Q127.5 66 127.5 70 Q127.5 66 123.5 66 Z"
-        fill="#7dd3fc"
-      />
-    </svg>
-  );
-}
-
 function GoldFiligreeWing({ flip = false }) {
   const gradId = flip ? 'hwg-r' : 'hwg-l';
   const skyGradId = flip ? 'hws-r' : 'hws-l';
@@ -191,18 +131,11 @@ export default memo(function Hero({ t }) {
 
       <div className="c hgrid">
         <div className="htop">
-          <div className="hcrest-wrap">
-            <span className="hcrest-aura" aria-hidden="true" />
-            <CrestHaloRing />
-            <div className="hcrest">
-              <img src={ASSETS.crest} alt="Official Nishinami Yosakoi Crest" />
-            </div>
+          <div className="hcrest">
+            <img src={ASSETS.crest} alt="Official Nishinami Yosakoi Crest" />
           </div>
 
-          <h1 className="htitle" aria-label="Nishinami Yosakoi">
-            <span className="htitle-main">NISHINAMI</span>
-            <span className="htitle-accent">YOSAKOI</span>
-          </h1>
+          <h1 className="htitle">NISHINAMI YOSAKOI</h1>
 
           <div className="hsub-row">
             <span className="hsub-line" aria-hidden="true" />

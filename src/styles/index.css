@@ -952,26 +952,15 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   6. Hero Section — Ceremonial Crest Medallion & Dual-Tone Engraved Typography
+   6. Hero Section — Clean Proportional Crest & Single-Tone Display Wordmark
    ========================================================================== */
-@keyframes crestAuraPulse {
-  0% {
-    opacity: 0.58;
-    transform: scale(0.97);
-  }
-  100% {
-    opacity: 0.95;
-    transform: scale(1.04);
-  }
-}
-
 .hero {
   position: relative;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: calc(var(--nav) + 0.95rem) 0 1.4rem;
+  padding: calc(var(--nav) + 0.85rem) 0 1.4rem;
   overflow: hidden;
   background: var(--s950);
 }
@@ -1039,7 +1028,7 @@ button, input, select, textarea {
   align-items: center;
   text-align: center;
   justify-content: flex-start;
-  min-height: calc(100svh - var(--nav) - 2.35rem);
+  min-height: calc(100svh - var(--nav) - 2.25rem);
 }
 
 .htop {
@@ -1048,14 +1037,14 @@ button, input, select, textarea {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 0.15rem 1.5rem 0.6rem;
+  padding: 0.1rem 1.5rem 0.55rem;
 }
 
 /* Soft unbordered atmospheric contrast cushion behind logo, title & slogan */
 .htop::before {
   content: "";
   position: absolute;
-  inset: -26px -90px -34px;
+  inset: -24px -96px -32px;
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(
@@ -1067,110 +1056,41 @@ button, input, select, textarea {
   );
 }
 
-/* Standout Ceremonial Crest Medallion */
-.hcrest-wrap {
-  position: relative;
-  width: clamp(92px, 9.6vw, 120px);
-  height: clamp(92px, 9.6vw, 120px);
-  margin: 0 auto 0.55rem;
-  display: grid;
-  place-items: center;
-}
-
-.hcrest-aura {
-  position: absolute;
-  inset: -12px;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(
-    circle,
-    rgba(253, 224, 141, 0.34) 0%,
-    rgba(56, 189, 248, 0.28) 44%,
-    rgba(14, 165, 233, 0.08) 68%,
-    transparent 100%
-  );
-  animation: crestAuraPulse 4.4s ease-in-out infinite alternate;
-  will-change: opacity, transform;
-}
-
-.hcrest-ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  filter: drop-shadow(0 2px 10px rgba(245, 196, 81, 0.38));
-}
-
+/* Clean, Larger Proportional Crest — Minimal Single Hairline Rim */
 .hcrest {
-  position: relative;
-  z-index: 1;
-  width: 76%;
-  height: 76%;
-  padding: 8px;
+  width: clamp(86px, 8.8vw, 114px);
+  height: clamp(86px, 8.8vw, 114px);
+  margin: 0 auto 0.55rem;
+  padding: 7px;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 35% 28%, rgba(125, 211, 252, 0.42), rgba(10, 25, 64, 0.92) 66%, rgba(4, 10, 28, 0.98) 100%);
-  border: 2px solid rgba(254, 240, 186, 0.92);
-  box-shadow:
-    0 10px 28px rgba(2, 6, 23, 0.85),
-    0 0 24px rgba(245, 196, 81, 0.36),
-    0 0 36px rgba(56, 189, 248, 0.32),
-    inset 0 1px 6px rgba(255, 255, 255, 0.42);
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(15, 36, 84, 0.56) 0%,
+    rgba(5, 13, 36, 0.72) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 10px 26px rgba(2, 6, 23, 0.62);
 }
 
 .hcrest img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 2px 6px rgba(2, 8, 24, 0.68)) contrast(1.06) saturate(1.08);
+  filter: drop-shadow(0 2px 8px rgba(2, 8, 24, 0.65));
 }
 
-/* Overhauled Sculptural Two-Tone Team Wordmark */
+/* Larger Single-Color Team Wordmark */
 .htitle {
   font-family: var(--fs-emblem);
-  font-size: clamp(2.05rem, 4.45vw, 3.6rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: 0.1em;
-  margin: 0 0 0.32rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.32em;
-  filter:
-    drop-shadow(0 2px 3px rgba(2, 6, 22, 0.96))
-    drop-shadow(0 8px 24px rgba(3, 9, 28, 0.88));
-}
-
-.htitle-main {
-  background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #f8fbff 42%,
-    #dbeafe 82%,
-    #93c5fd 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
-.htitle-accent {
+  font-size: clamp(2.45rem, 5.35vw, 4.42rem);
   font-weight: 700;
-  background: linear-gradient(
-    180deg,
-    #fffef7 0%,
-    #fef0b8 38%,
-    #f6c957 78%,
-    #d99824 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  line-height: 1.06;
+  letter-spacing: 0.085em;
+  margin: 0 0 0.3rem;
+  color: #ffffff;
+  text-shadow:
+    0 2px 4px rgba(2, 6, 22, 0.95),
+    0 8px 26px rgba(3, 9, 28, 0.88);
 }
 
 /* Framed Japanese Subtitle */
@@ -1179,7 +1099,7 @@ button, input, select, textarea {
   align-items: center;
   justify-content: center;
   gap: 0.72rem;
-  margin-bottom: 0.52rem;
+  margin-bottom: 0.48rem;
 }
 
 .hsub-line {
@@ -1196,7 +1116,7 @@ button, input, select, textarea {
   display: block;
   font-family: var(--fs-jp);
   font-weight: 600;
-  font-size: clamp(0.92rem, 1.55vw, 1.16rem);
+  font-size: clamp(0.94rem, 1.6vw, 1.18rem);
   letter-spacing: 0.24em;
   padding-left: 0.24em;
   color: #e0f2fe;
@@ -1205,7 +1125,7 @@ button, input, select, textarea {
     0 0 18px rgba(56, 189, 248, 0.35);
 }
 
-/* Overhauled Calligraphic Slogan & Dual-Tone Azure/Gold Filigree */
+/* Calligraphic Slogan & Dual-Tone Azure/Gold Filigree */
 .hslogan {
   display: flex;
   align-items: center;
@@ -3344,9 +3264,13 @@ footer.is-inview:not(.is-settled) p { transition-delay: 0.20s; }
     font-size: 1.05rem;
     white-space: normal;
   }
+  .hcrest {
+    width: 78px;
+    height: 78px;
+  }
   .htitle {
-    letter-spacing: 0.07em;
-    gap: 0.22em;
+    font-size: clamp(1.85rem, 7.6vw, 2.35rem);
+    letter-spacing: 0.06em;
   }
   .hsub-line {
     width: 18px;
@@ -3371,7 +3295,6 @@ footer.is-inview:not(.is-settled) p { transition-delay: 0.20s; }
   .wv-garland-sparkles,
   .wv-clouds,
   .jp-orn-wave,
-  .hcrest-aura,
   .hstats:hover,
   .cd:hover,
   .cl:hover,

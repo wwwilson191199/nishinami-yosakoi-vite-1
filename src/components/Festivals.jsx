@@ -143,11 +143,13 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
     const slots = el.querySelectorAll('.htl-slot');
     if (!slots.length) return null;
     const firstLeft = slots[0].offsetLeft;
+    const cardW = slots[0].offsetWidth;
     const stride =
       slots.length > 1
         ? slots[1].offsetLeft - firstLeft
-        : slots[0].offsetWidth;
-    const visibleCount = stride > 0 && el.clientWidth / stride >= 1.55 ? 2 : 1;
+        : cardW;
+    const centerSpan = el.clientWidth - 2 * firstLeft;
+    const visibleCount = cardW > 0 && centerSpan > cardW * 1.5 ? 2 : 1;
     const maxIdx = Math.max(0, slots.length - visibleCount);
     return { el, slots, firstLeft, stride, visibleCount, maxIdx };
   }, []);

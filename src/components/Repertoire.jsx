@@ -36,9 +36,6 @@ export default memo(function Repertoire({ lang, t, onOpenModal }) {
           <span className="eye d">{t.rep_eye}</span>
           <h2 className="st">{t.rep_title}</h2>
           <WaveOrnament variant="light" />
-          <p className="ss" style={{ color: 'var(--tlm)' }}>
-            {t.rep_sub}
-          </p>
         </div>
 
         <div className="ewrap">
@@ -82,9 +79,7 @@ export default memo(function Repertoire({ lang, t, onOpenModal }) {
                   <div className="ebody">
                     <h3>{dance.title[lang]}</h3>
                     <small className="esub">{dance.subtitle[lang]}</small>
-                    <p className={isCollapsed ? 'eclamp' : ''}>{dance.description[lang]}</p>
                     <div className="efoot">
-                      <span className="btn btn-od btn-sm">{t.rep_details}</span>
                       <a
                         href={dance.link}
                         target="_blank"

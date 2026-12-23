@@ -19,6 +19,16 @@ export const I18N = {
       'Born on June 27, 2011 at Chu Văn An High School (Trường Bưởi) beside West Lake and named Nishinami (西波 — “Waves of the West”) in 2012, uniting nearly 100 multi-generation Hanoi dancers under Captain Dương Ánh Ngọc.',
     ab_q:
       '“Yosakoi does not ask you to be brilliant on day one—only sincere enough to step in and grow together as one team.”',
+    ab_q1:
+      '“Yosakoi does not ask you to be brilliant on day one—only sincere enough to step in and grow together as one team.”',
+    ab_q1_by: 'Spirit of the Wave · Since 2011',
+    ab_q2:
+      '“Every strike of the naruko is a heartbeat of youth—where hours of sweat on the practice ground turn into radiant smiles under the stage lights.”',
+    ab_q2_by: 'Naruko & Stage Pulse',
+    ab_q3:
+      '“From the waves of West Lake to international festival avenues, we carry Vietnamese heritage forward with the unyielding fire of Yosakoi.”',
+    ab_q3_by: 'Hanoi Heritage · Global Stage',
+    ab_ms_eye: '15-Year Journey in Numbers',
     p1_t: 'Pomelo Blossom Roots',
     p1_d:
       'Our crest honors Trường Bưởi (Chu Văn An High School) paired with the blue-and-white wave spirit of West Lake.',
@@ -40,9 +50,6 @@ export const I18N = {
     gal_less: '↑ Show Less',
     rep_eye: 'Era Repertoire',
     rep_title: 'Dances From Our Journey',
-    rep_sub:
-      'All 9 named dances from the “Nishi era 2026” archive. Click any card for full story and performance video links.',
-    rep_details: 'Details',
     rep_watch: 'Watch ↗',
     rep_more: 'Show All 9 Dances',
     rep_less: '↑ Show Less Dances',
@@ -117,6 +124,16 @@ export const I18N = {
       'Khởi nguồn ngày 27/06/2011 tại THPT Chu Văn An (Trường Bưởi) bên bờ Hồ Tây và mang tên Nishinami (西波 — “Ngọn sóng phương Tây”) từ năm 2012, quy tụ gần 100 thành viên đa thế hệ dưới sự dẫn dắt của Đội trưởng Dương Ánh Ngọc.',
     ab_q:
       '“Yosakoi không cần bạn phải giỏi ngay từ ngày đầu tiên—chỉ cần đủ chân thành để bước vào và cùng nhau trưởng thành như một tập thể.”',
+    ab_q1:
+      '“Yosakoi không cần bạn phải giỏi ngay từ ngày đầu tiên—chỉ cần đủ chân thành để bước vào và cùng nhau trưởng thành như một tập thể.”',
+    ab_q1_by: 'Tinh thần Nhà Sóng · Từ 2011',
+    ab_q2:
+      '“Mỗi tiếng gõ Naruko vang lên là một nhịp tim tuổi trẻ—nơi mồ hôi trên sân tập hóa thành nụ cười rực rỡ dưới ánh đèn sân khấu.”',
+    ab_q2_by: 'Nhịp phách Naruko & Ánh đèn Sân khấu',
+    ab_q3:
+      '“Từ ngọn sóng Hồ Tây đến những đại lộ lễ hội quốc tế, chúng tôi kể câu chuyện văn hóa Việt bằng ngọn lửa nhiệt huyết của Yosakoi.”',
+    ab_q3_by: 'Bản sắc Hà Nội · Vươn tầm Quốc tế',
+    ab_ms_eye: 'Dấu ấn Chặng đường 15 Năm',
     p1_t: 'Cội nguồn Hoa Bưởi',
     p1_d:
       'Logo hoa và lá bưởi tri ân mái trường Bưởi – Chu Văn An hòa cùng sắc xanh trắng của sóng nước Hồ Tây.',
@@ -138,9 +155,6 @@ export const I18N = {
     gal_less: '↑ Thu gọn thư viện',
     rep_eye: 'Kho tàng Bài diễn',
     rep_title: 'Dấu ấn Vũ đạo Nishinami',
-    rep_sub:
-      'Trọn bộ 9 bài diễn tiêu biểu từ tư liệu “Nishi era 2026”. Nhấn vào từng thẻ để xem câu chuyện và link video biểu diễn.',
-    rep_details: 'Chi tiết',
     rep_watch: 'Xem video ↗',
     rep_more: 'Xem trọn bộ 9 bài diễn',
     rep_less: '↑ Thu gọn bài diễn',

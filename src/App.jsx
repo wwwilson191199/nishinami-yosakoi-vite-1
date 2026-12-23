@@ -231,7 +231,7 @@ export default function App() {
 
   // First-time scroll reveal observer + off-screen continuous SVG animation pauser
   useEffect(() => {
-    const revealTargets = document.querySelectorAll('main > section:not(#hero), footer');
+    const revealTargets = document.querySelectorAll('main > section:not(#hero):not(#about), #about .ab-stage, footer');
     const settleTimers = [];
 
     if (!('IntersectionObserver' in window)) {

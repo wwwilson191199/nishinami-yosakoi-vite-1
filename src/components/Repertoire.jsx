@@ -6,7 +6,7 @@ import { KasumiCloud, SeigaihaPattern, WaveOrnament } from './JapaneseMotifs';
 const COLLAPSED_DANCES = 3;
 const PEEK_DANCES = 6;
 
-export default memo(function Repertoire({ lang, t, onOpenModal }) {
+export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
   const [expanded, setExpanded] = useState(false);
   const sectionRef = useRef(null);
 
@@ -17,7 +17,13 @@ export default memo(function Repertoire({ lang, t, onOpenModal }) {
 
   function handleCollapse() {
     setExpanded(false);
-    sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    requestAnimationFrame(() => {
+      if (onNavigate) {
+        onNavigate('repertoire');
+      } else {
+        sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
   }
 
   return (

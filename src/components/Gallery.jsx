@@ -1,10 +1,22 @@
-import { memo, useState, useEffect, useRef, useCallback, useId } from 'react';
+import { memo, useState, useEffect, useRef, useCallback } from 'react';
 import { ASSETS } from '../data/assets';
 import { GALLERY_ITEMS } from '../data/repertoire';
-import { KasumiCloud, SeigaihaPattern, WaveOrnament } from './JapaneseMotifs';
+import {
+  KasumiCloud,
+  SeigaihaPattern,
+  WaveOrnament,
+  FantasyMedallionArrow
+} from './JapaneseMotifs';
 
 const AUTO_SLIDE_MS = 5000;
-const THUMB_WINDOW_RADIUS = 30;
+const MANUAL_BONUS_MS = 10000;
+const BACK_CLEANUP_MS = 400;
+const STRIP_GLIDE_MS = 320;
+const THUMB_WINDOW_RADIUS = 32;
+
+function easeOutCubic(t) {
+  return 1 - Math.pow(1 - t, 3);
+}
 
 /**
  * Corner Kinpaku-Gold & Sky-Crystal Lattice Bracket (Kanagu Filigree)
@@ -41,192 +53,350 @@ const GalleryCornerFiligree = memo(function GalleryCornerFiligree({ pos }) {
   );
 });
 
-/**
- * Tiny Filigree End-Flourish inside the Top Metadata Pillbox
- */
-const GalleryPillFlourish = memo(function GalleryPillFlourish({ flip = false }) {
-  return (
-    <svg
-      className={`gmeta-gem ${flip ? 'is-flip' : ''}`}
-      viewBox="0 0 22 14"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M 1 7 H 11"
-        stroke="#7dd3fc"
-        strokeOpacity="0.65"
-        strokeWidth="1.15"
-        strokeLinecap="round"
-      />
-      <path
-        d="M 16 2.2 Q 16 7 20.8 7 Q 16 7 16 11.8 Q 16 7 11.2 7 Q 16 7 16 2.2 Z"
-        fill="#fde68a"
-      />
-    </svg>
-  );
-});
-
-/**
- * Circular Medallion Stage Navigation Arrow (Matches Nishinami Medallion Motif)
- */
-const GalleryNavMedallion = memo(function GalleryNavMedallion({ direction = 'left' }) {
-  const uid = useId().replace(/:/g, '');
-  const bgId = `gna-bg-${uid}`;
-  const goldId = `gna-gold-${uid}`;
-  const skyId = `gna-sky-${uid}`;
-  const isRight = direction === 'right';
-
-  return (
-    <svg
-      className={`gna-svg ${isRight ? 'is-right' : 'is-left'}`}
-      viewBox="0 0 56 56"
-      fill="none"
-      aria-hidden="true"
-    >
-      <defs>
-        <radialGradient id={bgId} cx="35%" cy="28%" r="74%">
-          <stop offset="0%" stopColor="#163a86" stopOpacity="0.92" />
-          <stop offset="60%" stopColor="#08183e" stopOpacity="0.95" />
-          <stop offset="100%" stopColor="#03091d" stopOpacity="0.96" />
-        </radialGradient>
-        <linearGradient id={goldId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#fffef7" />
-          <stop offset="46%" stopColor="#fde08d" />
-          <stop offset="100%" stopColor="#d99b26" />
-        </linearGradient>
-        <linearGradient id={skyId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#e0f2fe" />
-          <stop offset="55%" stopColor="#38bdf8" />
-          <stop offset="100%" stopColor="#2563eb" />
-        </linearGradient>
-      </defs>
-
-      <circle
-        className="gna-outer"
-        cx="28"
-        cy="28"
-        r="25.6"
-        fill={`url(#${bgId})`}
-        stroke={`url(#${goldId})`}
-        strokeWidth="1.75"
-      />
-      <circle
-        cx="28"
-        cy="28"
-        r="21.4"
-        stroke="#38bdf8"
-        strokeOpacity="0.54"
-        strokeWidth="1"
-      />
-      <circle
-        cx="28"
-        cy="28"
-        r="18.2"
-        stroke="#fde08d"
-        strokeOpacity="0.3"
-        strokeWidth="0.85"
-        strokeDasharray="2.5 2.5"
-      />
-
-      {/* Top & bottom star finials */}
-      <path
-        d="M28 0.4 Q28 3.3 30.5 3.3 Q28 3.3 28 6.2 Q28 3.3 25.5 3.3 Q28 3.3 28 0.4 Z"
-        fill="#fde68a"
-      />
-      <path
-        d="M28 49.8 Q28 52.7 30.5 52.7 Q28 52.7 28 55.6 Q28 52.7 25.5 52.7 Q28 52.7 28 49.8 Z"
-        fill="#fde68a"
-      />
-
-      {/* Sculpted winged spearhead */}
-      <g className="gna-spear">
-        <path
-          d="M33.2 17.6 L18.4 28 L33.2 38.4 L28.0 28 Z"
-          fill={`url(#${goldId})`}
-          stroke="#fffef7"
-          strokeWidth="0.8"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M37.0 21.4 L27.5 28 L37.0 34.6"
-          stroke={`url(#${skyId})`}
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="36.2" cy="28" r="1.65" fill="#fde68a" />
-      </g>
-    </svg>
-  );
-});
-
-export default memo(function Gallery({ lang, t, onOpenModal }) {
+export default memo(function Gallery({
+  lang,
+  t,
+  onOpenModal,
+  isPaused = false,
+  isActiveSection = false
+}) {
   const total = GALLERY_ITEMS.length;
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [prevImg, setPrevImg] = useState('');
-  const [stripCenterIdx, setStripCenterIdx] = useState(0);
+  const initialSrc = GALLERY_ITEMS[0]?.image || '';
 
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [stripCenterIdx, setStripCenterIdx] = useState(0);
+  const [isInView, setIsInView] = useState(true);
+  const [isDocVisible, setIsDocVisible] = useState(() =>
+    typeof document === 'undefined' ? true : !document.hidden
+  );
+
+  // Auto-glide cadence: 5s default; manual interaction adds +10s (15s), then reverts to 5s
+  const [isManualHold, setIsManualHold] = useState(false);
+  const [timerCycle, setTimerCycle] = useState(0);
+
+  // Double-buffered stage layers with versioned slot keys so narrower incoming photos never show old wider photos behind them
+  const [buffer, setBuffer] = useState(() => ({
+    front: 0,
+    slots: [initialSrc, ''],
+    ready: [true, false],
+    keys: [1, 0]
+  }));
+
+  const sectionRef = useRef(null);
   const stripRef = useRef(null);
-  const swipeRef = useRef({ active: false, startX: 0, moved: false });
+  const stripAnimRef = useRef(0);
   const scrollRafRef = useRef(0);
-  const fadeClearRef = useRef(0);
+  const decodeReqRef = useRef(0);
+  const slotSeqRef = useRef(1);
+  const lastWheelBoostRef = useRef(0);
+  const swipeRef = useRef({ active: false, startX: 0, moved: false });
+
+  // Track section visibility & browser tab visibility so auto-timer pauses cleanly off-screen
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]) setIsInView(entries[0].isIntersecting);
+      },
+      { rootMargin: '80px 0px 80px 0px' }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    function onVisChange() {
+      setIsDocVisible(!document.hidden);
+    }
+    document.addEventListener('visibilitychange', onVisChange);
+    return () => document.removeEventListener('visibilitychange', onVisChange);
+  }, []);
+
+  const cancelStripGlide = useCallback(() => {
+    if (stripAnimRef.current) {
+      cancelAnimationFrame(stripAnimRef.current);
+      stripAnimRef.current = 0;
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      cancelStripGlide();
+      if (scrollRafRef.current) cancelAnimationFrame(scrollRafRef.current);
+    };
+  }, [cancelStripGlide]);
 
   const goToSlide = useCallback(
-    (nextIdx) => {
+    (nextIdx, isManual = false) => {
       if (!total) return;
       const wrapped = ((nextIdx % total) + total) % total;
-      setActiveIdx((curr) => {
-        if (curr === wrapped) return curr;
-        const currSrc = GALLERY_ITEMS[curr]?.image || '';
-        if (currSrc) {
-          setPrevImg(currSrc);
-          if (fadeClearRef.current) window.clearTimeout(fadeClearRef.current);
-          fadeClearRef.current = window.setTimeout(() => {
-            setPrevImg('');
-            fadeClearRef.current = 0;
-          }, 460);
-        }
-        return wrapped;
-      });
+      setActiveIdx((curr) => (curr === wrapped ? curr : wrapped));
       setStripCenterIdx(wrapped);
+      setIsManualHold(Boolean(isManual));
+      setTimerCycle((c) => c + 1);
     },
     [total]
   );
 
+  // Pre-decode incoming image before crossfading so stage never flashes blank or leaves previous wider photo visible
   useEffect(() => {
-    return () => {
-      if (fadeClearRef.current) window.clearTimeout(fadeClearRef.current);
-      if (scrollRafRef.current) cancelAnimationFrame(scrollRafRef.current);
-    };
-  }, []);
+    const nextSrc = GALLERY_ITEMS[activeIdx]?.image || '';
+    if (!nextSrc) return;
 
-  // Constant 5-second auto-advance (resets cleanly whenever activeIdx changes)
+    const reqId = ++decodeReqRef.current;
+    let cancelled = false;
+    let raf1 = 0;
+    let raf2 = 0;
+
+    const preImg = new Image();
+    preImg.decoding = 'async';
+    preImg.src = nextSrc;
+
+    const commitDecodedSlide = (resolvedSrc) => {
+      if (cancelled || reqId !== decodeReqRef.current) return;
+      const nextKey = ++slotSeqRef.current;
+      setBuffer((prev) => {
+        if (prev.slots[prev.front] === resolvedSrc && prev.ready[prev.front]) {
+          return prev;
+        }
+
+        // If previous front slot never painted yet, keep the currently visible back slot steady
+        if (!prev.ready[prev.front]) {
+          const visibleBack = prev.front === 0 ? 1 : 0;
+          if (prev.slots[visibleBack] === resolvedSrc && prev.ready[visibleBack]) {
+            const nextSlots = [...prev.slots];
+            const nextReady = [...prev.ready];
+            nextSlots[prev.front] = '';
+            nextReady[prev.front] = false;
+            return {
+              front: visibleBack,
+              slots: nextSlots,
+              ready: nextReady,
+              keys: prev.keys
+            };
+          }
+          if (prev.slots[visibleBack]) {
+            const nextSlots = [...prev.slots];
+            const nextReady = [...prev.ready];
+            const nextKeys = [...prev.keys];
+            nextSlots[prev.front] = resolvedSrc;
+            nextReady[prev.front] = false;
+            nextKeys[prev.front] = nextKey;
+            return {
+              front: prev.front,
+              slots: nextSlots,
+              ready: nextReady,
+              keys: nextKeys
+            };
+          }
+        }
+
+        const nextFront = prev.front === 0 ? 1 : 0;
+        const nextSlots = [...prev.slots];
+        const nextReady = [...prev.ready];
+        const nextKeys = [...prev.keys];
+        nextSlots[nextFront] = resolvedSrc;
+        nextReady[nextFront] = false;
+        nextKeys[nextFront] = nextKey;
+        return {
+          front: nextFront,
+          slots: nextSlots,
+          ready: nextReady,
+          keys: nextKeys
+        };
+      });
+    };
+
+    // Double-RAF guarantees initial opacity:0 frame is flushed before triggering simultaneous front/back crossfade
+    const revealFront = () => {
+      if (cancelled || reqId !== decodeReqRef.current) return;
+      raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => {
+          if (cancelled || reqId !== decodeReqRef.current) return;
+          setBuffer((prev) => {
+            if (prev.ready[prev.front]) return prev;
+            const nextReady = [...prev.ready];
+            nextReady[prev.front] = true;
+            return { ...prev, ready: nextReady };
+          });
+        });
+      });
+    };
+
+    const onReady = (srcToUse) => {
+      commitDecodedSlide(srcToUse);
+      revealFront();
+    };
+
+    if (typeof preImg.decode === 'function') {
+      preImg
+        .decode()
+        .then(() => onReady(nextSrc))
+        .catch(() => {
+          onReady(
+            preImg.complete && preImg.naturalWidth > 0
+              ? nextSrc
+              : ASSETS.era.hac_rua
+          );
+        });
+    } else if (preImg.complete) {
+      onReady(nextSrc);
+    } else {
+      preImg.onload = () => onReady(nextSrc);
+      preImg.onerror = () => onReady(ASSETS.era.hac_rua);
+    }
+
+    return () => {
+      cancelled = true;
+      if (raf1) cancelAnimationFrame(raf1);
+      if (raf2) cancelAnimationFrame(raf2);
+    };
+  }, [activeIdx]);
+
+  const frontSlot = buffer.front;
+  const frontReady = buffer.ready[frontSlot];
+  const backSlot = frontSlot === 0 ? 1 : 0;
+  const hasBackImage = Boolean(buffer.slots[backSlot]);
+
+  // Guaranteed fallback cleanup so outgoing back-buffer image is always unmounted even if transitionend is skipped
   useEffect(() => {
-    if (total <= 1) return;
+    if (!frontReady || !hasBackImage) return;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const timer = window.setTimeout(() => {
-      if (!document.hidden) {
-        goToSlide(activeIdx + 1);
-      }
-    }, AUTO_SLIDE_MS);
+      setBuffer((prev) => {
+        if (prev.front !== frontSlot || !prev.ready[frontSlot]) return prev;
+        const bIdx = prev.front === 0 ? 1 : 0;
+        if (!prev.slots[bIdx]) return prev;
+        const nextSlots = [...prev.slots];
+        const nextReady = [...prev.ready];
+        nextSlots[bIdx] = '';
+        nextReady[bIdx] = false;
+        return { ...prev, slots: nextSlots, ready: nextReady };
+      });
+    }, reduced ? 0 : BACK_CLEANUP_MS);
 
     return () => window.clearTimeout(timer);
-  }, [activeIdx, total, goToSlide]);
+  }, [frontSlot, frontReady, hasBackImage]);
 
-  // Deterministic horizontal centering inside .gstrip — zero DOM reflow or mid-transition jitter
+  // Release back-buffer image URL once front crossfade settles so strictly 1 full photo stays in memory
+  function handleLayerTransitionEnd(slotIdx, e) {
+    if (e.target !== e.currentTarget || e.propertyName !== 'opacity') return;
+    setBuffer((prev) => {
+      if (slotIdx !== prev.front || !prev.ready[prev.front]) return prev;
+      const bIdx = prev.front === 0 ? 1 : 0;
+      if (!prev.slots[bIdx]) return prev;
+      const nextSlots = [...prev.slots];
+      const nextReady = [...prev.ready];
+      nextSlots[bIdx] = '';
+      nextReady[bIdx] = false;
+      return { ...prev, slots: nextSlots, ready: nextReady };
+    });
+  }
+
+  const slideDurationMs = isManualHold
+    ? AUTO_SLIDE_MS + MANUAL_BONUS_MS
+    : AUTO_SLIDE_MS;
+
+  // Auto-advance: 5s default, or 15s (+10s) after manual input, returning to 5s on next auto-glide
+  useEffect(() => {
+    if (total <= 1 || isPaused || !isInView || !isDocVisible) return;
+    const timer = window.setTimeout(() => {
+      goToSlide(activeIdx + 1, false);
+    }, slideDurationMs);
+
+    return () => window.clearTimeout(timer);
+  }, [
+    activeIdx,
+    timerCycle,
+    slideDurationMs,
+    total,
+    isPaused,
+    isInView,
+    isDocVisible,
+    goToSlide
+  ]);
+
+  // Keyboard Left/Right navigation when Gallery is the active section
+  useEffect(() => {
+    if (!isActiveSection || isPaused) return;
+    function onKeyDown(e) {
+      const tag = e.target?.tagName;
+      if (
+        tag === 'INPUT' ||
+        tag === 'TEXTAREA' ||
+        tag === 'SELECT' ||
+        e.target?.isContentEditable
+      ) {
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goToSlide(activeIdx + 1, true);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goToSlide(activeIdx - 1, true);
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isActiveSection, isPaused, activeIdx, goToSlide]);
+
+  // Zero-reflow RAF horizontal centering inside .gstrip (constant slot width = 0px layout shift)
   useEffect(() => {
     const strip = stripRef.current;
     if (!strip) return;
-    const styles = window.getComputedStyle(strip);
-    const thumbW = parseFloat(styles.getPropertyValue('--gth-w')) || 32;
-    const gap = parseFloat(styles.getPropertyValue('--gth-gap')) || 4;
-    const targetLeft = activeIdx * (thumbW + gap);
 
-    strip.scrollTo({
-      left: Math.max(0, targetLeft),
-      behavior: 'smooth'
-    });
-  }, [activeIdx]);
+    const styles = window.getComputedStyle(strip);
+    const thumbW = parseFloat(styles.getPropertyValue('--gth-w')) || 44;
+    const gap = parseFloat(styles.getPropertyValue('--gth-gap')) || 6;
+    const maxScroll = Math.max(0, strip.scrollWidth - strip.clientWidth);
+    const targetLeft = Math.min(
+      maxScroll,
+      Math.max(0, Math.round(activeIdx * (thumbW + gap)))
+    );
+    const startLeft = strip.scrollLeft;
+    const dist = targetLeft - startLeft;
+
+    cancelStripGlide();
+    if (Math.abs(dist) < 1) return;
+
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      strip.scrollLeft = targetLeft;
+      return;
+    }
+
+    const t0 = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - t0) / STRIP_GLIDE_MS);
+      strip.scrollLeft = startLeft + dist * easeOutCubic(p);
+      if (p < 1) {
+        stripAnimRef.current = requestAnimationFrame(step);
+      } else {
+        strip.scrollLeft = targetLeft;
+        stripAnimRef.current = 0;
+      }
+    }
+    stripAnimRef.current = requestAnimationFrame(step);
+
+    return cancelStripGlide;
+  }, [activeIdx, cancelStripGlide]);
+
+  const handleStripPointerDown = useCallback(() => {
+    cancelStripGlide();
+    setIsManualHold(true);
+    setTimerCycle((c) => c + 1);
+  }, [cancelStripGlide]);
+
+  const handleStripWheel = useCallback(() => {
+    cancelStripGlide();
+    const now = performance.now();
+    if (now - lastWheelBoostRef.current > 400) {
+      lastWheelBoostRef.current = now;
+      setIsManualHold(true);
+      setTimerCycle((c) => c + 1);
+    }
+  }, [cancelStripGlide]);
 
   // Track manual horizontal scrubbing on large (900+) galleries so windowed thumbnails mount smoothly
   function handleStripScroll() {
@@ -242,7 +412,7 @@ export default memo(function Gallery({ lang, t, onOpenModal }) {
         total - 1,
         Math.max(0, Math.round(ratio * total))
       );
-      setStripCenterIdx(approxIdx);
+      setStripCenterIdx((prev) => (prev === approxIdx ? prev : approxIdx));
     });
   }
 
@@ -264,7 +434,7 @@ export default memo(function Gallery({ lang, t, onOpenModal }) {
     swipeRef.current.active = false;
 
     if (Math.abs(dx) > 42) {
-      goToSlide(dx < 0 ? activeIdx + 1 : activeIdx - 1);
+      goToSlide(dx < 0 ? activeIdx + 1 : activeIdx - 1, true);
       window.setTimeout(() => {
         swipeRef.current.moved = false;
       }, 60);
@@ -277,6 +447,8 @@ export default memo(function Gallery({ lang, t, onOpenModal }) {
 
   function handleStageClick() {
     if (swipeRef.current.moved || !onOpenModal || !activeItem) return;
+    setIsManualHold(true);
+    setTimerCycle((c) => c + 1);
     onOpenModal({
       image: activeItem.image,
       images: activeItem.images || [activeItem.image],
@@ -298,7 +470,12 @@ export default memo(function Gallery({ lang, t, onOpenModal }) {
   const formattedTotal = String(total).padStart(padLen, '0');
 
   return (
-    <section className="sec-d sec-fit" id="gallery" data-expanded="false">
+    <section
+      className="sec-d sec-fit"
+      id="gallery"
+      ref={sectionRef}
+      data-expanded="false"
+    >
       <SeigaihaPattern className="sec-seigaiha-tr" variant="dark" />
       <KasumiCloud className="sec-cloud-tl" variant="light" shape="zuiun-billow" />
       <KasumiCloud className="sec-cloud-br" variant="gold" shape="suyari-c" />
@@ -312,20 +489,11 @@ export default memo(function Gallery({ lang, t, onOpenModal }) {
 
         <div
           className="gviewer"
-          tabIndex={0}
+          role="region"
           aria-roledescription="carousel"
           aria-label={t.gal_title}
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowRight') {
-              e.preventDefault();
-              goToSlide(activeIdx + 1);
-            } else if (e.key === 'ArrowLeft') {
-              e.preventDefault();
-              goToSlide(activeIdx - 1);
-            }
-          }}
         >
-          {/* Main Stage: Locked Box Geometry + Single Active Full Photo */}
+          {/* Main Stage: Locked Box Geometry + Persistent 2-Slot Decoded Crossfade */}
           <div
             className="gstage"
             onPointerDown={onStagePointerDown}
@@ -342,44 +510,44 @@ export default memo(function Gallery({ lang, t, onOpenModal }) {
             <GalleryCornerFiligree pos="is-bl" />
             <GalleryCornerFiligree pos="is-br" />
 
-            {/* Stylized Double-Rimmed Frosted Metadata Pillbox */}
-            <div className="gmeta-pill">
-              <GalleryPillFlourish />
-              <div className="gmeta-copy">
+            {/* Whole-Pixel Flex-Centered Low-Opacity Frosted Metadata Pillbox */}
+            <div className="gmeta-row">
+              <div className="gmeta-pill">
                 <strong className="gmeta-title">{activeItem.title[lang]}</strong>
                 {activeItem.subtitle?.[lang] && (
                   <span className="gmeta-sub">{activeItem.subtitle[lang]}</span>
                 )}
               </div>
-              <GalleryPillFlourish flip />
             </div>
 
-            {/* Outgoing image stays briefly behind incoming photo so frame never flashes empty */}
-            {prevImg && prevImg !== activeItem.image && (
-              <img
-                src={prevImg}
-                alt=""
-                aria-hidden="true"
-                className="gstage-img is-prev-layer"
-                decoding="async"
-                draggable={false}
-              />
-            )}
+            {[0, 1].map((slotIdx) => {
+              const src = buffer.slots[slotIdx];
+              if (!src) return null;
 
-            <img
-              key={activeItem.id}
-              src={activeItem.image}
-              alt={activeItem.title[lang]}
-              className="gstage-img"
-              decoding="async"
-              draggable={false}
-              onError={(e) => {
-                e.currentTarget.onerror = null;
-                e.currentTarget.src = ASSETS.era.hac_rua;
-              }}
-            />
+              const isFront = buffer.front === slotIdx;
+              const isVisible = isFront && buffer.ready[slotIdx];
+              const isFadingOut = !isFront && frontReady;
 
-            {/* Stylized Medallion Navigation Arrows */}
+              return (
+                <img
+                  key={`gslot-${slotIdx}-${buffer.keys[slotIdx]}`}
+                  src={src}
+                  alt={isFront ? activeItem.title[lang] : ''}
+                  aria-hidden={!isFront}
+                  className={`gstage-img ${isFront ? 'is-front' : 'is-back'} ${
+                    isVisible ? 'is-vis' : ''
+                  } ${isFadingOut ? 'is-out' : ''}`}
+                  draggable={false}
+                  onTransitionEnd={(e) => handleLayerTransitionEnd(slotIdx, e)}
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = ASSETS.era.hac_rua;
+                  }}
+                />
+              );
+            })}
+
+            {/* Shared Medallion Navigation Arrows with Simplified Fantasy Chevron */}
             <button
               type="button"
               className="gstage-nav is-prev"
@@ -387,10 +555,10 @@ export default memo(function Gallery({ lang, t, onOpenModal }) {
               onMouseDown={(e) => e.preventDefault()}
               onClick={(e) => {
                 e.stopPropagation();
-                goToSlide(activeIdx - 1);
+                goToSlide(activeIdx - 1, true);
               }}
             >
-              <GalleryNavMedallion direction="left" />
+              <FantasyMedallionArrow direction="left" />
             </button>
             <button
               type="button"
@@ -399,32 +567,34 @@ export default memo(function Gallery({ lang, t, onOpenModal }) {
               onMouseDown={(e) => e.preventDefault()}
               onClick={(e) => {
                 e.stopPropagation();
-                goToSlide(activeIdx + 1);
+                goToSlide(activeIdx + 1, true);
               }}
             >
-              <GalleryNavMedallion direction="right" />
+              <FantasyMedallionArrow direction="right" />
             </button>
 
-            {/* Stylized Jewel-Rimmed Counter Pillbox */}
+            {/* Simplified Low-Opacity Counter Pillbox */}
             <span className="gstage-cnt" aria-live="off">
-              <span className="gstage-cnt-gem" aria-hidden="true">✦</span>
-              <span>
-                {formattedIdx} <span className="gstage-cnt-sep">/</span> {formattedTotal}
-              </span>
+              {formattedIdx} <span className="gstage-cnt-sep">/</span> {formattedTotal}
             </span>
           </div>
 
-          {/* Bottom Continuous Filmstrip Scrubber with 5s Cadence Hairline & Edge Vignettes */}
+          {/* Bottom Continuous Filmstrip Scrubber: Fixed Slot Widths = 0px Layout Shift */}
           <div className="gstrip-wrap">
-            <span
-              key={`prog-${activeIdx}`}
-              className="gstrip-prog"
-              aria-hidden="true"
-            />
+            {!isPaused && isInView && isDocVisible && (
+              <span
+                key={`prog-${activeIdx}-${timerCycle}`}
+                className="gstrip-prog"
+                style={{ '--gprog-dur': `${slideDurationMs}ms` }}
+                aria-hidden="true"
+              />
+            )}
             <div
               className="gstrip"
               ref={stripRef}
               role="tablist"
+              onWheel={handleStripWheel}
+              onPointerDown={handleStripPointerDown}
               onScroll={handleStripScroll}
             >
               {GALLERY_ITEMS.map((item, idx) => {
@@ -444,7 +614,7 @@ export default memo(function Gallery({ lang, t, onOpenModal }) {
                     aria-label={`${item.title[lang]} (${idx + 1}/${total})`}
                     className={`gthumb ${isAct ? 'is-act' : ''}`}
                     onMouseDown={(e) => e.preventDefault()}
-                    onClick={() => goToSlide(idx)}
+                    onClick={() => goToSlide(idx, true)}
                   >
                     {shouldMountThumb && (
                       <img

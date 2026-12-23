@@ -17,8 +17,6 @@ export const I18N = {
     ab_title: 'Waves of West Lake, Spirit of Yosakoi',
     ab_sub:
       'Born on June 27, 2011 at Chu Văn An High School (Trường Bưởi) beside West Lake and named Nishinami (西波 — “Waves of the West”) in 2012, uniting nearly 100 multi-generation Hanoi dancers under Captain Dương Ánh Ngọc.',
-    ab_q:
-      '“Yosakoi does not ask you to be brilliant on day one—only sincere enough to step in and grow together as one team.”',
     ab_q1:
       '“Yosakoi does not ask you to be brilliant on day one—only sincere enough to step in and grow together as one team.”',
     ab_q1_by: 'Spirit of the Wave · Since 2011',
@@ -113,8 +111,6 @@ export const I18N = {
     ab_title: 'Sóng Hồ Tây, Tinh thần Yosakoi',
     ab_sub:
       'Khởi nguồn ngày 27/06/2011 tại THPT Chu Văn An (Trường Bưởi) bên bờ Hồ Tây và mang tên Nishinami (西波 — “Ngọn sóng phương Tây”) từ năm 2012, quy tụ gần 100 thành viên đa thế hệ dưới sự dẫn dắt của Đội trưởng Dương Ánh Ngọc.',
-    ab_q:
-      '“Yosakoi không cần bạn phải giỏi ngay từ ngày đầu tiên—chỉ cần đủ chân thành để bước vào và cùng nhau trưởng thành như một tập thể.”',
     ab_q1:
       '“Yosakoi không cần bạn phải giỏi ngay từ ngày đầu tiên—chỉ cần đủ chân thành để bước vào và cùng nhau trưởng thành như một tập thể.”',
     ab_q1_by: 'Tinh thần Nhà Sóng · Từ 2011',

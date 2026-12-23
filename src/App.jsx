@@ -182,18 +182,22 @@ export default function App() {
     [getSectionMetrics, glideToY]
   );
 
-  // Zero-thrash active section tracker: caches section Y offsets (recomputed only on resize/layout change)
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      if (animRef.current.rafId) cancelAnimationFrame(animRef.current.rafId);
+    };
+  }, []);
+
+  // Zero-thrash active section tracker: caches section Y offsets (RAF-batched on resize/layout change)
   // and throttles scroll reads to at most once per animation frame
   useEffect(() => {
     let cachedMetrics = getSectionMetrics();
-    let rafTicking = false;
-
-    function refreshCache() {
-      cachedMetrics = getSectionMetrics();
-    }
+    let scrollRaf = 0;
+    let resizeRaf = 0;
 
     function updateActive() {
-      rafTicking = false;
+      scrollRaf = 0;
       const probeY = window.scrollY + window.innerHeight * 0.34;
       let current = 'hero';
       for (const m of cachedMetrics) {
@@ -205,26 +209,36 @@ export default function App() {
       setActiveSection((prev) => (prev === current ? prev : current));
     }
 
+    function scheduleCacheRefresh() {
+      if (resizeRaf) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        cachedMetrics = getSectionMetrics();
+        updateActive();
+      });
+    }
+
     function onScroll() {
-      if (!rafTicking) {
-        rafTicking = true;
-        requestAnimationFrame(updateActive);
+      if (!scrollRaf) {
+        scrollRaf = requestAnimationFrame(updateActive);
       }
     }
 
     updateActive();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', refreshCache, { passive: true });
+    window.addEventListener('resize', scheduleCacheRefresh, { passive: true });
 
     let ro = null;
     if ('ResizeObserver' in window) {
-      ro = new ResizeObserver(refreshCache);
+      ro = new ResizeObserver(scheduleCacheRefresh);
       ro.observe(document.body);
     }
 
     return () => {
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', refreshCache);
+      window.removeEventListener('resize', scheduleCacheRefresh);
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
       if (ro) ro.disconnect();
     };
   }, [getSectionMetrics]);
@@ -458,13 +472,13 @@ export default function App() {
 
         <WaveDivider bg="#050b1f" fill="#f4f9ff" />
 
-        <Repertoire lang={lang} t={t} onOpenModal={setModalItem} />
+        <Repertoire lang={lang} t={t} onOpenModal={setModalItem} onNavigate={glideToSection} />
 
         <WaveDivider bg="#e7f2ff" fill="#050b1f" />
 
         <Festivals lang={lang} t={t} onOpenModal={setModalItem} />
 
-        <Gallery lang={lang} t={t} onOpenModal={setModalItem} />
+        <Gallery lang={lang} t={t} onOpenModal={setModalItem} isPaused={Boolean(modalItem)} isActiveSection={activeSection === 'gallery'} />
 
         <Booking lang={lang} t={t} showToast={showToast} />
       </main>

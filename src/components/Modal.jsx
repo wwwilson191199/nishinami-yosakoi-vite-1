@@ -13,6 +13,9 @@ export default memo(function Modal({ item, onClose, t }) {
 
   useEffect(() => {
     if (!item) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     function onKeyDown(e) {
       if (e.key === 'Escape') onClose();
       if (images.length > 1 && e.key === 'ArrowRight') {
@@ -23,7 +26,10 @@ export default memo(function Modal({ item, onClose, t }) {
       }
     }
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [item, images.length, onClose]);
 
   const activeSrc = images[idx] || item?.image;
@@ -61,6 +67,7 @@ export default memo(function Modal({ item, onClose, t }) {
                 <button
                   type="button"
                   className="mnav mprev"
+                  onMouseDown={(e) => e.preventDefault()}
                   aria-label="Previous photo"
                   onClick={() =>
                     setIdx((prev) => (prev - 1 + images.length) % images.length)
@@ -71,6 +78,7 @@ export default memo(function Modal({ item, onClose, t }) {
                 <button
                   type="button"
                   className="mnav mnext"
+                  onMouseDown={(e) => e.preventDefault()}
                   aria-label="Next photo"
                   onClick={() => setIdx((prev) => (prev + 1) % images.length)}
                 >
@@ -90,6 +98,7 @@ export default memo(function Modal({ item, onClose, t }) {
                   key={src + i}
                   type="button"
                   className={`mth ${i === idx ? 'act' : ''}`}
+                  onMouseDown={(e) => e.preventDefault()}
                   onClick={() => setIdx(i)}
                 >
                   <img

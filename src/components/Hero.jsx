@@ -79,10 +79,10 @@ export default memo(function Hero({ t }) {
     // Defer 4K Web Worker upscaler to idle time so initial scroll & animations get 100% frame budget
     const runUpscale = () => {
       if (cancelled) return;
-      const targetW = Math.min(
-        3200,
-        Math.max(2200, Math.round((window.innerWidth || 1920) * Math.min(window.devicePixelRatio || 1.25, 1.75)))
-      );
+      const vw = window.innerWidth || 1920;
+      const dpr = Math.min(window.devicePixelRatio || 1.25, 1.75);
+      const minTarget = vw <= 820 ? 1280 : 2200;
+      const targetW = Math.min(3200, Math.max(minTarget, Math.round(vw * dpr)));
       upscaleHeroWithFacialIntegrity(rawSrc, targetW).then((hdBlobUrl) => {
         if (!cancelled && hdBlobUrl) {
           setUpscaledSrc(hdBlobUrl);

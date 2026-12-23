@@ -369,3 +369,95 @@ export const WaveOrnament = memo(function WaveOrnament({ variant = 'dark' }) {
     </div>
   );
 });
+
+/**
+ * Shared Circular Medallion Arrow (Used in Festivals Timeline & Gallery Theater)
+ * Preserves the concentric Kinpaku-gold & sky-crystal medallion border while pairing it
+ * with a clean, minimalist crescent-wing fantasy chevron + subtle diamond spark.
+ */
+export const FantasyMedallionArrow = memo(function FantasyMedallionArrow({
+  direction = 'left'
+}) {
+  const uid = useId().replace(/:/g, '');
+  const bgId = `fma-bg-${uid}`;
+  const goldId = `fma-gold-${uid}`;
+  const isRight = direction === 'right';
+
+  return (
+    <svg
+      className={`fa-svg ${isRight ? 'is-right' : 'is-left'}`}
+      viewBox="0 0 72 72"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id={bgId} cx="36%" cy="30%" r="72%">
+          <stop offset="0%" stopColor="#173c8a" stopOpacity="0.95" />
+          <stop offset="58%" stopColor="#091b46" stopOpacity="0.97" />
+          <stop offset="100%" stopColor="#040b22" stopOpacity="0.98" />
+        </radialGradient>
+        <linearGradient id={goldId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#fffef7" />
+          <stop offset="44%" stopColor="#fde08d" />
+          <stop offset="100%" stopColor="#d99b26" />
+        </linearGradient>
+      </defs>
+
+      {/* Outer circular Kinpaku gold medallion border */}
+      <circle
+        className="fa-outer"
+        cx="36"
+        cy="36"
+        r="33.2"
+        fill={`url(#${bgId})`}
+        stroke={`url(#${goldId})`}
+        strokeWidth="2.1"
+      />
+
+      {/* Concentric sky-crystal & dashed filigree inner border rings */}
+      <circle
+        cx="36"
+        cy="36"
+        r="28.2"
+        stroke="#38bdf8"
+        strokeOpacity="0.56"
+        strokeWidth="1.1"
+      />
+      <circle
+        cx="36"
+        cy="36"
+        r="24.5"
+        stroke="#fde08d"
+        strokeOpacity="0.32"
+        strokeWidth="0.9"
+        strokeDasharray="3 3"
+      />
+
+      {/* 4 Cardinal Rim Accents */}
+      <path
+        d="M36 0.4 Q36 4.2 39.2 4.2 Q36 4.2 36 8.0 Q36 4.2 32.8 4.2 Q36 4.2 36 0.4 Z"
+        fill="#fde68a"
+      />
+      <path
+        d="M36 64.0 Q36 67.8 39.2 67.8 Q36 67.8 36 71.6 Q36 67.8 32.8 67.8 Q36 67.8 36 64.0 Z"
+        fill="#fde68a"
+      />
+      <circle cx="4.0" cy="36" r="1.85" fill="#7dd3fc" />
+      <circle cx="68.0" cy="36" r="1.85" fill="#fde68a" />
+
+      {/* Simplified, Clean Crescent-Wing Fantasy Chevron + Subtle Diamond Spark */}
+      <g className="fa-glyph">
+        <path
+          className="fa-blade"
+          d="M 41.8 23.2 Q 33.4 30.2 23.6 36 Q 33.4 41.8 41.8 48.8 Q 36.2 41.2 31.8 36 Q 36.2 30.8 41.8 23.2 Z"
+          fill={`url(#${goldId})`}
+        />
+        <path
+          className="fa-spark"
+          d="M 42.8 33.0 Q 42.8 36 45.8 36 Q 42.8 36 42.8 39.0 Q 42.8 36 39.8 36 Q 42.8 36 42.8 33.0 Z"
+          fill="#7dd3fc"
+        />
+      </g>
+    </svg>
+  );
+});

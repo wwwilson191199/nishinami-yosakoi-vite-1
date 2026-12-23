@@ -1,8 +1,24 @@
-import { memo, useState } from 'react';
+import { memo, useState, useEffect } from 'react';
 import { ASSETS } from '../data/assets';
 
 export default memo(function Navbar({ lang, setLang, t, activeSection, onNavigate }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    function onKeyDown(e) {
+      if (e.key === 'Escape') setMobileOpen(false);
+    }
+    function onResize() {
+      if (window.innerWidth > 960) setMobileOpen(false);
+    }
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [mobileOpen]);
 
   const navItems = [
     { id: 'about', href: '#about', label: t.nav_about },

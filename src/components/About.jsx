@@ -4,23 +4,32 @@ import { KasumiCloud, WaveOrnament } from './JapaneseMotifs';
 
 export default memo(function About({ t }) {
   const quotes = [
-    { id: 'q1', side: 'is-left', text: t.ab_q1 || t.ab_q, by: t.ab_q1_by },
+    { id: 'q1', side: 'is-left', text: t.ab_q1, by: t.ab_q1_by },
     { id: 'q2', side: 'is-right', text: t.ab_q2, by: t.ab_q2_by },
     { id: 'q3', side: 'is-left', text: t.ab_q3, by: t.ab_q3_by }
   ];
 
   return (
     <section className="ab-sec" id="about" data-expanded="true">
-      <div className="ab-bg-track" aria-hidden="true">
-        <div className="ab-bg-sticky">
+      {/* Staggered Side-by-Side Dual Photo Stage (Left-Upper & Right-Lower Offset) */}
+      <div className="ab-bg-diptych" aria-hidden="true">
+        <div className="ab-bg-pane is-left">
           <img
             src={ASSETS.aboutBg}
             alt=""
             loading="lazy"
             decoding="async"
           />
-          <div className="ab-scrim" />
         </div>
+        <div className="ab-bg-pane is-right">
+          <img
+            src={ASSETS.aboutBg2 || ASSETS.aboutBg}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div className="ab-scrim" />
       </div>
 
       <KasumiCloud className="sec-cloud-tl" variant="gold" shape="suyari-b" />
@@ -37,7 +46,7 @@ export default memo(function About({ t }) {
           </div>
         </div>
 
-        {/* Stage 2: Detached Side-Rail Quotes Corridor (Center Dancers Left Open) */}
+        {/* Stage 2: Detached Side-Rail Quotes Corridor */}
         <div className="ab-quotes-rail">
           {quotes.map((q) => (
             <figure key={q.id} className={`ab-side-quote ${q.side} ab-stage`}>

@@ -1,3 +1,4 @@
+import aboutBg2 from '../assets/about_bg_2.jpg';
 import otokonara1 from '../assets/era/otokonara_1.jpg';
 import otokonara2 from '../assets/era/otokonara_2.jpg';
 import otokonara3 from '../assets/era/otokonara_3.jpg';
@@ -12,6 +13,7 @@ export const ASSETS = {
   ],
   teamPortrait: '/images/hero.jpg',
   aboutBg: '/images/about_bg.jpg',
+  aboutBg2,
   crest: '/images/crest.png',
   emblem: '/images/emblem.png',
   era: {

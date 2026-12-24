@@ -310,6 +310,8 @@ const RAW_REPERTOIRE = [
       vi: '維新の言霊 · Lời nói mang tinh thần Duy Tân'
     },
     image: ASSETS.era.ishin,
+    fallbackImage: ASSETS.era.ishinLegacy,
+    imgPos: 'center 70%',
     description: {
       en: 'Licensed from sister team Bakankiheitai (Yamaguchi). First debuted at Thăng Long Imperial Citadel and earned Nishinami’s first award at Sakura Festival 2016; revived in 2025–2026 for our 10-year sister-team anniversary.',
       vi: 'Bài diễn bản quyền từ đội kết nghĩa Bakankiheitai (Yamaguchi) từng mang về giải thưởng đầu tiên tại Lễ hội Hoa Anh Đào 2016 và được tái hiện đầy tự hào năm 2025–2026 kỷ niệm 10 năm kết nghĩa.'
@@ -1227,7 +1229,9 @@ const RAW_REPERTOIRE = [
       vi: '男なら · Nhịp phách gắn kết thuở ban đầu'
     },
     image: ASSETS.era.otokonara,
+    thumb: ASSETS.era.otokonaraThumb,
     images: ASSETS.era.otokonaraGallery,
+    thumbs: ASSETS.era.otokonaraThumbs,
     imgPos: 'center 42%',
     description: {
       en: 'The classic Yosakoi ensemble routine (Sō-odori) Otokonara (男なら) from Nishinami’s 2014 season—cherished memories of early-generation members performing in the team’s signature blue-and-white Chu Văn An pomelo-crest costumes.',
@@ -1352,7 +1356,8 @@ export const GALLERY_ITEMS = [
       },
       description: dance.description,
       image: imgSrc,
-      thumb: imgSrc,
+      thumb: dance.thumbs?.[idx] || ASSETS.eraThumbs?.[dance.id] || imgSrc,
+      fallbackImage: dance.fallbackImage,
       images: imgs,
       imgPos: dance.imgPos,
       initialIndex: idx,

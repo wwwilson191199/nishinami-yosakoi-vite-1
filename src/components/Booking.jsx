@@ -1,6 +1,5 @@
 import { memo, useState, useRef } from 'react';
 import { EVENT_TYPES, ORGANIZER_FAQ } from '../data/booking';
-import { KasumiCloud, SeigaihaPattern, WaveOrnament } from './JapaneseMotifs';
 
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || '';
 const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT || '';
@@ -20,7 +19,7 @@ export default memo(function Booking({ lang, t, showToast }) {
   const [deliveredRemote, setDeliveredRemote] = useState(false);
   const [openFaq, setOpenFaq] = useState(ORGANIZER_FAQ[0].id);
 
-  const sectionRef = useRef(null);
+  const preRef = useRef(null);
   const isLiveConfigured = Boolean(WEB3FORMS_KEY || FORMSPREE_ENDPOINT);
 
   function buildBrief() {
@@ -127,12 +126,48 @@ export default memo(function Booking({ lang, t, showToast }) {
 
   async function handleCopy() {
     if (!summaryText) return;
-    try {
-      await navigator.clipboard.writeText(summaryText);
-      showToast(t.fm_copied);
-    } catch {
-      showToast(t.fm_copied);
+    let copied = false;
+
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(summaryText);
+        copied = true;
+      } catch {
+        copied = false;
+      }
     }
+
+    if (!copied) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = summaryText;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (copied) {
+      showToast(t.fm_copied);
+      return;
+    }
+
+    // Highlight brief text so user can press Ctrl+C / Cmd+C directly
+    if (preRef.current && window.getSelection) {
+      const range = document.createRange();
+      range.selectNodeContents(preRef.current);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+    showToast(t.fm_copy_err);
   }
 
   const mailtoHref = summaryText
@@ -145,24 +180,15 @@ export default memo(function Booking({ lang, t, showToast }) {
     <section
       className="sec-d sec-fit"
       id="booking"
-      ref={sectionRef}
       data-expanded={Boolean(summaryText) ? 'true' : 'false'}
     >
-      <SeigaihaPattern className="sec-seigaiha-tr" variant="dark" />
-      <KasumiCloud className="sec-cloud-tl" variant="light" shape="suyari-c" />
-      <KasumiCloud className="sec-cloud-br" variant="gold" shape="zuiun-billow" flip />
-
       <div className="c sec-z1">
         <div className="tc sec-hd-compact">
           <span className="eye l">{t.bk_eye}</span>
           <h2 className="st">{t.bk_title}</h2>
-          <WaveOrnament variant="dark" />
-          <p className="ss" style={{ color: 'var(--tdm)' }}>
-            {t.bk_sub}
-          </p>
+          <p className="ss">{t.bk_sub}</p>
         </div>
 
-        {/* Slim 4-pill Contact Bar */}
         <div className="cstrip">
           <a className="cbox" href="mailto:nishinami.cva@gmail.com">
             <small>{t.ct_email}</small>
@@ -192,7 +218,6 @@ export default memo(function Booking({ lang, t, showToast }) {
           </a>
         </div>
 
-        {/* Viewport-Fitted 2-Column Bento: [Left: Booking Form] | [Right: Organizer FAQ] */}
         <div className={`blow ${Boolean(summaryText) || Boolean(errorMsg) ? 'is-expanded' : ''}`}>
           <div className="cd fcard" id="bformCard">
             <div className="bk-col-head">
@@ -208,7 +233,7 @@ export default memo(function Booking({ lang, t, showToast }) {
                 name="botcheck"
                 checked={Boolean(botcheck)}
                 onChange={(e) => setBotcheck(e.target.checked ? '1' : '')}
-                style={{ display: 'none' }}
+                className="sr-honeypot"
                 tabIndex={-1}
                 autoComplete="off"
               />
@@ -311,31 +336,30 @@ export default memo(function Booking({ lang, t, showToast }) {
               </div>
             </form>
 
-            {errorMsg && <div className="ferr">{errorMsg}</div>}
+            {errorMsg && <div className="ferr" role="alert">{errorMsg}</div>}
 
             {summaryText && (
               <div className="fok">
                 <strong className="fok-hd">
                   {deliveredRemote ? `✓ ${t.fm_sent_ok}` : t.fm_local_ok}
                 </strong>
-                <pre className="fok-pre">{summaryText}</pre>
+                <pre ref={preRef} className="fok-pre">{summaryText}</pre>
                 <div className="fok-act">
+                  <a href={mailtoHref} className="btn btn-g btn-sm">
+                    {t.fm_mailto}
+                  </a>
                   <button
                     type="button"
-                    className="btn btn-p btn-sm"
+                    className="btn btn-ol btn-sm"
                     onClick={handleCopy}
                   >
                     {t.fm_copy}
                   </button>
-                  <a href={mailtoHref} className="btn btn-ol btn-sm">
-                    {t.fm_mailto}
-                  </a>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Right Column: Organizer FAQ */}
           <div className="cd fcard bk-side">
             <div className="bk-col-head">
               <h3 className="bk-col-title is-gold">{t.faq_t}</h3>
@@ -360,7 +384,7 @@ export default memo(function Booking({ lang, t, showToast }) {
                     </button>
                     <div
                       className="faq-c"
-                      style={{ maxHeight: isOpen ? '220px' : '0px' }}
+                      style={{ maxHeight: isOpen ? '240px' : '0px' }}
                     >
                       <p>{item.a[lang]}</p>
                     </div>

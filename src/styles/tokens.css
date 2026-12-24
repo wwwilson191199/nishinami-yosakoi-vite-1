@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,500;1,600&family=Shippori+Mincho:wght@500;600;700&display=swap');
+
+:root {
+  /* Deep Ocean Navy & Washi Ice Surfaces */
+  --s980: #030716;
+  --s950: #050b1f;
+  --s900: #091536;
+  --s800: #0f2454;
+  --ice: #f4f9ff;
+  --ice2: #e7f2ff;
+
+  /* Kinpaku Gold Primary Accent */
+  --gold-hi: #fff3c4;
+  --gold-l: #fde08d;
+  --gold: #f5c451;
+  --gold-d: #d99b26;
+
+  /* Lê Trung Hưng Lacquer Red Secondary Accent */
+  --lacquer-hi: #fee2e2;
+  --lacquer-l: #fca5a5;
+  --lacquer: #a8231c;
+  --lacquer-d: #841a14;
+
+  /* Subtle Wave-Slate & Status Tokens */
+  --slate-hi: #e2ecf8;
+  --slate-l: #93c5fd;
+  --teal: #2dd4bf;
+
+  /* Text Hierarchy (WCAG AAA) */
+  --td: #f0f6ff;
+  --tdm: #b8cde8;
+  --tl: #0b1b3d;
+  --tlm: #294169;
+
+  /* Glass & Elevation Tokens */
+  --glass-dark: rgba(5, 13, 34, 0.80);
+  --glass-mid: rgba(8, 19, 48, 0.68);
+  --glass-light: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(147, 197, 253, 0.20);
+  --glass-border-hi: rgba(147, 197, 253, 0.38);
+  --sh-card: 0 12px 28px rgba(2, 6, 20, 0.40);
+  --sh-elev: 0 20px 44px rgba(2, 6, 20, 0.66);
+
+  /* Typography Families & Scale (16px Base, 12px Strict Minimum) */
+  --fd: 'Lora', Georgia, serif;
+  --fb: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-jp: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+
+  --fs-xs: 0.75rem;     /* 12px minimum */
+  --fs-sm: 0.8125rem;   /* 13px */
+  --fs-md: 0.875rem;    /* 14px */
+  --fs-base: 1rem;      /* 16px body */
+  --fs-lg: 1.125rem;    /* 18px */
+
+  /* Spacing & Layout Scale */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4.25rem;
+
+  --nav: 72px;
+  --r: 16px;
+
+  /* Motion Tokens */
+  --ease-bezier: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-contrast: cubic-bezier(0.25, 0.88, 0.32, 1);
+  --dur-btn: 0.34s;
+  --dur-contrast: 0.42s;
+  --dur-switch: 0.48s;
+  --dur-reveal: 0.85s;
+}

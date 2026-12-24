@@ -1,12 +1,26 @@
 import { memo, useMemo, useState, useRef, useEffect, useCallback } from 'react';
 import { ASSETS } from '../data/assets';
 import { FESTIVALS } from '../data/festivals';
-import {
-  KasumiCloud,
-  SeigaihaPattern,
-  WaveOrnament,
-  FantasyMedallionArrow
-} from './JapaneseMotifs';
+import { handleImageFallback } from '../utils/imageFallback';
+
+function ChevronGlyph({ direction = 'left' }) {
+  return (
+    <svg
+      className="nav-chev-svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d={direction === 'right' ? 'M 9 5 L 16 12 L 9 19' : 'M 15 5 L 8 12 L 15 19'}
+        stroke="currentColor"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export default memo(function Festivals({ lang, t, onOpenModal }) {
   const [filter, setFilter] = useState('all');
@@ -17,6 +31,11 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
   const dragResetTimerRef = useRef(0);
   const targetIdxRef = useRef({ idx: 0, until: 0 });
   const scrollRafRef = useRef(0);
+
+  const hlCount = useMemo(
+    () => FESTIVALS.filter((item) => item.group === 'hl').length,
+    []
+  );
 
   const items = useMemo(
     () =>
@@ -33,10 +52,7 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
     if (!slots.length) return null;
     const firstLeft = slots[0].offsetLeft;
     const cardW = slots[0].offsetWidth;
-    const stride =
-      slots.length > 1
-        ? slots[1].offsetLeft - firstLeft
-        : cardW;
+    const stride = slots.length > 1 ? slots[1].offsetLeft - firstLeft : cardW;
     const centerSpan = el.clientWidth - 2 * firstLeft;
     const visibleCount = cardW > 0 && centerSpan > cardW * 1.5 ? 2 : 1;
     const maxIdx = Math.max(0, slots.length - visibleCount);
@@ -103,15 +119,15 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
   function openFestivalPopup(item) {
     if (dragState.current.moved) return;
     if (!onOpenModal) return;
-    const imgs = item.images && item.images.length ? item.images : [ASSETS.era.hac_rua];
+    const imgs = item.images?.length ? item.images : [ASSETS.aboutBg2];
     onOpenModal({
       image: imgs[0],
       images: imgs,
       initialIndex: 0,
       badge: item.date[lang],
-      meta: item.postTimestamp ? item.postTimestamp[lang] : '',
       title: item.title[lang],
       location: item.location[lang],
+      credit: item.credit ? item.credit[lang] : '',
       description: item.details ? item.details[lang] : item.note[lang],
       link: item.link
     });
@@ -145,7 +161,7 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
       try {
         el.setPointerCapture(dragState.current.pointerId);
       } catch {
-        // ignore if pointer capture unavailable
+        // ignore
       }
     }
     if (dragState.current.moved) {
@@ -207,25 +223,18 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
 
   return (
     <section className="sec-d sec-fit" id="festivals">
-      <SeigaihaPattern className="sec-seigaiha-bl" variant="dark" />
-      <KasumiCloud className="sec-cloud-tl" variant="light" shape="suyari-b" />
-      <KasumiCloud className="sec-cloud-tr" variant="gold" shape="zuiun-trail" flip />
-
       <div className="c sec-z1">
         <div className="tc sec-hd-compact">
           <span className="eye l">{t.f_eye}</span>
           <h2 className="st">{t.f_title}</h2>
-          <WaveOrnament variant="dark" />
-          <p className="ss" style={{ color: 'var(--tdm)' }}>
-            {t.f_sub}
-          </p>
+          <p className="ss">{t.f_sub}</p>
         </div>
 
         <div className="htl-bar">
-          <div className="fbar" style={{ margin: 0 }}>
+          <div className="fbar">
             {[
               { id: 'all', label: t.ff_all },
-              { id: 'hl', label: t.ff_hl },
+              { id: 'hl', label: `${t.ff_hl} (${hlCount})` },
               { id: 'ar', label: t.ff_ar }
             ].map((btn) => (
               <button
@@ -249,7 +258,7 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
             disabled={!fadeState.left}
             aria-label="Newer festivals"
           >
-            <FantasyMedallionArrow direction="left" />
+            <ChevronGlyph direction="left" />
           </button>
 
           <div className={maskClass}>
@@ -263,7 +272,8 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
               onPointerCancel={onPointerUp}
             >
               {items.map((item) => {
-                const imgs = item.images && item.images.length ? item.images : [];
+                const imgs = item.images?.length ? item.images : [];
+                const cardThumb = item.thumbs?.[0] || imgs[0];
                 return (
                   <div
                     key={item.id}
@@ -289,33 +299,26 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
                       {imgs.length > 0 && (
                         <div className="htl-thumb">
                           <img
-                            src={imgs[0]}
+                            src={cardThumb}
                             alt={item.title[lang]}
                             loading="lazy"
                             decoding="async"
                             draggable={false}
-                            onError={(e) => {
-                              e.currentTarget.onerror = null;
-                              e.currentTarget.src = ASSETS.era.hac_rua;
-                            }}
+                            onError={(e) => handleImageFallback(e, imgs[0], ASSETS.aboutBg2)}
                           />
-                          <div className="htl-badges">
-                            {item.postTimestamp && (
-                              <span className="htl-post">{item.postTimestamp[lang]}</span>
-                            )}
-                            {imgs.length > 1 && (
-                              <span className="tli-cnt" >
+                          {imgs.length > 1 && (
+                            <div className="htl-badges">
+                              <span className="tli-cnt">
                                 {imgs.length} {t.f_photos}
                               </span>
-                            )}
-                          </div>
+                            </div>
+                          )}
                         </div>
                       )}
 
                       <div className="htl-body">
                         <h3>{item.title[lang]}</h3>
                         <div className="tloc">📍 {item.location[lang]}</div>
-                        <p className="tnote">{item.note[lang]}</p>
                         <div className="tmore">{t.f_view}</div>
                       </div>
                     </article>
@@ -332,7 +335,7 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
             disabled={!fadeState.right}
             aria-label="Past festivals"
           >
-            <FantasyMedallionArrow direction="right" />
+            <ChevronGlyph direction="right" />
           </button>
         </div>
       </div>

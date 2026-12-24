@@ -1,0 +1,481 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav);
+  scrollbar-gutter: stable;
+  background: var(--s950);
+}
+
+body {
+  margin: 0;
+  font-family: var(--fb);
+  font-size: var(--fs-base);
+  color: var(--td);
+  background: var(--s950);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-l);
+  outline-offset: 2px;
+}
+
+.c {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.tc {
+  text-align: center;
+}
+
+.sec-z1 {
+  position: relative;
+  z-index: 1;
+}
+
+.sr-honeypot {
+  display: none !important;
+}
+
+/* Section Headers & Eyebrows */
+.eye {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--sp-2);
+}
+
+.eye::before,
+.eye::after {
+  content: "";
+  width: 16px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.eye.l {
+  color: var(--gold-l);
+}
+
+.eye.d {
+  color: var(--lacquer);
+}
+
+.st {
+  font-family: var(--fd);
+  font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  margin: 0 0 var(--sp-3);
+}
+
+.ss {
+  font-size: var(--fs-base);
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.65;
+  color: var(--tdm);
+}
+
+.sec-hd-compact .st {
+  font-size: clamp(1.65rem, 2.9vw, 2.3rem);
+  margin-bottom: var(--sp-2);
+}
+
+.sec-hd-compact .ss {
+  font-size: var(--fs-base);
+}
+
+/* Alternating Editorial Section Bands */
+.sec-d {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--s950) 0%, var(--s900) 52%, var(--s950) 100%);
+  color: var(--td);
+}
+
+.sec-l {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--ice) 0%, var(--ice2) 100%);
+  color: var(--tl);
+}
+
+.sec-fit {
+  padding: var(--sp-8) 0;
+}
+
+#festivals.sec-d {
+  background: linear-gradient(180deg, var(--s950) 0%, var(--s980) 48%, var(--s950) 100%);
+  border-bottom: 1px solid rgba(147, 197, 253, 0.10);
+}
+
+#gallery.sec-d {
+  background: linear-gradient(180deg, var(--s950) 0%, var(--s900) 50%, var(--s950) 100%);
+  border-bottom: 1px solid rgba(147, 197, 253, 0.10);
+}
+
+#booking.sec-d {
+  background: linear-gradient(180deg, var(--s950) 0%, var(--s900) 48%, var(--s980) 100%);
+}
+
+.pg3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+/* Base Card Surfaces */
+.cd {
+  position: relative;
+  background: var(--glass-mid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r);
+  box-shadow: var(--sh-card);
+  transition:
+    background-color var(--dur-contrast) var(--ease-contrast),
+    border-color var(--dur-contrast) var(--ease-contrast),
+    box-shadow var(--dur-contrast) var(--ease-contrast);
+}
+
+.cl {
+  position: relative;
+  background: var(--glass-light);
+  border: 1px solid rgba(11, 27, 61, 0.12);
+  border-radius: var(--r);
+  box-shadow: 0 8px 22px rgba(11, 27, 61, 0.07);
+  transition:
+    background-color var(--dur-contrast) var(--ease-contrast),
+    border-color var(--dur-contrast) var(--ease-contrast),
+    box-shadow var(--dur-contrast) var(--ease-contrast);
+}
+
+/* Buttons — v52 Opposite-Contrast GPU ::before Hover System (Lacquer Red Primary + Kinpaku Gold) */
+.btn {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.76rem 1.45rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: var(--fs-md);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    color var(--dur-btn) var(--ease-contrast),
+    border-color var(--dur-btn) var(--ease-contrast),
+    box-shadow var(--dur-btn) var(--ease-contrast),
+    opacity 0.22s ease;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity var(--dur-btn) var(--ease-contrast);
+  pointer-events: none;
+}
+
+.btn:hover:not(:disabled)::before {
+  opacity: 1;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-sm {
+  padding: 0.48rem 1rem;
+  font-size: var(--fs-sm);
+}
+
+/* Reddish Lacquer Primary -> Inverts smoothly to Warm Kinpaku Gold + Deep Midnight Text */
+.btn-p {
+  background: linear-gradient(135deg, #c42d24, var(--lacquer), var(--lacquer-d));
+  color: var(--td);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 8px 22px rgba(168, 35, 28, 0.30);
+}
+
+.btn-p::before {
+  background: linear-gradient(135deg, var(--gold-hi) 0%, var(--gold-l) 45%, var(--gold) 100%);
+}
+
+.btn-p:hover:not(:disabled) {
+  color: var(--s950);
+  border-color: var(--gold-d);
+  box-shadow: 0 8px 22px rgba(245, 196, 81, 0.34);
+}
+
+/* Prestige Kinpaku Gold CTA -> Inverts to Deep Midnight Sapphire + Radiant Gold Text */
+.btn-g {
+  background: linear-gradient(135deg, var(--gold-l), var(--gold), var(--gold-d));
+  color: var(--s950);
+  border-color: var(--gold-hi);
+  box-shadow: 0 8px 20px rgba(245, 196, 81, 0.28);
+}
+
+.btn-g::before {
+  background: linear-gradient(135deg, var(--s800) 0%, var(--s950) 100%);
+}
+
+.btn-g:hover:not(:disabled) {
+  color: var(--gold-l);
+  border-color: var(--gold);
+  box-shadow: 0 8px 24px rgba(2, 6, 20, 0.62);
+}
+
+/* Dark Translucent Outline Button */
+.btn-ol {
+  background: var(--glass-dark);
+  color: var(--td);
+  border-color: var(--glass-border-hi);
+}
+
+.btn-ol::before {
+  background: linear-gradient(135deg, var(--gold-hi) 0%, var(--gold-l) 52%, var(--gold) 100%);
+}
+
+.btn-ol:hover:not(:disabled) {
+  color: var(--s950);
+  border-color: var(--gold);
+  box-shadow: 0 6px 18px rgba(245, 196, 81, 0.26);
+}
+
+/* Light-Surface Outline Button */
+.btn-od {
+  background: rgba(11, 27, 61, 0.06);
+  color: var(--tl);
+  border-color: rgba(11, 27, 61, 0.26);
+}
+
+.btn-od::before {
+  background: linear-gradient(135deg, var(--s800) 0%, var(--s950) 100%);
+}
+
+.btn-od:hover:not(:disabled) {
+  color: var(--gold-l);
+  border-color: var(--s800);
+  box-shadow: 0 6px 16px rgba(9, 21, 54, 0.2);
+}
+
+/* v52 Show-More Button & Inverting Counter Pill */
+.gmore-btn {
+  box-shadow: 0 12px 28px rgba(2, 6, 20, 0.52), 0 0 18px rgba(168, 35, 28, 0.26);
+}
+
+.gmore-pill {
+  display: inline-block;
+  padding: 0.1rem 0.52rem;
+  margin-left: 0.25rem;
+  border-radius: 999px;
+  background: rgba(5, 11, 31, 0.88);
+  color: var(--gold-l);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  transition:
+    background-color var(--dur-btn) var(--ease-contrast),
+    color var(--dur-btn) var(--ease-contrast);
+}
+
+.btn-g:hover:not(:disabled) .gmore-pill {
+  background: var(--gold-l);
+  color: var(--s950);
+}
+
+.btn-p:hover:not(:disabled) .gmore-pill {
+  background: var(--s950);
+  color: var(--gold-l);
+}
+
+/* Shared Pill Tag Badge (>= 12px) */
+.gcat {
+  align-self: flex-start;
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--glass-dark);
+  border: 1px solid var(--glass-border-hi);
+  color: var(--td);
+  margin-bottom: var(--sp-1);
+}
+
+.nav-chev-svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* Single Signature Wave Section Divider */
+.wave {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  line-height: 0;
+  margin: -2px 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.wave::before,
+.wave::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.wave::before {
+  top: 0;
+  height: 18px;
+  background: linear-gradient(180deg, var(--wave-bg) 0%, transparent 100%);
+}
+
+.wave::after {
+  bottom: 0;
+  height: 16px;
+  background: linear-gradient(0deg, var(--wave-fill) 0%, transparent 100%);
+}
+
+.wave svg.wave-svg {
+  display: block;
+  width: 100%;
+  height: 64px;
+}
+
+.wv-scale-wrap {
+  transform: scale(0.58);
+  transform-origin: 0 0;
+}
+
+.wv-garland-main {
+  animation: seigaihaGarlandRoll 28s linear infinite;
+}
+
+.wv-garland-back {
+  opacity: 0.38;
+  animation: seigaihaBackCounter 40s linear infinite;
+}
+
+.wv-garland-sparkles {
+  animation: seigaihaSparkleBob 28s linear infinite;
+}
+
+.wave:not(.is-live) .wv-garland-main,
+.wave:not(.is-live) .wv-garland-back,
+.wave:not(.is-live) .wv-garland-sparkles {
+  animation-play-state: paused;
+}
+
+@keyframes seigaihaGarlandRoll {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-100px, -2px, 0); }
+  100% { transform: translate3d(-200px, 0, 0); }
+}
+
+@keyframes seigaihaBackCounter {
+  0% { transform: translate3d(-296px, 0, 0); }
+  50% { transform: translate3d(-196px, 2px, 0); }
+  100% { transform: translate3d(-96px, 0, 0); }
+}
+
+@keyframes seigaihaSparkleBob {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-100px, -2px, 0); }
+  100% { transform: translate3d(-200px, 0, 0); }
+}
+
+/* Subtle First-Time Scroll Reveal (with v52 Multi-Stage #about Reveal) */
+main > section:not(#hero):not(#about),
+#about .ab-stage,
+footer {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity var(--dur-reveal) var(--ease-reveal),
+    transform var(--dur-reveal) var(--ease-reveal);
+}
+
+main > section:not(#hero):not(#about).is-inview,
+#about .ab-stage.is-inview,
+footer.is-inview {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 900px) {
+  .sec-fit {
+    padding: var(--sp-7) 0;
+  }
+  .pg3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .wave svg.wave-svg {
+    height: 54px;
+  }
+  .wv-scale-wrap {
+    transform: scale(0.49);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .wv-garland-main,
+  .wv-garland-back,
+  .wv-garland-sparkles {
+    animation: none !important;
+  }
+  main > section:not(#hero):not(#about),
+  #about .ab-stage,
+  footer {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

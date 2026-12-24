@@ -9,10 +9,6 @@ export const FESTIVALS = [
       en: 'November 21–22, 2026',
       vi: '21–22/11/2026'
     },
-    postTimestamp: {
-      en: 'Recap posted Nov 23, 2026 · 20:30',
-      vi: 'Đăng ngày 23/11/2026 lúc 20:30'
-    },
     title: {
       en: 'Aki Matsuri 2026 — Lynn Times Thanh Thủy',
       vi: 'Lễ hội mùa thu Aki Matsuri 2026 — Lynn Times Thanh Thủy'
@@ -30,6 +26,8 @@ export const FESTIVALS = [
       vi: 'Trong hai ngày cuối tuần tại lễ hội mùa thu Aki Matsuri 2026 ở Lynn Times Thanh Thủy, Nishinami đã cùng các đội Yosakoi đến từ Việt Nam và Nhật Bản mang đến bài diễn “Hạc trên lưng Rùa” tràn đầy năng lượng, giao lưu gần gũi cùng khán giả và lưu giữ những kỷ niệm khó quên.'
     },
     images: [ASSETS.festivals.akithanhthuy],
+    thumbs: [ASSETS.festivalThumbs.akithanhthuy],
+    credit: { en: 'Photo: Nishinami Media', vi: 'Ảnh: Tư liệu Nishinami' },
     link: 'https://www.facebook.com/Nishinamiyosakoi'
   },
   {
@@ -39,10 +37,6 @@ export const FESTIVALS = [
     date: {
       en: 'November 14–15, 2026',
       vi: '14–15/11/2026'
-    },
-    postTimestamp: {
-      en: 'Recap posted Nov 16, 2026',
-      vi: 'Đăng ngày 16/11/2026'
     },
     title: {
       en: 'Kanagawa Festival in Hanoi 2026',
@@ -61,6 +55,8 @@ export const FESTIVALS = [
       vi: 'Cuối tuần giữa tháng 11/2026, Nishinami mang thế giới “Hạc trên lưng Rùa” đến sân khấu Lễ hội Kanagawa 2026 tại Công viên Thống Nhất, hòa chung bầu không khí nhiệt huyết và rực lửa trong suốt 2 ngày lễ hội cùng các đội bạn.'
     },
     images: [ASSETS.festivals.kanagawa],
+    thumbs: [ASSETS.festivalThumbs.kanagawa],
+    credit: { en: 'Photo: Nishinami Media', vi: 'Ảnh: Tư liệu Nishinami' },
     link: 'https://www.facebook.com/Nishinamiyosakoi'
   },
   {
@@ -70,10 +66,6 @@ export const FESTIVALS = [
     date: {
       en: 'October 31, 2026',
       vi: '31/10/2026'
-    },
-    postTimestamp: {
-      en: 'Stage date Oct 31, 2026',
-      vi: 'Biểu diễn ngày 31/10/2026'
     },
     title: {
       en: 'Thái Nguyên International Tea Festival 2026 & Central Walking Street Inauguration',
@@ -92,6 +84,8 @@ export const FESTIVALS = [
       vi: 'Tối ngày 31/10/2026 tại Thái Nguyên, Nishinami góp mặt trên sân khấu lớn của Festival Trà Quốc tế – Thái Nguyên năm 2026 và Lễ Khánh thành Phố đi bộ Trung tâm tỉnh Thái Nguyên với sắc màu truyền thống của “Hạc trên lưng Rùa”.'
     },
     images: [ASSETS.festivals.thainguyen],
+    thumbs: [ASSETS.festivalThumbs.thainguyen],
+    credit: { en: 'Photo: Nishinami Media', vi: 'Ảnh: Tư liệu Nishinami' },
     link: 'https://www.facebook.com/Nishinamiyosakoi'
   },
   {
@@ -101,10 +95,6 @@ export const FESTIVALS = [
     date: {
       en: 'September 20, 2026',
       vi: '20/09/2026'
-    },
-    postTimestamp: {
-      en: 'Posted Sep 20, 2026',
-      vi: 'Đăng ngày 20/09/2026'
     },
     title: {
       en: 'Nishinami 2027 Season Kickoff & New Member Welcome (Year 16)',
@@ -123,6 +113,8 @@ export const FESTIVALS = [
       vi: 'Ngày 20/09/2026, Nishinami tổ chức buổi tập “khai giảng” đầu tiên mở màn hành trình hướng tới mùa lễ hội 2027, đánh dấu năm hoạt động thứ 16 sôi động với nguồn năng lượng trẻ trung của các thành viên mới.'
     },
     images: [ASSETS.festivals.tuyenthanhvien26],
+    thumbs: [ASSETS.festivalThumbs.tuyenthanhvien26],
+    credit: { en: 'Photo: Nishinami Media', vi: 'Ảnh: Tư liệu Nishinami' },
     link: 'https://www.facebook.com/Nishinamiyosakoi'
   },
   {
@@ -132,10 +124,6 @@ export const FESTIVALS = [
     date: {
       en: 'August 29–30, 2026',
       vi: '29–30/08/2026'
-    },
-    postTimestamp: {
-      en: 'Thank-you recap posted Sep 2, 2026',
-      vi: 'Lời cảm ơn đăng ngày 02/09/2026'
     },
     title: {
       en: 'Harajuku Omotesando Genki Matsuri Super Yosakoi 2026',
@@ -160,6 +148,17 @@ export const FESTIVALS = [
       ASSETS.festivals.super4,
       ASSETS.festivals.super5
     ],
+    thumbs: [
+      ASSETS.festivalThumbs.super1,
+      ASSETS.festivalThumbs.super2,
+      ASSETS.festivalThumbs.super3,
+      ASSETS.festivalThumbs.super4,
+      ASSETS.festivalThumbs.super5
+    ],
+    credit: {
+      en: 'Photos: Long Hải & Minh Hien Nguyen',
+      vi: 'Ảnh: Long Hải & Minh Hien Nguyen'
+    },
     link: 'https://www.youtube.com/watch?v=DVf4527s8R0'
   },
   {
@@ -169,10 +168,6 @@ export const FESTIVALS = [
     date: {
       en: 'June 27–28, 2026',
       vi: '27–28/06/2026'
-    },
-    postTimestamp: {
-      en: 'Album & recap posted Jun 30, 2026',
-      vi: 'Album đăng ngày 30/06/2026'
     },
     title: {
       en: 'Nishinami 15th Anniversary Retreat & Gala (2011–2026)',
@@ -191,6 +186,8 @@ export const FESTIVALS = [
       vi: 'Đánh dấu cột mốc tròn 15 tuổi, đại gia đình nhà Sóng đã tổ chức chuyến đi ngoại tỉnh đáng nhớ quy tụ nhiều thế hệ thành viên cùng hai khách mời đặc biệt Minh Đức và Gia Khang—kết hợp các trò chơi gắn kết trí tuệ, bữa tiệc “fine dining” chỉn chu và những màn trình diễn nhìn lại chặng đường 15 năm phát triển.'
     },
     images: [ASSETS.festivals.sinhnhat15_1, ASSETS.festivals.sinhnhat15_2],
+    thumbs: [ASSETS.festivalThumbs.sinhnhat15_1, ASSETS.festivalThumbs.sinhnhat15_2],
+    credit: { en: 'Photos: Nishinami Media', vi: 'Ảnh: Tư liệu Nishinami' },
     link: 'https://www.facebook.com/Nishinamiyosakoi'
   },
   {
@@ -200,10 +197,6 @@ export const FESTIVALS = [
     date: {
       en: 'May 23, 2026',
       vi: '23/05/2026'
-    },
-    postTimestamp: {
-      en: 'Posted May 23, 2026',
-      vi: 'Đăng ngày 23/05/2026'
     },
     title: {
       en: 'Chu Văn An High School Closing Ceremony 2026 (K116 Farewell)',
@@ -222,6 +215,8 @@ export const FESTIVALS = [
       vi: 'Sáng ngày 23/05/2026, Nishinami vinh dự mang “Hạc trên lưng Rùa” trở lại sân khấu Lễ Bế giảng quen thuộc tại THPT Chu Văn An—cũng là sân khấu chia tay quãng đời cấp ba tươi đẹp của các thành viên K116 trong đại gia đình nhà Sóng.'
     },
     images: [ASSETS.festivals.begiangcva1],
+    thumbs: [ASSETS.festivalThumbs.begiangcva1],
+    credit: { en: 'Photo: Nishinami Media', vi: 'Ảnh: Tư liệu Nishinami' },
     link: 'https://www.facebook.com/Nishinamiyosakoi'
   },
   {
@@ -231,10 +226,6 @@ export const FESTIVALS = [
     date: {
       en: 'May 10, 2026',
       vi: '10/05/2026'
-    },
-    postTimestamp: {
-      en: 'Recap posted May 11, 2026',
-      vi: 'Đăng ngày 11/05/2026'
     },
     title: {
       en: 'Yosakoi Summer Festival 2026',
@@ -253,6 +244,8 @@ export const FESTIVALS = [
       vi: 'Trong tiết trời cuối tuần thuận lợi ngày 10/05/2026, nhà Sóng đã mang đến màn trình diễn “Hạc trên lưng Rùa” tràn đầy nhiệt huyết tại Yosakoi Summer Festival 2026 và cùng nhau tận hưởng trọn vẹn bầu không khí lễ hội mùa hè.'
     },
     images: [ASSETS.festivals.summer1],
+    thumbs: [ASSETS.festivalThumbs.summer1],
+    credit: { en: 'Photo: Ryukai | Photo & Nishinami Media', vi: 'Ảnh: Ryukai | Photo & Tư liệu Nishinami' },
     link: 'https://youtu.be/-kqwa5uQwEk'
   },
   {
@@ -262,10 +255,6 @@ export const FESTIVALS = [
     date: {
       en: 'April 25–26, 2026',
       vi: '25–26/04/2026'
-    },
-    postTimestamp: {
-      en: 'Thank-you recap posted Apr 28, 2026',
-      vi: 'Lời cảm ơn đăng ngày 28/04/2026'
     },
     title: {
       en: 'Vietnam Yosakoi Festival 2026 (Liên hoan Yosakoi Việt Nam 2026)',
@@ -284,6 +273,8 @@ export const FESTIVALS = [
       vi: 'Hai ngày hội tưng bừng cuối tháng 04/2026 đánh dấu màn trình diễn “Hạc trên lưng Rùa” đầy cảm xúc của Nishinami tại Liên hoan Yosakoi Việt Nam 2026 cùng các đội Yosakoi đến từ Nhật Bản, Thái Lan và mọi miền Việt Nam, được ghi lại qua ống kính của anh Minh Đức và anh Nam.'
     },
     images: [ASSETS.festivals.vyf2, ASSETS.festivals.vyf3],
+    thumbs: [ASSETS.festivalThumbs.vyf2, ASSETS.festivalThumbs.vyf3],
+    credit: { en: 'Photos: Minh Đức & Nam', vi: 'Ảnh: Minh Đức & Nam' },
     link: 'https://www.youtube.com/watch?v=mbg4VDlXinY'
   },
   {
@@ -304,7 +295,8 @@ export const FESTIVALS = [
       en: 'Revived “Ishin no Kotodama” with a larger multi-generation lineup to honor 10 years of sister-team friendship with Bakankiheitai (2015–2025).',
       vi: 'Tái hiện bài diễn “Ishin no Kotodama” với đội hình quy mô lớn kỷ niệm 10 năm kết nghĩa cùng đội Bakankiheitai (2015–2025).'
     },
-    images: [ASSETS.era.ishin],
+    images: [ASSETS.era.ishinLegacy],
+    thumbs: [ASSETS.eraThumbs.ishin],
     link: 'https://www.youtube.com/watch?v=3nXt4qTvyN8'
   },
   {
@@ -326,6 +318,7 @@ export const FESTIVALS = [
       vi: 'Trình diễn “Genpei Hanagatari” (bản quyền Sanuki Maibito) và đứng chung sân khấu giao lưu “Yamatodamashii” đầy xúc động cùng các thành viên Bakankiheitai sang thăm Việt Nam.'
     },
     images: [ASSETS.era.genpei, ASSETS.era.yamatodamashii],
+    thumbs: [ASSETS.eraThumbs.genpei, ASSETS.eraThumbs.yamatodamashii],
     link: 'https://www.youtube.com/watch?v=k4g48C_7n10'
   },
   {
@@ -347,6 +340,7 @@ export const FESTIVALS = [
       vi: 'Bùng nổ sắc màu cổ tích trẻ trung cùng bài diễn “Neverland” tại Liên hoan Yosakoi Việt Nam 2023.'
     },
     images: [ASSETS.era.neverland],
+    thumbs: [ASSETS.eraThumbs.neverland],
     link: 'https://www.youtube.com/watch?v=2WSnTO5flUc'
   },
   {
@@ -368,6 +362,7 @@ export const FESTIVALS = [
       vi: 'Đánh dấu cột mốc 10 năm nhà Sóng với bài diễn “Yamatodamashii” đầy nội lực từ đội kết nghĩa Bakankiheitai.'
     },
     images: [ASSETS.era.yamatodamashii],
+    thumbs: [ASSETS.eraThumbs.yamatodamashii],
     link: 'https://www.youtube.com/watch?v=1tPsVgfNwu4'
   },
   {
@@ -389,6 +384,7 @@ export const FESTIVALS = [
       vi: 'Trình diễn “The Dream (Matenrou)” (2018) và “Hitotsu” (2019) trước hàng nghìn khán giả tại chuỗi Lễ hội Hoa Anh Đào Hà Nội.'
     },
     images: [ASSETS.era.hitotsu, ASSETS.era.the_dream],
+    thumbs: [ASSETS.eraThumbs.hitotsu, ASSETS.eraThumbs.the_dream],
     link: 'https://www.youtube.com/watch?v=8MTtPXcMskw'
   }
 ];
@@ -408,9 +404,10 @@ export const FESTIVAL_GALLERY_ITEMS = FESTIVALS.filter((f) => f.group === 'hl').
           : fest.title,
       subtitle: fest.location,
       description: fest.details,
-      meta: fest.postTimestamp,
       image: imgSrc,
+      thumb: fest.thumbs?.[idx] || imgSrc,
       images: fest.images,
+      credit: fest.credit,
       initialIndex: idx,
       link: fest.link
     }))

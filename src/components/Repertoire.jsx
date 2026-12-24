@@ -7,12 +7,12 @@ import {
   isMvEntry
 } from '../data/repertoire';
 import { parseYouTubeUrl } from './Modal';
-import { KasumiCloud, SeigaihaPattern, WaveOrnament } from './JapaneseMotifs';
+import { handleImageFallback } from '../utils/imageFallback';
 
 const COLLAPSED_DANCES = 3;
 const PEEK_DANCES = 6;
 
-export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
+export default memo(function Repertoire({ lang, t, onOpenModal }) {
   const [expanded, setExpanded] = useState(false);
   const [openMenuDanceId, setOpenMenuDanceId] = useState(null);
   const [activeFestId, setActiveFestId] = useState(null);
@@ -22,15 +22,28 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
   const sectionRef = useRef(null);
   const triggerRefs = useRef({});
   const popRef = useRef(null);
+  const popCloseRef = useRef(null);
+  const lastMenuDanceRef = useRef(null);
 
-  const hasOverflow = REPERTOIRE.length > COLLAPSED_DANCES;
+  const totalDances = REPERTOIRE.length;
+  const hasOverflow = totalDances > COLLAPSED_DANCES;
   const isCollapsed = hasOverflow && !expanded;
   const visibleDances = isCollapsed ? REPERTOIRE.slice(0, PEEK_DANCES) : REPERTOIRE;
-  const hiddenCount = Math.max(0, REPERTOIRE.length - COLLAPSED_DANCES);
+  const hiddenCount = Math.max(0, totalDances - COLLAPSED_DANCES);
 
   const activeMenuDance = openMenuDanceId
     ? REPERTOIRE.find((d) => d.id === openMenuDanceId) || null
     : null;
+
+  const closePopover = useCallback((restoreFocus = true) => {
+    const prevId = lastMenuDanceRef.current;
+    setOpenMenuDanceId(null);
+    if (restoreFocus && prevId && triggerRefs.current[prevId]) {
+      requestAnimationFrame(() => {
+        triggerRefs.current[prevId]?.focus?.();
+      });
+    }
+  }, []);
 
   const updatePopoverPosition = useCallback(() => {
     if (!openMenuDanceId) return;
@@ -52,7 +65,7 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
       return;
     }
 
-    const popW = Math.min(372, vw - 24);
+    const popW = Math.min(376, vw - 24);
     const left = Math.max(12, Math.min(vw - popW - 12, rect.right - popW));
     const spaceBelow = vh - rect.bottom - 14;
     const spaceAbove = rect.top - 84;
@@ -81,7 +94,12 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
 
   useEffect(() => {
     if (!openMenuDanceId) return;
+    lastMenuDanceRef.current = openMenuDanceId;
     updatePopoverPosition();
+
+    const focusRaf = requestAnimationFrame(() => {
+      popCloseRef.current?.focus?.();
+    });
 
     let rafId = 0;
     function schedulePos() {
@@ -101,7 +119,24 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
 
     function onKeyDown(e) {
       if (e.key === 'Escape') {
-        setOpenMenuDanceId(null);
+        e.preventDefault();
+        closePopover(true);
+        return;
+      }
+      if (e.key === 'Tab' && popRef.current) {
+        const focusables = popRef.current.querySelectorAll(
+          'button:not(:disabled), [href], [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     }
 
@@ -111,30 +146,31 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
+      cancelAnimationFrame(focusRaf);
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', schedulePos);
       window.removeEventListener('resize', schedulePos);
       document.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [openMenuDanceId, updatePopoverPosition]);
+  }, [openMenuDanceId, updatePopoverPosition, closePopover]);
 
   function handleCollapse() {
     setOpenMenuDanceId(null);
     setExpanded(false);
     requestAnimationFrame(() => {
-      if (onNavigate) {
-        onNavigate('repertoire');
-      } else {
-        sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      sectionRef.current?.scrollIntoView({
+        behavior: reduced ? 'auto' : 'smooth',
+        block: 'start'
+      });
     });
   }
 
   function handleToggleVideoMenu(e, dance) {
     e.stopPropagation();
     if (openMenuDanceId === dance.id) {
-      setOpenMenuDanceId(null);
+      closePopover(true);
       return;
     }
     setOpenMenuDanceId(dance.id);
@@ -222,15 +258,10 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
       ref={sectionRef}
       data-expanded={expanded ? 'true' : 'false'}
     >
-      <SeigaihaPattern className="sec-seigaiha-tr" variant="light" />
-      <KasumiCloud className="sec-cloud-tl" variant="navy" shape="suyari-a" />
-      <KasumiCloud className="sec-cloud-br" variant="navy" shape="zuiun-wing" flip />
-
       <div className="c sec-z1">
         <div className="tc sec-hd-compact">
           <span className="eye d">{t.rep_eye}</span>
           <h2 className="st">{t.rep_title}</h2>
-          <WaveOrnament variant="light" />
         </div>
 
         <div className="ewrap">
@@ -251,6 +282,7 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
                       setOpenMenuDanceId(null);
                       onOpenModal({
                         image: imgs[0],
+                        fallbackImage: dance.fallbackImage,
                         images: imgs,
                         initialIndex: 0,
                         badge: `${dance.year} · ${dance.eraTag[lang]}`,
@@ -262,15 +294,18 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
                   >
                     <div className="eb">
                       <img
-                        src={dance.image}
+                        src={dance.thumb || ASSETS.eraThumbs?.[dance.id] || dance.image}
                         alt={dance.title[lang]}
                         loading="lazy"
                         decoding="async"
                         style={dance.imgPos ? { objectPosition: dance.imgPos } : undefined}
-                        onError={(e) => {
-                          e.currentTarget.onerror = null;
-                          e.currentTarget.src = ASSETS.era.hac_rua;
-                        }}
+                        onError={(e) =>
+                          handleImageFallback(
+                            e,
+                            dance.fallbackImage || dance.image,
+                            ASSETS.aboutBg2
+                          )
+                        }
                       />
                       {imgs.length > 1 && (
                         <span className="eb-cnt">
@@ -342,7 +377,9 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
                 className="btn btn-p gmore-btn"
                 onClick={() => setExpanded(true)}
               >
-                <span>✦ {t.rep_more}</span>
+                <span>
+                  ✦ {t.rep_more_pre} {totalDances} {t.rep_more_post}
+                </span>
                 <span className="gmore-pill">+{hiddenCount}</span>
               </button>
             </div>
@@ -362,7 +399,6 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
         )}
       </div>
 
-      {/* Portal Popover: 3-Level Expandable Hierarchy (Festival -> Type -> Turn) */}
       {activeMenuDance &&
         popPos &&
         typeof document !== 'undefined' &&
@@ -371,7 +407,7 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
             {popPos.isMobile && (
               <div
                 className="rvp-backdrop"
-                onClick={() => setOpenMenuDanceId(null)}
+                onClick={() => closePopover(true)}
                 aria-hidden="true"
               />
             )}
@@ -379,6 +415,7 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
               ref={popRef}
               className={`rvp-pop ${popPos.isMobile ? 'is-mobile' : ''}`}
               role="dialog"
+              aria-modal="true"
               aria-label={`${activeMenuDance.title[lang]} — ${t.rep_v_pick}`}
               style={
                 popPos.isMobile
@@ -399,10 +436,11 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
                   <span className="rvp-sub">{t.rep_v_pick}</span>
                 </div>
                 <button
+                  ref={popCloseRef}
                   type="button"
                   className="rvp-cls"
                   aria-label="Close"
-                  onClick={() => setOpenMenuDanceId(null)}
+                  onClick={() => closePopover(true)}
                 >
                   ×
                 </button>
@@ -433,7 +471,7 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
                         </span>
                         {isMv && (
                           <span className="rvp-mv-tag" aria-hidden="true">
-                            ✦ 4K
+                            4K
                           </span>
                         )}
                         {isFlagship && (

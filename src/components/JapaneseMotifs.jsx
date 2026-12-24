@@ -340,8 +340,8 @@ export const WaveOrnament = memo(function WaveOrnament({ variant = 'dark' }) {
     variant === 'light'
       ? 'rgba(23, 54, 120, 0.26)'
       : 'rgba(147, 197, 253, 0.34)';
-  const wave = variant === 'light' ? '#0284c7' : '#38bdf8';
-  const gold = variant === 'light' ? '#d99b26' : '#fde08d';
+  const wave = variant === 'light' ? '#0369a1' : '#38bdf8';
+  const gold = variant === 'light' ? '#8f6308' : '#fde08d';
 
   return (
     <div className="jp-orn" aria-hidden="true">
@@ -397,7 +397,7 @@ export const FantasyMedallionArrow = memo(function FantasyMedallionArrow({
           <stop offset="100%" stopColor="#040b22" stopOpacity="0.98" />
         </radialGradient>
         <linearGradient id={goldId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#fffef7" />
+          <stop offset="0%" stopColor="#fff3c4" />
           <stop offset="44%" stopColor="#fde08d" />
           <stop offset="100%" stopColor="#d99b26" />
         </linearGradient>
@@ -436,14 +436,14 @@ export const FantasyMedallionArrow = memo(function FantasyMedallionArrow({
       {/* 4 Cardinal Rim Accents */}
       <path
         d="M36 0.4 Q36 4.2 39.2 4.2 Q36 4.2 36 8.0 Q36 4.2 32.8 4.2 Q36 4.2 36 0.4 Z"
-        fill="#fde68a"
+        fill="#fde08d"
       />
       <path
         d="M36 64.0 Q36 67.8 39.2 67.8 Q36 67.8 36 71.6 Q36 67.8 32.8 67.8 Q36 67.8 36 64.0 Z"
-        fill="#fde68a"
+        fill="#fde08d"
       />
       <circle cx="4.0" cy="36" r="1.85" fill="#7dd3fc" />
-      <circle cx="68.0" cy="36" r="1.85" fill="#fde68a" />
+      <circle cx="68.0" cy="36" r="1.85" fill="#fde08d" />
 
       {/* Simplified, Clean Crescent-Wing Fantasy Chevron + Subtle Diamond Spark */}
       <g className="fa-glyph">

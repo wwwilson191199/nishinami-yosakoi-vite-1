@@ -1,5 +1,6 @@
-import { memo, useState, useEffect } from 'react';
+import { memo, useState, useEffect, useRef } from 'react';
 import { ASSETS } from '../data/assets';
+import { handleImageFallback } from '../utils/imageFallback';
 
 /**
  * Extracts 11-char YouTube videoId and optional start timestamp (seconds)
@@ -56,6 +57,10 @@ export default memo(function Modal({ item, onClose, t }) {
   const [idx, setIdx] = useState(0);
   const [showVideo, setShowVideo] = useState(false);
 
+  const dialogRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const prevFocusRef = useRef(null);
+
   useEffect(() => {
     if (item) {
       setIdx(item.initialIndex || 0);
@@ -65,24 +70,60 @@ export default memo(function Modal({ item, onClose, t }) {
     }
   }, [item, parsedYt?.videoId]);
 
+  // Move focus into Modal on open, trap Tab inside, and restore focus to trigger on close
   useEffect(() => {
-    if (!item) return;
+    if (!item) return undefined;
+
+    prevFocusRef.current = document.activeElement;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
+    const focusRaf = requestAnimationFrame(() => {
+      closeBtnRef.current?.focus?.();
+    });
+
     function onKeyDown(e) {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = dialogRef.current.querySelectorAll(
+          'button:not(:disabled), [href], iframe, input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+        return;
+      }
+
       if (!showVideo && images.length > 1 && e.key === 'ArrowRight') {
         setIdx((prev) => (prev + 1) % images.length);
-      }
-      if (!showVideo && images.length > 1 && e.key === 'ArrowLeft') {
+      } else if (!showVideo && images.length > 1 && e.key === 'ArrowLeft') {
         setIdx((prev) => (prev - 1 + images.length) % images.length);
       }
     }
+
     window.addEventListener('keydown', onKeyDown);
     return () => {
+      cancelAnimationFrame(focusRaf);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
+      const toRestore = prevFocusRef.current;
+      if (toRestore && typeof toRestore.focus === 'function') {
+        requestAnimationFrame(() => {
+          toRestore.focus();
+        });
+      }
     };
   }, [item, showVideo, images.length, onClose]);
 
@@ -99,15 +140,19 @@ export default memo(function Modal({ item, onClose, t }) {
     <div
       className={`mbk ${item ? 'open' : ''}`}
       onClick={onClose}
-      role="dialog"
-      aria-modal="true"
+      aria-hidden={!item}
     >
       {item && (
         <div
+          ref={dialogRef}
           className={`mdg ${isPlayingEmbed ? 'is-video' : ''}`}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-title"
           onClick={(e) => e.stopPropagation()}
         >
           <button
+            ref={closeBtnRef}
             type="button"
             className="mcls"
             aria-label="Close"
@@ -134,10 +179,7 @@ export default memo(function Modal({ item, onClose, t }) {
                 <img
                   src={activeSrc}
                   alt={item.title}
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = ASSETS.era.hac_rua;
-                  }}
+                  onError={(e) => handleImageFallback(e, item.fallbackImage || ASSETS.aboutBg2, ASSETS.aboutBg2)}
                 />
 
                 {images.length > 1 && (
@@ -182,10 +224,7 @@ export default memo(function Modal({ item, onClose, t }) {
                       <img
                         src={src}
                         alt={`${item.title} ${i + 1}`}
-                        onError={(e) => {
-                          e.currentTarget.onerror = null;
-                          e.currentTarget.src = ASSETS.era.hac_rua;
-                        }}
+                        onError={(e) => handleImageFallback(e, item.fallbackImage || ASSETS.aboutBg2, ASSETS.aboutBg2)}
                       />
                     </button>
                   ))}
@@ -201,10 +240,16 @@ export default memo(function Modal({ item, onClose, t }) {
                 {item.meta && <span className="mmeta-tag">· {item.meta}</span>}
               </div>
 
-              <h3 className="mtitle">{item.title}</h3>
+              <h3 className="mtitle" id="modal-title">
+                {item.title}
+              </h3>
 
               {!isPlayingEmbed && item.location && (
                 <div className="mloc">📍 {item.location}</div>
+              )}
+
+              {!isPlayingEmbed && item.credit && (
+                <div className="mcredit">📷 {item.credit}</div>
               )}
 
               {!isPlayingEmbed && item.description && (

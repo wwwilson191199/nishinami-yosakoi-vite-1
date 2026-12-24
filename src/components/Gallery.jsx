@@ -1,12 +1,7 @@
 import { memo, useState, useEffect, useRef, useCallback } from 'react';
 import { ASSETS } from '../data/assets';
 import { GALLERY_ITEMS } from '../data/repertoire';
-import {
-  KasumiCloud,
-  SeigaihaPattern,
-  WaveOrnament,
-  FantasyMedallionArrow
-} from './JapaneseMotifs';
+import { handleImageFallback, FALLBACK_DATA_URI } from '../utils/imageFallback';
 
 const AUTO_SLIDE_MS = 5000;
 const MANUAL_BONUS_MS = 10000;
@@ -23,84 +18,20 @@ function getActiveFullscreenEl() {
   return document.fullscreenElement || document.webkitFullscreenElement || null;
 }
 
-/**
- * Outer-Perimeter Kinpaku-Gold & Sky-Crystal Kanagu Corner Mount
- * Geometry hugs .gviewer's 20px outer border-radius (center 25,25; radii >= 19px)
- * so 100% of the ornament lives on/outside the outer border with zero inner intrusion.
- */
-const GalleryCornerFiligree = memo(function GalleryCornerFiligree({ pos }) {
+const StageChevron = memo(function StageChevron({ direction = 'left' }) {
   return (
     <svg
-      className={`gcorner ${pos}`}
-      viewBox="0 0 48 48"
+      className="nav-chev-svg"
+      viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
     >
-      {/* Pure vector ambient glow stroke (avoids Safari CSS filter:drop-shadow + negative scale compositing glitch) */}
       <path
-        d="M 6 44 V 25 A 19 19 0 0 1 25 6 H 44"
-        stroke="#f5c451"
-        strokeOpacity="0.26"
-        strokeWidth="5.2"
-        strokeLinecap="round"
-      />
-      {/* Outer sky-crystal halo arc (3.5px outside outer border) */}
-      <path
-        d="M 2.5 39 V 25 A 22.5 22.5 0 0 1 25 2.5 H 39"
-        stroke="#7dd3fc"
-        strokeOpacity="0.74"
-        strokeWidth="1.15"
-        strokeLinecap="round"
-      />
-      {/* Main Kinpaku-gold clasp hugging the 2px outer border centerline */}
-      <path
-        d="M 6 44 V 25 A 19 19 0 0 1 25 6 H 44"
-        stroke="#fde68a"
-        strokeOpacity="0.96"
+        d={direction === 'right' ? 'M 9 5 L 16 12 L 9 19' : 'M 15 5 L 8 12 L 15 19'}
+        stroke="currentColor"
         strokeWidth="2.1"
         strokeLinecap="round"
-      />
-      {/* Outer 45-degree corner star jewel */}
-      <path
-        d="M 8.8 5.2 Q 8.8 8.8 12.4 8.8 Q 8.8 8.8 8.8 12.4 Q 8.8 8.8 5.2 8.8 Q 8.8 8.8 8.8 5.2 Z"
-        fill="#fff7d6"
-      />
-      <circle cx="39" cy="2.5" r="1.4" fill="#fde68a" />
-      <circle cx="2.5" cy="39" r="1.4" fill="#7dd3fc" />
-    </svg>
-  );
-});
-
-/**
- * Top & Bottom Center Outer-Rim Filigree Clasp
- */
-const GalleryOuterCrest = memo(function GalleryOuterCrest({ pos }) {
-  return (
-    <svg
-      className={`gframe-crest ${pos}`}
-      viewBox="0 0 112 12"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M 6 6 H 44 M 68 6 H 106"
-        stroke="#f5c451"
-        strokeOpacity="0.24"
-        strokeWidth="4.4"
-        strokeLinecap="round"
-      />
-      <path
-        d="M 6 6 H 44 M 68 6 H 106"
-        stroke="#fde68a"
-        strokeOpacity="0.9"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-      <circle cx="47.5" cy="6" r="1.35" fill="#7dd3fc" />
-      <circle cx="64.5" cy="6" r="1.35" fill="#7dd3fc" />
-      <path
-        d="M 56 1.2 Q 56 6 60.8 6 Q 56 6 56 10.8 Q 56 6 51.2 6 Q 56 6 56 1.2 Z"
-        fill="#fff7d6"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -143,7 +74,7 @@ export default memo(function Gallery({
   isActiveSection = false
 }) {
   const total = GALLERY_ITEMS.length;
-  const initialSrc = GALLERY_ITEMS[0]?.image || '';
+  const initialSrc = GALLERY_ITEMS[0]?.image || ASSETS.aboutBg2 || FALLBACK_DATA_URI;
 
   const [activeIdx, setActiveIdx] = useState(0);
   const [stripCenterIdx, setStripCenterIdx] = useState(0);
@@ -152,16 +83,13 @@ export default memo(function Gallery({
     typeof document === 'undefined' ? true : !document.hidden
   );
 
-  // Fullscreen state (native Fullscreen API + seamless viewport fallback for iOS/restricted webviews)
   const [isNativeFs, setIsNativeFs] = useState(false);
   const [isFallbackFs, setIsFallbackFs] = useState(false);
   const isFullscreen = isNativeFs || isFallbackFs;
 
-  // Auto-glide cadence: 5s default; manual interaction adds +10s (15s), then reverts to 5s (paused completely in fullscreen)
   const [isManualHold, setIsManualHold] = useState(false);
   const [timerCycle, setTimerCycle] = useState(0);
 
-  // Double-buffered stage layers with versioned slot keys so narrower incoming photos never show old wider photos behind them
   const [buffer, setBuffer] = useState(() => ({
     front: 0,
     slots: [initialSrc, ''],
@@ -183,7 +111,6 @@ export default memo(function Gallery({
   const thumbStrideRef = useRef(50);
   const swipeRef = useRef({ active: false, startX: 0, moved: false });
 
-  // Track actual viewport visibility so auto-glide never triggers off-screen or mid-scroll-reveal in Safari
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
@@ -209,7 +136,6 @@ export default memo(function Gallery({
     return () => document.removeEventListener('visibilitychange', onVisChange);
   }, []);
 
-  // Sync native browser Fullscreen API transitions (including browser Esc key exit)
   useEffect(() => {
     function onFsChange() {
       const fsEl = getActiveFullscreenEl();
@@ -223,12 +149,10 @@ export default memo(function Gallery({
     };
   }, []);
 
-  // Sync fullscreen body markers, preserve #gallery scroll-reveal classes, & resume 5s auto-glide on exit
   useEffect(() => {
     document.body.classList.toggle('is-gallery-fs', isFullscreen);
     document.body.classList.toggle('is-gallery-fs-lock', isFallbackFs);
 
-    // Guarantee imperative scroll-reveal classes on #gallery remain intact across fullscreen transitions
     if (isFullscreen || prevFsRef.current) {
       sectionRef.current?.classList.add('is-inview', 'is-settled', 'is-live');
     }
@@ -262,7 +186,7 @@ export default memo(function Gallery({
         return;
       }
     } catch {
-      // Fallback to fixed viewport fullscreen if native requestFullscreen is blocked/unsupported
+      // fallback to fixed viewport mode
     }
     setIsFallbackFs(true);
   }, []);
@@ -327,7 +251,6 @@ export default memo(function Gallery({
   const bufferRef = useRef(buffer);
   bufferRef.current = buffer;
 
-  // Pre-decode incoming image before crossfading so stage never flashes blank or leaves previous wider photo visible
   useEffect(() => {
     const nextSrc = GALLERY_ITEMS[activeIdx]?.image || '';
     if (!nextSrc) return;
@@ -346,6 +269,8 @@ export default memo(function Gallery({
     preImg.decoding = 'async';
     preImg.src = nextSrc;
 
+    const safeBundledFallback = ASSETS.aboutBg2 || FALLBACK_DATA_URI;
+
     const commitDecodedSlide = (resolvedSrc) => {
       if (cancelled || reqId !== decodeReqRef.current) return;
       const nextKey = ++slotSeqRef.current;
@@ -354,7 +279,6 @@ export default memo(function Gallery({
           return prev;
         }
 
-        // If previous front slot never painted yet, keep the currently visible back slot steady
         if (!prev.ready[prev.front]) {
           const visibleBack = prev.front === 0 ? 1 : 0;
           if (prev.slots[visibleBack] === resolvedSrc && prev.ready[visibleBack]) {
@@ -401,7 +325,6 @@ export default memo(function Gallery({
       });
     };
 
-    // Double-RAF guarantees initial opacity:0 frame is flushed before triggering simultaneous front/back crossfade
     const revealFront = () => {
       if (cancelled || reqId !== decodeReqRef.current) return;
       raf1 = requestAnimationFrame(() => {
@@ -427,17 +350,18 @@ export default memo(function Gallery({
         .decode()
         .then(() => onReady(nextSrc))
         .catch(() => {
+          const itemFb = GALLERY_ITEMS[activeIdx]?.fallbackImage;
           onReady(
             preImg.complete && preImg.naturalWidth > 0
               ? nextSrc
-              : ASSETS.era.hac_rua
+              : itemFb || safeBundledFallback
           );
         });
     } else if (preImg.complete) {
-      onReady(nextSrc);
+      onReady(preImg.naturalWidth > 0 ? nextSrc : safeBundledFallback);
     } else {
       preImg.onload = () => onReady(nextSrc);
-      preImg.onerror = () => onReady(ASSETS.era.hac_rua);
+      preImg.onerror = () => onReady(safeBundledFallback);
     }
 
     return () => {
@@ -452,7 +376,6 @@ export default memo(function Gallery({
   const backSlot = frontSlot === 0 ? 1 : 0;
   const hasBackImage = Boolean(buffer.slots[backSlot]);
 
-  // Guaranteed fallback cleanup so outgoing back-buffer image is always unmounted even if transitionend is skipped
   useEffect(() => {
     if (!frontReady || !hasBackImage) return;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -472,7 +395,6 @@ export default memo(function Gallery({
     return () => window.clearTimeout(timer);
   }, [frontSlot, frontReady, hasBackImage]);
 
-  // Release back-buffer image URL once front crossfade settles so strictly 1 full photo stays in memory
   function handleLayerTransitionEnd(slotIdx, e) {
     if (e.target !== e.currentTarget || e.propertyName !== 'opacity') return;
     setBuffer((prev) => {
@@ -491,7 +413,6 @@ export default memo(function Gallery({
     ? AUTO_SLIDE_MS + MANUAL_BONUS_MS
     : AUTO_SLIDE_MS;
 
-  // Auto-advance: 5s default, or 15s (+10s) after manual input; disabled completely when in fullscreen mode
   useEffect(() => {
     if (total <= 1 || isPaused || isFullscreen || !isInView || !isDocVisible) return;
     const timer = window.setTimeout(() => {
@@ -511,7 +432,6 @@ export default memo(function Gallery({
     goToSlide
   ]);
 
-  // Keyboard navigation when Gallery is active or in fullscreen mode
   useEffect(() => {
     if ((!isActiveSection && !isFullscreen) || isPaused) return;
     function onKeyDown(e) {
@@ -545,7 +465,7 @@ export default memo(function Gallery({
     const strip = stripRef.current;
     if (!strip) return;
     const styles = window.getComputedStyle(strip);
-    const thumbW = parseFloat(styles.getPropertyValue('--gth-w')) || 44;
+    const thumbW = parseFloat(styles.getPropertyValue('--gth-w')) || 46;
     const gap = parseFloat(styles.getPropertyValue('--gth-gap')) || 6;
     thumbStrideRef.current = thumbW + gap;
   }, []);
@@ -590,13 +510,11 @@ export default memo(function Gallery({
     [activeIdx, cancelStripGlide]
   );
 
-  // Smooth RAF horizontal centering inside .gstrip on slide change
   useEffect(() => {
     centerActiveThumb(false);
     return cancelStripGlide;
   }, [centerActiveThumb, cancelStripGlide]);
 
-  // Refresh cached thumbnail stride & re-align immediately when toggling fullscreen or resizing viewport
   useEffect(() => {
     refreshThumbStride();
     const raf = requestAnimationFrame(() => {
@@ -633,7 +551,6 @@ export default memo(function Gallery({
     }
   }, [cancelStripGlide, isFullscreen]);
 
-  // Track manual horizontal scrubbing on large (900+) galleries so windowed thumbnails mount smoothly
   function handleStripScroll() {
     if (total <= THUMB_WINDOW_RADIUS * 2) return;
     if (scrollRafRef.current) return;
@@ -686,12 +603,14 @@ export default memo(function Gallery({
     const subText = activeItem.subtitle ? activeItem.subtitle[lang] : '';
     onOpenModal({
       image: activeItem.image,
+      fallbackImage: activeItem.fallbackImage,
       images: activeItem.images || [activeItem.image],
       initialIndex: activeItem.initialIndex || 0,
       badge: activeItem.badge ? activeItem.badge[lang] : '',
-      meta: activeItem.meta ? activeItem.meta[lang] : !isFestPhoto ? subText : '',
+      meta: !isFestPhoto ? subText : '',
       title: activeItem.title[lang],
       location: isFestPhoto ? subText : '',
+      credit: activeItem.credit ? activeItem.credit[lang] : '',
       description: activeItem.description ? activeItem.description[lang] : '',
       link: activeItem.link
     });
@@ -713,15 +632,10 @@ export default memo(function Gallery({
       data-expanded="false"
       data-fs={isFullscreen ? 'true' : 'false'}
     >
-      <SeigaihaPattern className="sec-seigaiha-tr" variant="dark" />
-      <KasumiCloud className="sec-cloud-tl" variant="light" shape="zuiun-billow" />
-      <KasumiCloud className="sec-cloud-br" variant="gold" shape="suyari-c" />
-
       <div className="c gal-c">
         <div className="tc sec-hd-compact">
           <span className="eye l">{t.gal_eye}</span>
           <h2 className="st">{t.gal_title}</h2>
-          <WaveOrnament variant="dark" />
         </div>
 
         <div
@@ -731,183 +645,173 @@ export default memo(function Gallery({
           aria-roledescription="carousel"
           aria-label={t.gal_title}
         >
-          {/* Stylized Outer-Border-Only Kinpaku Corner Mounts & Rim Crests */}
-          <GalleryCornerFiligree pos="is-tl" />
-          <GalleryCornerFiligree pos="is-tr" />
-          <GalleryCornerFiligree pos="is-bl" />
-          <GalleryCornerFiligree pos="is-br" />
-          <GalleryOuterCrest pos="is-top" />
-          <GalleryOuterCrest pos="is-bot" />
-
           <div className="gviewer-shell">
-          {/* Main Stage: Clean Borderless Inner Canvas + Persistent 2-Slot Decoded Crossfade */}
-          <div
-            className="gstage"
-            onPointerDown={onStagePointerDown}
-            onPointerMove={onStagePointerMove}
-            onPointerUp={onStagePointerUp}
-            onPointerCancel={() => {
-              swipeRef.current.active = false;
-            }}
-            onClick={handleStageClick}
-          >
-
-            {/* Whole-Pixel Flex-Centered Low-Opacity Frosted Metadata Pillbox */}
-            <div className="gmeta-row">
-              <div className="gmeta-pill">
-                <strong className="gmeta-title">{activeItem.title[lang]}</strong>
-                {activeItem.subtitle?.[lang] && (
-                  <span className="gmeta-sub">{activeItem.subtitle[lang]}</span>
-                )}
+            <div
+              className="gstage"
+              onPointerDown={onStagePointerDown}
+              onPointerMove={onStagePointerMove}
+              onPointerUp={onStagePointerUp}
+              onPointerCancel={() => {
+                swipeRef.current.active = false;
+              }}
+              onClick={handleStageClick}
+            >
+              <div className="gmeta-row">
+                <div className="gmeta-pill">
+                  <strong className="gmeta-title">{activeItem.title[lang]}</strong>
+                  {activeItem.subtitle?.[lang] && (
+                    <span className="gmeta-sub">{activeItem.subtitle[lang]}</span>
+                  )}
+                </div>
               </div>
-            </div>
 
-            {/* Top-Right Quick Close Button in Fullscreen Mode */}
-            {isFullscreen && (
+              {isFullscreen && (
+                <button
+                  type="button"
+                  className="gstage-fs-close"
+                  aria-label={t.gal_fs_exit}
+                  title={t.gal_fs_exit}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={toggleFullscreen}
+                >
+                  ×
+                </button>
+              )}
+
+              {[0, 1].map((slotIdx) => {
+                const src = buffer.slots[slotIdx];
+                if (!src) return null;
+
+                const isFront = buffer.front === slotIdx;
+                const isVisible = isFront && buffer.ready[slotIdx];
+                const isFadingOut = !isFront && frontReady;
+
+                return (
+                  <img
+                    key={`gslot-${slotIdx}-${buffer.keys[slotIdx]}`}
+                    src={src}
+                    alt={isFront ? activeItem.title[lang] : ''}
+                    aria-hidden={!isFront}
+                    decoding="async"
+                    className={`gstage-img ${isFront ? 'is-front' : 'is-back'} ${
+                      isVisible ? 'is-vis' : ''
+                    } ${isFadingOut ? 'is-out' : ''}`}
+                    draggable={false}
+                    onTransitionEnd={(e) => handleLayerTransitionEnd(slotIdx, e)}
+                    onError={(e) =>
+                      handleImageFallback(
+                        e,
+                        activeItem.fallbackImage || ASSETS.aboutBg2,
+                        ASSETS.aboutBg2
+                      )
+                    }
+                  />
+                );
+              })}
+
               <button
                 type="button"
-                className="gstage-fs-close"
-                aria-label={t.gal_fs_exit}
-                title={t.gal_fs_exit}
+                className="gstage-nav is-prev"
+                aria-label={t.gal_prev}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goToSlide(activeIdx - 1, true);
+                }}
+              >
+                <StageChevron direction="left" />
+              </button>
+              <button
+                type="button"
+                className="gstage-nav is-next"
+                aria-label={t.gal_next}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goToSlide(activeIdx + 1, true);
+                }}
+              >
+                <StageChevron direction="right" />
+              </button>
+
+              <button
+                type="button"
+                className={`gstage-fs ${isFullscreen ? 'is-active' : ''}`}
+                aria-label={fsLabel}
+                aria-pressed={isFullscreen}
+                title={fsLabel}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={toggleFullscreen}
               >
-                ×
+                <FullscreenGlyph isExit={isFullscreen} />
+                <span className="gstage-fs-lbl">{fsLabel}</span>
               </button>
-            )}
 
-            {[0, 1].map((slotIdx) => {
-              const src = buffer.slots[slotIdx];
-              if (!src) return null;
-
-              const isFront = buffer.front === slotIdx;
-              const isVisible = isFront && buffer.ready[slotIdx];
-              const isFadingOut = !isFront && frontReady;
-
-              return (
-                <img
-                  key={`gslot-${slotIdx}-${buffer.keys[slotIdx]}`}
-                  src={src}
-                  alt={isFront ? activeItem.title[lang] : ''}
-                  aria-hidden={!isFront}
-                  decoding="async"
-                  className={`gstage-img ${isFront ? 'is-front' : 'is-back'} ${
-                    isVisible ? 'is-vis' : ''
-                  } ${isFadingOut ? 'is-out' : ''}`}
-                  draggable={false}
-                  onTransitionEnd={(e) => handleLayerTransitionEnd(slotIdx, e)}
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = ASSETS.era.hac_rua;
-                  }}
-                />
-              );
-            })}
-
-            {/* Shared Medallion Navigation Arrows with Simplified Fantasy Chevron */}
-            <button
-              type="button"
-              className="gstage-nav is-prev"
-              aria-label={t.gal_prev}
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={(e) => {
-                e.stopPropagation();
-                goToSlide(activeIdx - 1, true);
-              }}
-            >
-              <FantasyMedallionArrow direction="left" />
-            </button>
-            <button
-              type="button"
-              className="gstage-nav is-next"
-              aria-label={t.gal_next}
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={(e) => {
-                e.stopPropagation();
-                goToSlide(activeIdx + 1, true);
-              }}
-            >
-              <FantasyMedallionArrow direction="right" />
-            </button>
-
-            {/* View in Full Screen / Exit Full Screen Pill Button */}
-            <button
-              type="button"
-              className={`gstage-fs ${isFullscreen ? 'is-active' : ''}`}
-              aria-label={fsLabel}
-              aria-pressed={isFullscreen}
-              title={fsLabel}
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={toggleFullscreen}
-            >
-              <FullscreenGlyph isExit={isFullscreen} />
-              <span className="gstage-fs-lbl">{fsLabel}</span>
-            </button>
-
-            {/* Simplified Low-Opacity Counter Pillbox */}
-            <span className="gstage-cnt" aria-live="off">
-              {formattedIdx} <span className="gstage-cnt-sep">/</span> {formattedTotal}
-            </span>
-          </div>
-
-          {/* Bottom Continuous Filmstrip Scrubber: Kept Active in Fullscreen, Zero Auto-Glide in Fullscreen */}
-          <div className="gstrip-wrap">
-            {!isPaused && !isFullscreen && isInView && isDocVisible && (
-              <span
-                key={`prog-${activeIdx}-${timerCycle}`}
-                className="gstrip-prog"
-                style={{ '--gprog-dur': `${slideDurationMs}ms` }}
-                aria-hidden="true"
-              />
-            )}
-            <div
-              className="gstrip"
-              ref={stripRef}
-              role="tablist"
-              onWheel={handleStripWheel}
-              onPointerDown={handleStripPointerDown}
-              onScroll={handleStripScroll}
-            >
-              {GALLERY_ITEMS.map((item, idx) => {
-                const isAct = idx === activeIdx;
-                const shouldMountThumb =
-                  !useWindowing ||
-                  isAct ||
-                  Math.abs(idx - activeIdx) <= THUMB_WINDOW_RADIUS ||
-                  Math.abs(idx - stripCenterIdx) <= THUMB_WINDOW_RADIUS;
-
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isAct}
-                    aria-label={`${item.title[lang]} (${idx + 1}/${total})`}
-                    className={`gthumb ${isAct ? 'is-act' : ''}`}
-                    onMouseDown={(e) => e.preventDefault()}
-                    onClick={() => goToSlide(idx, true)}
-                  >
-                    {shouldMountThumb && (
-                      <img
-                        src={item.thumb || item.image}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        draggable={false}
-                        style={
-                          item.imgPos ? { objectPosition: item.imgPos } : undefined
-                        }
-                        onError={(e) => {
-                          e.currentTarget.onerror = null;
-                          e.currentTarget.src = ASSETS.era.hac_rua;
-                        }}
-                      />
-                    )}
-                  </button>
-                );
-              })}
+              <span className="gstage-cnt" aria-live="off">
+                {formattedIdx} <span className="gstage-cnt-sep">/</span> {formattedTotal}
+              </span>
             </div>
-          </div>
+
+            <div className="gstrip-wrap">
+              {!isPaused && !isFullscreen && isInView && isDocVisible && (
+                <span
+                  key={`prog-${activeIdx}-${timerCycle}`}
+                  className="gstrip-prog"
+                  style={{ '--gprog-dur': `${slideDurationMs}ms` }}
+                  aria-hidden="true"
+                />
+              )}
+              <div
+                className="gstrip"
+                ref={stripRef}
+                role="tablist"
+                onWheel={handleStripWheel}
+                onPointerDown={handleStripPointerDown}
+                onScroll={handleStripScroll}
+              >
+                {GALLERY_ITEMS.map((item, idx) => {
+                  const isAct = idx === activeIdx;
+                  const shouldMountThumb =
+                    !useWindowing ||
+                    isAct ||
+                    Math.abs(idx - activeIdx) <= THUMB_WINDOW_RADIUS ||
+                    Math.abs(idx - stripCenterIdx) <= THUMB_WINDOW_RADIUS;
+
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isAct}
+                      aria-label={`${item.title[lang]} (${idx + 1}/${total})`}
+                      className={`gthumb ${isAct ? 'is-act' : ''}`}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => goToSlide(idx, true)}
+                    >
+                      {shouldMountThumb && (
+                        <img
+                          src={item.thumb || item.image}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          draggable={false}
+                          style={
+                            item.imgPos ? { objectPosition: item.imgPos } : undefined
+                          }
+                          onError={(e) =>
+                            handleImageFallback(
+                              e,
+                              item.fallbackImage || item.image,
+                              ASSETS.aboutBg2
+                            )
+                          }
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -1,7 +1,8 @@
 import { memo, useState, useEffect } from 'react';
 import { ASSETS } from '../data/assets';
+import { handleImageFallback, FALLBACK_DATA_URI } from '../utils/imageFallback';
 
-export default memo(function Navbar({ lang, setLang, t, activeSection, onNavigate }) {
+export default memo(function Navbar({ lang, setLang, t, activeSection }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -28,14 +29,6 @@ export default memo(function Navbar({ lang, setLang, t, activeSection, onNavigat
     { id: 'booking', href: '#booking', label: t.nav_book }
   ];
 
-  function handleNavClick(e, targetId) {
-    setMobileOpen(false);
-    if (onNavigate) {
-      e.preventDefault();
-      onNavigate(targetId);
-    }
-  }
-
   return (
     <>
       <header className="nav">
@@ -43,10 +36,14 @@ export default memo(function Navbar({ lang, setLang, t, activeSection, onNavigat
           <a
             href="#hero"
             className="brand"
-            onClick={(e) => handleNavClick(e, 'hero')}
+            onClick={() => setMobileOpen(false)}
           >
             <span className="crest">
-              <img src={ASSETS.crest} alt="Nishinami Crest" />
+              <img
+                src={ASSETS.crest}
+                alt="Nishinami Crest"
+                onError={(e) => handleImageFallback(e, FALLBACK_DATA_URI)}
+              />
             </span>
             <span>
               <span className="bn">NISHINAMI</span>
@@ -60,7 +57,7 @@ export default memo(function Navbar({ lang, setLang, t, activeSection, onNavigat
                 <a
                   href={item.href}
                   className={activeSection === item.id ? 'act' : ''}
-                  onClick={(e) => handleNavClick(e, item.id)}
+                  aria-current={activeSection === item.id ? 'true' : undefined}
                 >
                   {item.label}
                 </a>
@@ -91,14 +88,6 @@ export default memo(function Navbar({ lang, setLang, t, activeSection, onNavigat
               </button>
             </div>
 
-            <a
-              href="#booking"
-              className="btn btn-g btn-sm nav-cta"
-              onClick={(e) => handleNavClick(e, 'booking')}
-            >
-              {t.nav_cta}
-            </a>
-
             <button
               type="button"
               className="mtog"
@@ -112,16 +101,25 @@ export default memo(function Navbar({ lang, setLang, t, activeSection, onNavigat
         </div>
       </header>
 
-      <nav className={`mmenu ${mobileOpen ? 'open' : ''}`}>
+      <nav className={`mmenu ${mobileOpen ? 'open' : ''}`} aria-label="Mobile navigation">
         {navItems.map((item) => (
           <a
             key={item.href}
             href={item.href}
-            onClick={(e) => handleNavClick(e, item.id)}
+            onClick={() => setMobileOpen(false)}
           >
             {item.label}
           </a>
         ))}
+        <div className="mmenu-cta">
+          <a
+            href="#booking"
+            className="btn btn-g btn-sm"
+            onClick={() => setMobileOpen(false)}
+          >
+            {t.nav_cta}
+          </a>
+        </div>
       </nav>
     </>
   );

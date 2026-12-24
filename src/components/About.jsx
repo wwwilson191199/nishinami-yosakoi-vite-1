@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { ASSETS } from '../data/assets';
-import { KasumiCloud, WaveOrnament } from './JapaneseMotifs';
+import { REPERTOIRE } from '../data/repertoire';
+import { handleImageFallback } from '../utils/imageFallback';
 
 export default memo(function About({ t }) {
   const quotes = [
@@ -8,10 +9,11 @@ export default memo(function About({ t }) {
     { id: 'q2', side: 'is-right', text: t.ab_q2, by: t.ab_q2_by },
     { id: 'q3', side: 'is-left', text: t.ab_q3, by: t.ab_q3_by }
   ];
+  const danceCountLabel = `${REPERTOIRE.length}+`;
 
   return (
     <section className="ab-sec" id="about" data-expanded="true">
-      {/* Staggered Side-by-Side Dual Photo Stage (Left-Upper & Right-Lower Offset) */}
+      {/* Staggered Side-by-Side Dual Photo Stage (Left-Upper & Right-Lower Offset, Lightened Scrim) */}
       <div className="ab-bg-diptych" aria-hidden="true">
         <div className="ab-bg-pane is-left">
           <img
@@ -19,6 +21,7 @@ export default memo(function About({ t }) {
             alt=""
             loading="lazy"
             decoding="async"
+            onError={(e) => handleImageFallback(e, ASSETS.aboutBg2)}
           />
         </div>
         <div className="ab-bg-pane is-right">
@@ -27,13 +30,11 @@ export default memo(function About({ t }) {
             alt=""
             loading="lazy"
             decoding="async"
+            onError={(e) => handleImageFallback(e, ASSETS.aboutBg2)}
           />
         </div>
         <div className="ab-scrim" />
       </div>
-
-      <KasumiCloud className="sec-cloud-tl" variant="gold" shape="suyari-b" />
-      <KasumiCloud className="sec-cloud-br" variant="light" shape="zuiun-trail" />
 
       <div className="ab-flow">
         {/* Stage 1: Opening Origin & Heritage Header */}
@@ -41,7 +42,6 @@ export default memo(function About({ t }) {
           <div className="tc ab-head ab-stage">
             <span className="eye l ab-eye">{t.ab_eye}</span>
             <h2 className="st ab-title">{t.ab_title}</h2>
-            <WaveOrnament variant="dark" />
             <p className="ab-lead">{t.ab_sub}</p>
           </div>
         </div>
@@ -72,7 +72,7 @@ export default memo(function About({ t }) {
                 <div className="hsl">{t.st_yrs}</div>
               </div>
               <div className="hstat-i">
-                <div className="hsv">10+</div>
+                <div className="hsv">{danceCountLabel}</div>
                 <div className="hsl">{t.st_rep}</div>
               </div>
             </div>

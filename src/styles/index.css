@@ -138,7 +138,7 @@ button, input, select, textarea {
   background:
     linear-gradient(180deg, var(--s950) 0px, rgba(5, 11, 31, 0.72) 52px, rgba(5, 11, 31, 0) 150px),
     linear-gradient(0deg, var(--s800) 0px, rgba(15, 36, 84, 0.72) 52px, rgba(15, 36, 84, 0) 150px),
-    radial-gradient(ellipse 72% 42% at 18% 50%, rgba(56, 189, 248, 0.13), transparent 64%),
+    radial-gradient(ellipse 72% 42% at 18% 50%, rgba(56, 189, 248, 0.13), rgba(56, 189, 248, 0) 64%),
     linear-gradient(180deg, var(--s950) 0%, var(--s900) 54%, var(--s800) 100%);
   color: var(--td);
 }
@@ -149,7 +149,7 @@ button, input, select, textarea {
   background:
     linear-gradient(180deg, var(--ice) 0px, rgba(244, 249, 255, 0.85) 56px, rgba(244, 249, 255, 0) 170px),
     linear-gradient(0deg, var(--ice2) 0px, rgba(231, 242, 255, 0.85) 56px, rgba(231, 242, 255, 0) 170px),
-    radial-gradient(ellipse 80% 55% at 50% 48%, rgba(56, 189, 248, 0.06), transparent 72%),
+    radial-gradient(ellipse 80% 55% at 50% 48%, rgba(56, 189, 248, 0.06), rgba(56, 189, 248, 0) 72%),
     linear-gradient(180deg, #f4f9ff 0%, #f1f8ff 34%, #edf6ff 68%, #e7f2ff 100%);
   color: var(--tl);
 }
@@ -168,7 +168,7 @@ button, input, select, textarea {
   background:
     linear-gradient(180deg, var(--s950) 0px, rgba(5, 11, 31, 0.72) 52px, rgba(5, 11, 31, 0) 150px),
     linear-gradient(0deg, var(--s950) 0px, rgba(5, 11, 31, 0.82) 64px, rgba(5, 11, 31, 0) 170px),
-    radial-gradient(ellipse 72% 42% at 18% 50%, rgba(56, 189, 248, 0.13), transparent 64%),
+    radial-gradient(ellipse 72% 42% at 18% 50%, rgba(56, 189, 248, 0.13), rgba(56, 189, 248, 0) 64%),
     linear-gradient(180deg, var(--s950) 0%, var(--s900) 52%, var(--s950) 100%);
 }
 
@@ -1680,25 +1680,22 @@ button, input, select, textarea {
   width: 100%;
   max-width: 960px;
   margin: 1rem auto 0;
+  padding: 2px;
   overflow: visible;
   border-radius: 20px;
-  border: 2px solid transparent;
-  background:
-    linear-gradient(180deg, #071330 0%, #040a1d 100%) padding-box,
-    linear-gradient(
-      135deg,
-      #fff7d6 0%,
-      #f5c451 20%,
-      rgba(125, 211, 252, 0.78) 50%,
-      #f5c451 80%,
-      #fff7d6 100%
-    ) border-box;
+  background: linear-gradient(
+    135deg,
+    #fff7d6 0%,
+    #f5c451 20%,
+    rgba(125, 211, 252, 0.82) 50%,
+    #f5c451 80%,
+    #fff7d6 100%
+  );
   box-shadow:
     0 0 0 1px rgba(253, 230, 138, 0.22),
     0 20px 44px rgba(2, 6, 23, 0.72),
     0 0 28px rgba(56, 189, 248, 0.16),
     0 0 18px rgba(245, 196, 81, 0.14);
-  contain: layout;
   transition: box-shadow var(--dur-contrast) var(--ease-contrast);
 }
 
@@ -1710,36 +1707,45 @@ button, input, select, textarea {
     0 0 44px 6px rgba(56, 189, 248, 0.20);
 }
 
-/* Outer-Perimeter Kanagu Corner Mounts & Top/Bottom Rim Clasps (Zero Inner Overlap) */
+/* Safari-Safe Inner Rounded Clipping Shell (Eliminates padding-box/border-box seam & WebKit border-radius overflow leak) */
+.gviewer-shell {
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #050d24;
+  isolation: isolate;
+}
+
+/* Outer-Perimeter Kanagu Corner Mounts & Top/Bottom Rim Clasps (Pure Vector Glow = Zero Safari CAFilter Glitch) */
 .gcorner {
   position: absolute;
   width: 48px;
   height: 48px;
   z-index: 7;
   pointer-events: none;
-  filter: drop-shadow(0 0 8px rgba(245, 196, 81, 0.36));
 }
 
 .gcorner.is-tl {
-  top: -7px;
-  left: -7px;
+  top: -5px;
+  left: -5px;
 }
 
 .gcorner.is-tr {
-  top: -7px;
-  right: -7px;
+  top: -5px;
+  right: -5px;
   transform: scaleX(-1);
 }
 
 .gcorner.is-bl {
-  bottom: -7px;
-  left: -7px;
+  bottom: -5px;
+  left: -5px;
   transform: scaleY(-1);
 }
 
 .gcorner.is-br {
-  bottom: -7px;
-  right: -7px;
+  bottom: -5px;
+  right: -5px;
   transform: scale(-1, -1);
 }
 
@@ -1751,22 +1757,20 @@ button, input, select, textarea {
   height: 12px;
   z-index: 7;
   pointer-events: none;
-  filter: drop-shadow(0 0 8px rgba(245, 196, 81, 0.4));
 }
 
 .gframe-crest.is-top {
-  top: -7px;
+  top: -5px;
 }
 
 .gframe-crest.is-bot {
-  bottom: -7px;
+  bottom: -5px;
 }
 
 .gstage {
   position: relative;
   width: 100%;
-  height: clamp(300px, 54svh, 500px);
-  border-radius: 18px 18px 0 0;
+  height: clamp(300px, 54vh, 500px);
   background: linear-gradient(180deg, #071330 0%, #050d24 100%);
   display: flex;
   align-items: center;
@@ -1775,7 +1779,6 @@ button, input, select, textarea {
   cursor: zoom-in;
   user-select: none;
   touch-action: pan-y;
-  contain: strict;
 }
 
 /* Persistent 2-Slot Pre-Decoded Crossfade Layers */
@@ -1785,8 +1788,6 @@ button, input, select, textarea {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
   pointer-events: none;
 }
 
@@ -1826,11 +1827,9 @@ button, input, select, textarea {
   max-width: 100%;
   padding: 0.26rem 0.9rem 0.28rem;
   border-radius: 999px;
-  background: rgba(6, 13, 32, 0.34);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 4px 12px rgba(2, 6, 20, 0.22);
+  background: rgba(6, 13, 32, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 12px rgba(2, 6, 20, 0.26);
   text-align: center;
 }
 
@@ -1874,8 +1873,8 @@ button, input, select, textarea {
   display: grid;
   place-items: center;
   cursor: pointer;
-  opacity: 0.9;
-  filter: drop-shadow(0 6px 16px rgba(2, 6, 22, 0.76));
+  opacity: 0.92;
+  box-shadow: 0 6px 16px rgba(2, 6, 22, 0.62);
   transition: opacity var(--dur-btn) var(--ease-contrast);
 }
 
@@ -1950,10 +1949,8 @@ body.is-gallery-fs-lock {
   gap: 0.38rem;
   padding: 0.24rem 0.72rem;
   border-radius: 999px;
-  background: rgba(6, 13, 32, 0.52);
-  border: 1px solid rgba(253, 224, 141, 0.36);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(6, 13, 32, 0.64);
+  border: 1px solid rgba(253, 224, 141, 0.38);
   box-shadow: 0 4px 12px rgba(2, 6, 20, 0.36);
   color: rgba(244, 248, 255, 0.94);
   font-family: var(--fb);
@@ -2029,10 +2026,8 @@ body.is-gallery-fs-lock {
   align-items: center;
   padding: 0.22rem 0.62rem;
   border-radius: 999px;
-  background: rgba(6, 13, 32, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(6, 13, 32, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   color: rgba(240, 246, 255, 0.88);
   font-family: var(--fb);
   font-size: 0.68rem;
@@ -2042,22 +2037,48 @@ body.is-gallery-fs-lock {
   pointer-events: none;
 }
 
+#gallery.is-settled .gmeta-pill,
+#gallery.is-settled .gstage-fs:not(:hover),
+#gallery.is-settled .gstage-cnt {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
 .gstage-cnt-sep {
   color: rgba(147, 197, 253, 0.65);
   margin: 0 0.12rem;
 }
 
-/* Bottom Filmstrip Scrubber Tray — Immutable Slot Widths = 0px Layout Reflow or Jitter */
+/* Bottom Filmstrip Scrubber Tray — Immutable Slot Widths & Safari-Safe Edge Fades */
 .gstrip-wrap {
   position: relative;
   height: 66px;
-  border-radius: 0 0 18px 18px;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(6, 14, 38, 0.96) 0%, rgba(4, 9, 25, 0.99) 100%);
+  background: linear-gradient(180deg, #060e26 0%, #040919 100%);
   padding: 6px 0.8rem;
   display: flex;
   align-items: center;
-  contain: strict;
+}
+
+.gstrip-wrap::before,
+.gstrip-wrap::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 0;
+  width: 52px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.gstrip-wrap::before {
+  left: 0;
+  background: linear-gradient(90deg, #050c20 18%, rgba(5, 12, 32, 0) 100%);
+}
+
+.gstrip-wrap::after {
+  right: 0;
+  background: linear-gradient(270deg, #050c20 18%, rgba(5, 12, 32, 0) 100%);
 }
 
 /* Contained Auto-Glide Cadence Hairline Inside Filmstrip Top Edge (5s default / 15s on manual input) */
@@ -2076,7 +2097,7 @@ body.is-gallery-fs-lock {
   transform-origin: 0 50%;
   animation: gProgressSweep var(--gprog-dur, 5000ms) linear forwards;
   pointer-events: none;
-  z-index: 2;
+  z-index: 4;
 }
 
 .gstrip {
@@ -2090,23 +2111,10 @@ body.is-gallery-fs-lock {
   overflow-x: auto;
   overflow-y: hidden;
   overflow-anchor: none;
+  -webkit-overflow-scrolling: touch;
   padding-inline: calc(50% - (var(--gth-w) / 2));
   scrollbar-width: none;
   -ms-overflow-style: none;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    #000 44px,
-    #000 calc(100% - 44px),
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    #000 44px,
-    #000 calc(100% - 44px),
-    transparent 100%
-  );
 }
 
 .gstrip::-webkit-scrollbar {
@@ -2126,13 +2134,12 @@ body.is-gallery-fs-lock {
   overflow: hidden;
   cursor: pointer;
   opacity: 0.48;
-  transform: scale3d(1, 1, 1);
+  transform: scale(1);
   transition:
     transform 0.32s var(--ease-bezier),
     opacity 0.26s ease,
     border-color 0.26s ease,
     box-shadow 0.26s ease;
-  backface-visibility: hidden;
 }
 
 .gthumb:hover {
@@ -2144,7 +2151,7 @@ body.is-gallery-fs-lock {
   z-index: 2;
   border-radius: 6px;
   opacity: 1;
-  transform: scale3d(1.13, 1.13, 1);
+  transform: scale(1.13);
   border-color: #fde68a;
   box-shadow:
     0 0 0 1px rgba(253, 230, 138, 0.78),
@@ -2178,11 +2185,21 @@ body.is-gallery-fs-lock {
   height: 100vh;
   height: 100dvh;
   margin: 0;
+  padding: 0;
   border-radius: 0;
-  border: 0;
   background: #020510;
   box-shadow: none;
-  contain: layout paint;
+}
+
+.gviewer:fullscreen .gviewer-shell,
+.gviewer:-webkit-full-screen .gviewer-shell,
+.gviewer.is-fs .gviewer-shell {
+  flex: 1 1 0%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+  background: #020510;
 }
 
 .gviewer:fullscreen .gcorner,
@@ -2200,9 +2217,7 @@ body.is-gallery-fs-lock {
   flex: 1 1 0%;
   min-height: 0;
   height: auto;
-  border-radius: 0;
   cursor: default;
-  contain: layout paint;
   background: linear-gradient(180deg, #050d24 0%, #020510 100%);
 }
 
@@ -3917,13 +3932,13 @@ footer {
     ellipse 50% 50% at 50% 50%,
     rgba(0, 0, 0, 0.9) 0%,
     rgba(0, 0, 0, 0.45) 62%,
-    transparent 100%
+    rgba(0, 0, 0, 0) 100%
   );
   mask-image: radial-gradient(
     ellipse 50% 50% at 50% 50%,
     rgba(0, 0, 0, 0.9) 0%,
     rgba(0, 0, 0, 0.45) 62%,
-    transparent 100%
+    rgba(0, 0, 0, 0) 100%
   );
 }
 
@@ -4299,7 +4314,7 @@ footer.is-inview:not(.is-settled) p { transition-delay: 0.20s; }
     max-height: 540px;
   }
   .gstage {
-    height: clamp(240px, 44svh, 340px);
+    height: clamp(240px, 44vh, 340px);
   }
   .gframe-crest {
     width: 88px;

@@ -36,11 +36,19 @@ const GalleryCornerFiligree = memo(function GalleryCornerFiligree({ pos }) {
       fill="none"
       aria-hidden="true"
     >
+      {/* Pure vector ambient glow stroke (avoids Safari CSS filter:drop-shadow + negative scale compositing glitch) */}
+      <path
+        d="M 6 44 V 25 A 19 19 0 0 1 25 6 H 44"
+        stroke="#f5c451"
+        strokeOpacity="0.26"
+        strokeWidth="5.2"
+        strokeLinecap="round"
+      />
       {/* Outer sky-crystal halo arc (3.5px outside outer border) */}
       <path
         d="M 2.5 39 V 25 A 22.5 22.5 0 0 1 25 2.5 H 39"
         stroke="#7dd3fc"
-        strokeOpacity="0.72"
+        strokeOpacity="0.74"
         strokeWidth="1.15"
         strokeLinecap="round"
       />
@@ -76,8 +84,15 @@ const GalleryOuterCrest = memo(function GalleryOuterCrest({ pos }) {
     >
       <path
         d="M 6 6 H 44 M 68 6 H 106"
+        stroke="#f5c451"
+        strokeOpacity="0.24"
+        strokeWidth="4.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M 6 6 H 44 M 68 6 H 106"
         stroke="#fde68a"
-        strokeOpacity="0.88"
+        strokeOpacity="0.9"
         strokeWidth="1.5"
         strokeLinecap="round"
       />
@@ -132,7 +147,7 @@ export default memo(function Gallery({
 
   const [activeIdx, setActiveIdx] = useState(0);
   const [stripCenterIdx, setStripCenterIdx] = useState(0);
-  const [isInView, setIsInView] = useState(true);
+  const [isInView, setIsInView] = useState(false);
   const [isDocVisible, setIsDocVisible] = useState(() =>
     typeof document === 'undefined' ? true : !document.hidden
   );
@@ -168,15 +183,19 @@ export default memo(function Gallery({
   const thumbStrideRef = useRef(50);
   const swipeRef = useRef({ active: false, startX: 0, moved: false });
 
-  // Track section visibility & browser tab visibility so auto-timer pauses cleanly off-screen
+  // Track actual viewport visibility so auto-glide never triggers off-screen or mid-scroll-reveal in Safari
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el || !('IntersectionObserver' in window)) return;
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) {
+      setIsInView(true);
+      return;
+    }
     const obs = new IntersectionObserver(
       (entries) => {
         if (entries[0]) setIsInView(entries[0].isIntersecting);
       },
-      { rootMargin: '80px 0px 80px 0px' }
+      { threshold: 0.18 }
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -305,10 +324,18 @@ export default memo(function Gallery({
     [total]
   );
 
+  const bufferRef = useRef(buffer);
+  bufferRef.current = buffer;
+
   // Pre-decode incoming image before crossfading so stage never flashes blank or leaves previous wider photo visible
   useEffect(() => {
     const nextSrc = GALLERY_ITEMS[activeIdx]?.image || '';
     if (!nextSrc) return;
+
+    const cur = bufferRef.current;
+    if (cur.slots[cur.front] === nextSrc && cur.ready[cur.front]) {
+      return;
+    }
 
     const reqId = ++decodeReqRef.current;
     let cancelled = false;
@@ -712,6 +739,7 @@ export default memo(function Gallery({
           <GalleryOuterCrest pos="is-top" />
           <GalleryOuterCrest pos="is-bot" />
 
+          <div className="gviewer-shell">
           {/* Main Stage: Clean Borderless Inner Canvas + Persistent 2-Slot Decoded Crossfade */}
           <div
             className="gstage"
@@ -762,6 +790,7 @@ export default memo(function Gallery({
                   src={src}
                   alt={isFront ? activeItem.title[lang] : ''}
                   aria-hidden={!isFront}
+                  decoding="async"
                   className={`gstage-img ${isFront ? 'is-front' : 'is-back'} ${
                     isVisible ? 'is-vis' : ''
                   } ${isFadingOut ? 'is-out' : ''}`}
@@ -878,6 +907,7 @@ export default memo(function Gallery({
                 );
               })}
             </div>
+          </div>
           </div>
         </div>
       </div>

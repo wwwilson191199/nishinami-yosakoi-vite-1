@@ -369,7 +369,7 @@ export default function App() {
       // Allow horizontal wheel/trackpad swipe on the horizontal Festivals timeline
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) return;
 
-      if (e.target?.closest?.('.rvp-pop')) return;
+      if (e.target?.closest?.('.rvp-pop, .gstrip')) return;
 
       const tag = e.target?.tagName;
       if (tag === 'TEXTAREA') {
@@ -411,6 +411,7 @@ export default function App() {
         document.fullscreenElement ||
         document.webkitFullscreenElement ||
         document.body.classList.contains('is-gallery-fs') ||
+        document.querySelector('.rvp-pop') ||
         window.innerWidth <= 820
       ) {
         return;

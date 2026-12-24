@@ -1,9 +1,8 @@
-import { memo, useState, useMemo, useRef, useEffect, useCallback } from 'react';
+import { memo, useState, useRef, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { ASSETS } from '../data/assets';
 import {
   REPERTOIRE,
-  sortPerformancesByPriority,
   isPriorityFestival,
   isMvEntry
 } from '../data/repertoire';
@@ -13,29 +12,9 @@ import { KasumiCloud, SeigaihaPattern, WaveOrnament } from './JapaneseMotifs';
 const COLLAPSED_DANCES = 3;
 const PEEK_DANCES = 6;
 
-function countDanceVideos(dance) {
-  if (!dance.performances?.length) return 0;
-  let total = 0;
-  for (const fest of dance.performances) {
-    for (const grp of fest.groups || []) {
-      total += grp.turns?.length || 0;
-    }
-  }
-  return total;
-}
-
-function countFestVideos(fest) {
-  let total = 0;
-  for (const grp of fest.groups || []) {
-    total += grp.turns?.length || 0;
-  }
-  return total;
-}
-
 export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
   const [expanded, setExpanded] = useState(false);
   const [openMenuDanceId, setOpenMenuDanceId] = useState(null);
-  // Single-active accordion states: opening another festival/type automatically collapses the previous one
   const [activeFestId, setActiveFestId] = useState(null);
   const [activeTypeKey, setActiveTypeKey] = useState(null);
   const [popPos, setPopPos] = useState(null);
@@ -52,13 +31,6 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
   const activeMenuDance = openMenuDanceId
     ? REPERTOIRE.find((d) => d.id === openMenuDanceId) || null
     : null;
-
-  // Enforce global festival priority across all repertoire dances:
-  // Harajuku Super Yosakoi > Liên hoan Yosakoi Việt Nam > Yosakoi Summer Festival > Others
-  const sortedPerformances = useMemo(() => {
-    if (!activeMenuDance?.performances?.length) return [];
-    return sortPerformancesByPriority(activeMenuDance.performances);
-  }, [activeMenuDance]);
 
   const updatePopoverPosition = useCallback(() => {
     if (!openMenuDanceId) return;
@@ -80,11 +52,11 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
       return;
     }
 
-    const popW = Math.min(384, vw - 24);
+    const popW = Math.min(372, vw - 24);
     const left = Math.max(12, Math.min(vw - popW - 12, rect.right - popW));
     const spaceBelow = vh - rect.bottom - 14;
     const spaceAbove = rect.top - 84;
-    const openUpward = spaceBelow < 255 && spaceAbove > spaceBelow;
+    const openUpward = spaceBelow < 245 && spaceAbove > spaceBelow;
 
     if (openUpward) {
       setPopPos({
@@ -93,7 +65,7 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
         left: Math.round(left),
         bottom: Math.round(vh - rect.top + 8),
         width: Math.round(popW),
-        maxHeight: Math.max(220, Math.min(440, Math.round(spaceAbove - 8)))
+        maxHeight: Math.max(210, Math.min(430, Math.round(spaceAbove - 8)))
       });
     } else {
       setPopPos({
@@ -102,7 +74,7 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
         left: Math.round(left),
         top: Math.round(rect.bottom + 8),
         width: Math.round(popW),
-        maxHeight: Math.max(220, Math.min(440, Math.round(spaceBelow - 6)))
+        maxHeight: Math.max(210, Math.min(430, Math.round(spaceBelow - 6)))
       });
     }
   }, [openMenuDanceId]);
@@ -172,12 +144,10 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
 
   function toggleFestivalNode(fest) {
     setActiveFestId((prev) => {
-      const isClosing = prev === fest.id;
-      if (isClosing) {
+      if (prev === fest.id) {
         setActiveTypeKey(null);
         return null;
       }
-      // Auto-open MV type group when expanding the dedicated MV menu row
       if (fest.isMv && fest.groups?.length === 1) {
         setActiveTypeKey(`${fest.id}__${fest.groups[0].type}`);
       } else {
@@ -192,15 +162,16 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
     setActiveTypeKey((prev) => (prev === key ? null : key));
   }
 
+  function getGroupTypeLabel(type) {
+    if (type === 'mv') return t.rep_v_mv;
+    if (type === 'parade') return t.rep_v_parade;
+    return t.rep_v_stage;
+  }
+
   function handleSelectPerformanceTurn(dance, fest, grp, turnItem) {
-    const imgs = dance.images && dance.images.length ? dance.images : [dance.image];
+    const imgs = dance.images?.length ? dance.images : [dance.image];
     const parsed = parseYouTubeUrl(turnItem.url);
-    const typeLabel =
-      grp.type === 'mv'
-        ? t.rep_v_mv
-        : grp.type === 'parade'
-        ? t.rep_v_parade
-        : t.rep_v_stage;
+    const typeLabel = getGroupTypeLabel(grp.type);
     setOpenMenuDanceId(null);
 
     if (parsed && onOpenModal) {
@@ -214,7 +185,6 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
         badge: `${dance.year} · ${typeLabel}`,
         meta: turnItem.turn[lang],
         title: `${dance.title[lang]} — ${fest.festival[lang]}`,
-        location: turnItem.venue ? turnItem.venue[lang] : '',
         description: dance.description[lang],
         link: turnItem.url
       });
@@ -227,7 +197,7 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
     e.stopPropagation();
     const parsed = parseYouTubeUrl(dance.link);
     if (parsed && onOpenModal) {
-      const imgs = dance.images && dance.images.length ? dance.images : [dance.image];
+      const imgs = dance.images?.length ? dance.images : [dance.image];
       onOpenModal({
         videoMode: true,
         videoId: parsed.videoId,
@@ -243,6 +213,8 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
     }
   }
 
+  const sortedPerformances = activeMenuDance?.performances || [];
+
   return (
     <section
       className="sec-l sec-fit"
@@ -254,7 +226,7 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
       <KasumiCloud className="sec-cloud-tl" variant="navy" shape="suyari-a" />
       <KasumiCloud className="sec-cloud-br" variant="navy" shape="zuiun-wing" flip />
 
-      <div className="c" style={{ position: 'relative', zIndex: 1 }}>
+      <div className="c sec-z1">
         <div className="tc sec-hd-compact">
           <span className="eye d">{t.rep_eye}</span>
           <h2 className="st">{t.rep_title}</h2>
@@ -265,9 +237,8 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
           <div className={`eclip ${isCollapsed ? 'is-collapsed' : ''}`}>
             <div className="egrid">
               {visibleDances.map((dance) => {
-                const imgs =
-                  dance.images && dance.images.length ? dance.images : [dance.image];
-                const videoCount = countDanceVideos(dance);
+                const imgs = dance.images?.length ? dance.images : [dance.image];
+                const videoCount = dance.totalVideos || 0;
                 const hasPerfTree = videoCount > 0;
                 const isMenuOpen = openMenuDanceId === dance.id;
                 const isSingleYt = !hasPerfTree && Boolean(parseYouTubeUrl(dance.link));
@@ -307,9 +278,7 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
                         </span>
                       )}
                       <div className="ebs">
-                        <span className="gcat" style={{ margin: 0 }}>
-                          {dance.eraTag[lang]}
-                        </span>
+                        <span className="gcat">{dance.eraTag[lang]}</span>
                         <span className="ey">{dance.year}</span>
                       </div>
                     </div>
@@ -322,7 +291,11 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
                           <button
                             type="button"
                             ref={(el) => {
-                              triggerRefs.current[dance.id] = el;
+                              if (el) {
+                                triggerRefs.current[dance.id] = el;
+                              } else {
+                                delete triggerRefs.current[dance.id];
+                              }
                             }}
                             className={`btn btn-p btn-sm rep-vbtn ${isMenuOpen ? 'is-open' : ''}`}
                             aria-expanded={isMenuOpen}
@@ -377,7 +350,7 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
         </div>
 
         {hasOverflow && expanded && (
-          <div className="tc" style={{ marginTop: '1.4rem' }}>
+          <div className="tc rep-less-row">
             <button
               type="button"
               className="btn btn-od btn-sm"
@@ -438,7 +411,7 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
               <div className="rvp-tree">
                 {sortedPerformances.map((fest) => {
                   const isFestOpen = activeFestId === fest.id;
-                  const festTotal = countFestVideos(fest);
+                  const festTotal = fest.totalVideos || 0;
                   const isMv = isMvEntry(fest);
                   const isFlagship = isPriorityFestival(fest);
 
@@ -449,7 +422,6 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
                         isFlagship ? 'is-priority' : ''
                       } ${isFestOpen ? 'is-open' : ''}`}
                     >
-                      {/* Level 1: Festival / Highlighted MV Menu Row */}
                       <button
                         type="button"
                         className="rvp-fest-btn"
@@ -484,12 +456,7 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
                           {fest.groups.map((grp) => {
                             const typeKey = `${fest.id}__${grp.type}`;
                             const isTypeOpen = activeTypeKey === typeKey;
-                            const typeLabel =
-                              grp.type === 'mv'
-                                ? t.rep_v_mv
-                                : grp.type === 'parade'
-                                ? t.rep_v_parade
-                                : t.rep_v_stage;
+                            const typeLabel = getGroupTypeLabel(grp.type);
                             const turnCount = grp.turns?.length || 0;
 
                             return (
@@ -497,7 +464,6 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
                                 key={typeKey}
                                 className={`rvp-type ${isTypeOpen ? 'is-open' : ''}`}
                               >
-                                {/* Level 2: Performance Type (Stage vs Parade) */}
                                 <button
                                   type="button"
                                   className="rvp-type-btn"
@@ -524,7 +490,6 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
                                   </span>
                                 </button>
 
-                                {/* Level 3: Scrollable Turns List (Day + Turn + Venue -> In-Browser YouTube Player) */}
                                 {isTypeOpen && (
                                   <div
                                     className="rvp-turns"
@@ -549,16 +514,9 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
                                         <span className="rvp-play-ico" aria-hidden="true">
                                           ▶
                                         </span>
-                                        <span className="rvp-turn-txt">
-                                          <strong className="rvp-turn-main">
-                                            {turnItem.turn[lang]}
-                                          </strong>
-                                          {turnItem.venue?.[lang] && (
-                                            <small className="rvp-turn-sub">
-                                              {turnItem.venue[lang]}
-                                            </small>
-                                          )}
-                                        </span>
+                                        <strong className="rvp-turn-main">
+                                          {turnItem.turn[lang]}
+                                        </strong>
                                       </button>
                                     ))}
                                   </div>

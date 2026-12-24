@@ -163,6 +163,9 @@ export default memo(function Gallery({
   const slotSeqRef = useRef(1);
   const lastWheelBoostRef = useRef(0);
   const prevFsRef = useRef(false);
+  const fsTimerRef = useRef(0);
+  const swipeTimerRef = useRef(0);
+  const thumbStrideRef = useRef(50);
   const swipeRef = useRef({ active: false, startX: 0, moved: false });
 
   // Track section visibility & browser tab visibility so auto-timer pauses cleanly off-screen
@@ -232,7 +235,9 @@ export default memo(function Gallery({
       }
       if (typeof el.webkitRequestFullscreen === 'function') {
         el.webkitRequestFullscreen();
-        window.setTimeout(() => {
+        if (fsTimerRef.current) clearTimeout(fsTimerRef.current);
+        fsTimerRef.current = window.setTimeout(() => {
+          fsTimerRef.current = 0;
           if (!getActiveFullscreenEl()) setIsFallbackFs(true);
         }, 120);
         return;
@@ -283,6 +288,8 @@ export default memo(function Gallery({
     return () => {
       cancelStripGlide();
       if (scrollRafRef.current) cancelAnimationFrame(scrollRafRef.current);
+      if (fsTimerRef.current) clearTimeout(fsTimerRef.current);
+      if (swipeTimerRef.current) clearTimeout(swipeTimerRef.current);
     };
   }, [cancelStripGlide]);
 
@@ -507,18 +514,24 @@ export default memo(function Gallery({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isActiveSection, isFullscreen, isPaused, activeIdx, goToSlide, exitFullscreen]);
 
+  const refreshThumbStride = useCallback(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    const styles = window.getComputedStyle(strip);
+    const thumbW = parseFloat(styles.getPropertyValue('--gth-w')) || 44;
+    const gap = parseFloat(styles.getPropertyValue('--gth-gap')) || 6;
+    thumbStrideRef.current = thumbW + gap;
+  }, []);
+
   const centerActiveThumb = useCallback(
     (instant = false) => {
       const strip = stripRef.current;
       if (!strip) return;
 
-      const styles = window.getComputedStyle(strip);
-      const thumbW = parseFloat(styles.getPropertyValue('--gth-w')) || 44;
-      const gap = parseFloat(styles.getPropertyValue('--gth-gap')) || 6;
       const maxScroll = Math.max(0, strip.scrollWidth - strip.clientWidth);
       const targetLeft = Math.min(
         maxScroll,
-        Math.max(0, Math.round(activeIdx * (thumbW + gap)))
+        Math.max(0, Math.round(activeIdx * thumbStrideRef.current))
       );
       const startLeft = strip.scrollLeft;
       const dist = targetLeft - startLeft;
@@ -556,10 +569,15 @@ export default memo(function Gallery({
     return cancelStripGlide;
   }, [centerActiveThumb, cancelStripGlide]);
 
-  // Re-align active thumbnail immediately when toggling fullscreen or resizing viewport
+  // Refresh cached thumbnail stride & re-align immediately when toggling fullscreen or resizing viewport
   useEffect(() => {
-    const raf = requestAnimationFrame(() => centerActiveThumb(true));
+    refreshThumbStride();
+    const raf = requestAnimationFrame(() => {
+      refreshThumbStride();
+      centerActiveThumb(true);
+    });
     function onResize() {
+      refreshThumbStride();
       centerActiveThumb(true);
     }
     window.addEventListener('resize', onResize, { passive: true });
@@ -567,7 +585,7 @@ export default memo(function Gallery({
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', onResize);
     };
-  }, [isFullscreen, centerActiveThumb]);
+  }, [isFullscreen, refreshThumbStride, centerActiveThumb]);
 
   const handleStripPointerDown = useCallback(() => {
     cancelStripGlide();
@@ -625,13 +643,11 @@ export default memo(function Gallery({
 
     if (Math.abs(dx) > 42) {
       goToSlide(dx < 0 ? activeIdx + 1 : activeIdx - 1, true);
-      window.setTimeout(() => {
-        swipeRef.current.moved = false;
-      }, 60);
-      return;
     }
-    window.setTimeout(() => {
+    if (swipeTimerRef.current) clearTimeout(swipeTimerRef.current);
+    swipeTimerRef.current = window.setTimeout(() => {
       swipeRef.current.moved = false;
+      swipeTimerRef.current = 0;
     }, 60);
   }
 
@@ -639,14 +655,16 @@ export default memo(function Gallery({
     if (isFullscreen || swipeRef.current.moved || !onOpenModal || !activeItem) return;
     setIsManualHold(true);
     setTimerCycle((c) => c + 1);
+    const isFestPhoto = activeItem.category === 'fest26';
+    const subText = activeItem.subtitle ? activeItem.subtitle[lang] : '';
     onOpenModal({
       image: activeItem.image,
       images: activeItem.images || [activeItem.image],
       initialIndex: activeItem.initialIndex || 0,
       badge: activeItem.badge ? activeItem.badge[lang] : '',
-      meta: activeItem.meta ? activeItem.meta[lang] : '',
+      meta: activeItem.meta ? activeItem.meta[lang] : !isFestPhoto ? subText : '',
       title: activeItem.title[lang],
-      location: activeItem.subtitle ? activeItem.subtitle[lang] : '',
+      location: isFestPhoto ? subText : '',
       description: activeItem.description ? activeItem.description[lang] : '',
       link: activeItem.link
     });

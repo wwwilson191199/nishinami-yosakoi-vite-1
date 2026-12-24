@@ -1,8 +1,5 @@
 import { memo, useId } from 'react';
 
-const PD_SUYARI_MINI =
-  'M472.464,216.464h-99.822c-17.45,0-31.577-14.14-31.577-31.577c0-17.444,14.126-31.583,31.577-31.583h36.687c21.829,0,39.536-17.702,39.536-39.536c0-21.835-17.708-39.537-39.536-39.537H221.822c-21.848,0-39.543,17.702-39.543,39.537c0,21.835,17.695,39.536,39.543,39.536h36.674c17.444,0,31.583,14.139,31.583,31.583c0,17.437-14.139,31.577-31.583,31.577H39.536C17.708,216.464,0,234.171,0,256s17.708,39.536,39.536,39.536h85.676c17.438,0,31.577,14.14,31.577,31.577c0,17.444-14.139,31.583-31.577,31.583H89.656c-21.842,0-39.543,17.702-39.543,39.537c0,21.829,17.701,39.536,39.543,39.536h276.039c21.835,0,39.536-17.708,39.536-39.536c0-21.836-17.701-39.537-39.536-39.537H239.352c-17.444,0-31.589-14.139-31.589-31.583c0-17.437,14.145-31.577,31.589-31.577h233.112C494.292,295.536,512,277.829,512,256S494.292,216.464,472.464,216.464z';
-
 // Culled strictly to fans intersecting the [0..200] pattern tile (-32.5 < cx < 232.5), sorted back-to-front
 const MAIN_GARLAND_FANS = [
   { x: 80, y: 35, peak: true },
@@ -71,7 +68,7 @@ function SeigaihaFanDef({
   );
 }
 
-const WaveDivider = memo(function WaveDivider({ bg, fill, bridge = false }) {
+const WaveDivider = memo(function WaveDivider({ bg, fill }) {
   const uid = useId().replace(/:/g, '');
   const fanStdId = `sg-std-${uid}`;
   const fanPeakId = `sg-peak-${uid}`;
@@ -140,11 +137,9 @@ const WaveDivider = memo(function WaveDivider({ bg, fill, bridge = false }) {
         mistAlpha: isToLight ? 0.26 : 0.20
       };
 
-  const svgHeight = bridge ? 76 : 66;
-
   return (
     <div
-      className={`wave ${bridge ? 'wave-bridge' : ''}`}
+      className="wave"
       style={{
         background: bg,
         '--wave-bg': bg,
@@ -152,7 +147,7 @@ const WaveDivider = memo(function WaveDivider({ bg, fill, bridge = false }) {
       }}
       aria-hidden="true"
     >
-      <svg className="wave-svg" width="100%" height={svgHeight}>
+      <svg className="wave-svg" width="100%" height={66}>
         <defs>
           <linearGradient
             id={baseSmudgeId}
@@ -282,37 +277,14 @@ const WaveDivider = memo(function WaveDivider({ bg, fill, bridge = false }) {
         </defs>
 
         <g className="wv-scale-wrap">
-          {bridge && (
-            <g className="wv-clouds" transform="translate(0, 2)">
-              <g transform="translate(140, -10) scale(0.32, 0.20)">
-                <path
-                  d={PD_SUYARI_MINI}
-                  fill="rgba(147, 197, 253, 0.12)"
-                  stroke="rgba(253, 224, 141, 0.36)"
-                  strokeWidth="5"
-                />
-              </g>
-              <g transform="translate(1480, -12) scale(0.36, 0.21)">
-                <path
-                  d={PD_SUYARI_MINI}
-                  fill="rgba(56, 189, 248, 0.12)"
-                  stroke="rgba(147, 197, 253, 0.38)"
-                  strokeWidth="5"
-                />
-              </g>
-            </g>
-          )}
-
-          <g transform={bridge ? 'translate(0, 14)' : undefined}>
-            <g className="wv-garland-back">
-              <rect x="-400" y="-1" width="6800" height="140" fill={`url(#${patBackId})`} />
-            </g>
-            <g className="wv-garland-sparkles">
-              <rect x="-400" y="1" width="6800" height="140" fill={`url(#${patSparkId})`} />
-            </g>
-            <g className="wv-garland-main">
-              <rect x="-400" y="2" width="6800" height="144" fill={`url(#${patMainId})`} />
-            </g>
+          <g className="wv-garland-back">
+            <rect x="-400" y="-1" width="6800" height="140" fill={`url(#${patBackId})`} />
+          </g>
+          <g className="wv-garland-sparkles">
+            <rect x="-400" y="1" width="6800" height="140" fill={`url(#${patSparkId})`} />
+          </g>
+          <g className="wv-garland-main">
+            <rect x="-400" y="2" width="6800" height="144" fill={`url(#${patMainId})`} />
           </g>
         </g>
 

@@ -196,32 +196,19 @@ export default memo(function Modal({ item, onClose, t }) {
 
           <div className={`mbody ${isPlayingEmbed ? 'is-video-body' : ''}`}>
             <div className="mmeta-main">
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
-                <span className="gcat" style={{ marginBottom: 0 }}>
-                  {item.badge}
-                </span>
-                {item.meta && (
-                  <span style={{ fontSize: '0.74rem', color: 'var(--gold-l)', fontWeight: 600 }}>
-                    · {item.meta}
-                  </span>
-                )}
-                {isPlayingEmbed && item.location && (
-                  <span className="mvid-loc">· 📍 {item.location}</span>
-                )}
+              <div className="mmeta-top">
+                <span className="gcat mcat">{item.badge}</span>
+                {item.meta && <span className="mmeta-tag">· {item.meta}</span>}
               </div>
 
               <h3 className="mtitle">{item.title}</h3>
 
               {!isPlayingEmbed && item.location && (
-                <div style={{ fontSize: '0.82rem', color: 'var(--sky-l)', marginBottom: '0.55rem' }}>
-                  📍 {item.location}
-                </div>
+                <div className="mloc">📍 {item.location}</div>
               )}
 
               {!isPlayingEmbed && item.description && (
-                <p style={{ color: 'var(--tdm)', fontSize: '0.9rem', margin: '0 0 0.95rem' }}>
-                  {item.description}
-                </p>
+                <p className="mdesc">{item.description}</p>
               )}
             </div>
 

@@ -152,7 +152,7 @@ export default memo(function Booking({ lang, t, showToast }) {
       <KasumiCloud className="sec-cloud-tl" variant="light" shape="suyari-c" />
       <KasumiCloud className="sec-cloud-br" variant="gold" shape="zuiun-billow" flip />
 
-      <div className="c" style={{ position: 'relative', zIndex: 1 }}>
+      <div className="c sec-z1">
         <div className="tc sec-hd-compact">
           <span className="eye l">{t.bk_eye}</span>
           <h2 className="st">{t.bk_title}</h2>
@@ -315,23 +315,11 @@ export default memo(function Booking({ lang, t, showToast }) {
 
             {summaryText && (
               <div className="fok">
-                <strong style={{ display: 'block', marginBottom: '0.4rem', color: 'var(--gold-l)' }}>
+                <strong className="fok-hd">
                   {deliveredRemote ? `✓ ${t.fm_sent_ok}` : t.fm_local_ok}
                 </strong>
-                <pre
-                  style={{
-                    whiteSpace: 'pre-wrap',
-                    margin: '0 0 0.65rem',
-                    padding: '0.6rem',
-                    borderRadius: 8,
-                    background: 'rgba(5, 11, 31, 0.7)',
-                    fontSize: '0.78rem',
-                    color: '#e2e8f0'
-                  }}
-                >
-                  {summaryText}
-                </pre>
-                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <pre className="fok-pre">{summaryText}</pre>
+                <div className="fok-act">
                   <button
                     type="button"
                     className="btn btn-p btn-sm"

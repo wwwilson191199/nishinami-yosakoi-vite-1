@@ -12,8 +12,9 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
   const [filter, setFilter] = useState('all');
   const [fadeState, setFadeState] = useState({ left: false, right: true });
   const trackRef = useRef(null);
-  const dragState = useRef({ active: false, startX: 0, scrollStart: 0, moved: false });
+  const dragState = useRef({ active: false, pointerId: -1, startX: 0, scrollStart: 0, moved: false });
   const snapReleaseTimerRef = useRef(0);
+  const dragResetTimerRef = useRef(0);
   const targetIdxRef = useRef({ idx: 0, until: 0 });
   const scrollRafRef = useRef(0);
 
@@ -72,11 +73,13 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
       }
       updateEdgeFades();
     };
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
+      if (scrollRafRef.current) cancelAnimationFrame(scrollRafRef.current);
       window.removeEventListener('resize', handleResize);
       if (snapReleaseTimerRef.current) clearTimeout(snapReleaseTimerRef.current);
+      if (dragResetTimerRef.current) clearTimeout(dragResetTimerRef.current);
     };
   }, [filter, items.length, getTrackMetrics, updateEdgeFades]);
 
@@ -122,9 +125,9 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
       clearTimeout(snapReleaseTimerRef.current);
       snapReleaseTimerRef.current = 0;
     }
-    el.classList.add('is-dragging');
     dragState.current = {
       active: true,
+      pointerId: e.pointerId,
       startX: e.clientX,
       scrollStart: el.scrollLeft,
       moved: false
@@ -136,18 +139,37 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
     const el = trackRef.current;
     if (!el) return;
     const dx = e.clientX - dragState.current.startX;
-    if (Math.abs(dx) > 6) {
+    if (!dragState.current.moved && Math.abs(dx) > 6) {
       dragState.current.moved = true;
+      el.classList.add('is-dragging');
+      try {
+        el.setPointerCapture(dragState.current.pointerId);
+      } catch {
+        // ignore if pointer capture unavailable
+      }
     }
-    el.scrollLeft = dragState.current.scrollStart - dx;
+    if (dragState.current.moved) {
+      el.scrollLeft = dragState.current.scrollStart - dx;
+    }
   }
 
   function onPointerUp() {
     if (!dragState.current.active) return;
+    const { moved, pointerId } = dragState.current;
     dragState.current.active = false;
+
+    const el = trackRef.current;
+    if (el && moved) {
+      try {
+        if (el.hasPointerCapture(pointerId)) el.releasePointerCapture(pointerId);
+      } catch {
+        // ignore
+      }
+    }
+
     const m = getTrackMetrics();
     if (m && m.stride > 0) {
-      if (dragState.current.moved) {
+      if (moved) {
         const nearestIdx = Math.max(
           0,
           Math.min(m.maxIdx, Math.round(m.el.scrollLeft / m.stride))
@@ -164,9 +186,14 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
       } else {
         m.el.classList.remove('is-dragging');
       }
+    } else if (el) {
+      el.classList.remove('is-dragging');
     }
-    setTimeout(() => {
+
+    if (dragResetTimerRef.current) clearTimeout(dragResetTimerRef.current);
+    dragResetTimerRef.current = window.setTimeout(() => {
       dragState.current.moved = false;
+      dragResetTimerRef.current = 0;
     }, 60);
   }
 
@@ -184,7 +211,7 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
       <KasumiCloud className="sec-cloud-tl" variant="light" shape="suyari-b" />
       <KasumiCloud className="sec-cloud-tr" variant="gold" shape="zuiun-trail" flip />
 
-      <div className="c" style={{ position: 'relative', zIndex: 1 }}>
+      <div className="c sec-z1">
         <div className="tc sec-hd-compact">
           <span className="eye l">{t.f_eye}</span>
           <h2 className="st">{t.f_title}</h2>
@@ -233,7 +260,7 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
               onPointerUp={onPointerUp}
-              onPointerLeave={onPointerUp}
+              onPointerCancel={onPointerUp}
             >
               {items.map((item) => {
                 const imgs = item.images && item.images.length ? item.images : [];
@@ -277,7 +304,7 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
                               <span className="htl-post">{item.postTimestamp[lang]}</span>
                             )}
                             {imgs.length > 1 && (
-                              <span className="tli-cnt" style={{ position: 'static' }}>
+                              <span className="tli-cnt" >
                                 {imgs.length} {t.f_photos}
                               </span>
                             )}

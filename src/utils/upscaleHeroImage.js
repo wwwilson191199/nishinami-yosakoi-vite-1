@@ -125,13 +125,13 @@ const upscaleCache = new Map();
 export function upscaleHeroWithFacialIntegrity(imageUrl, maxWidth = 2880) {
   if (typeof window === 'undefined') return Promise.resolve(null);
   if (upscaleCache.has(imageUrl)) {
-    return Promise.resolve(upscaleCache.get(imageUrl));
+    return upscaleCache.get(imageUrl);
   }
   if (typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined') {
     return Promise.resolve(null);
   }
 
-  return new Promise((resolve) => {
+  const job = new Promise((resolve) => {
     let workerUrl = '';
     let worker = null;
     try {
@@ -146,10 +146,14 @@ export function upscaleHeroWithFacialIntegrity(imageUrl, maxWidth = 2880) {
         worker.terminate();
         if (e.data?.ok && e.data.blob) {
           const objUrl = URL.createObjectURL(e.data.blob);
-          upscaleCache.set(imageUrl, objUrl);
+          upscaleCache.set(imageUrl, Promise.resolve(objUrl));
           resolve(objUrl);
         } else {
-          if (e.data?.skipped) upscaleCache.set(imageUrl, null);
+          if (e.data?.skipped) {
+            upscaleCache.set(imageUrl, Promise.resolve(null));
+          } else {
+            upscaleCache.delete(imageUrl);
+          }
           resolve(null);
         }
       };
@@ -157,6 +161,7 @@ export function upscaleHeroWithFacialIntegrity(imageUrl, maxWidth = 2880) {
       worker.onerror = () => {
         URL.revokeObjectURL(workerUrl);
         worker.terminate();
+        upscaleCache.delete(imageUrl);
         resolve(null);
       };
 
@@ -164,7 +169,11 @@ export function upscaleHeroWithFacialIntegrity(imageUrl, maxWidth = 2880) {
     } catch {
       if (workerUrl) URL.revokeObjectURL(workerUrl);
       if (worker) worker.terminate();
+      upscaleCache.delete(imageUrl);
       resolve(null);
     }
   });
+
+  upscaleCache.set(imageUrl, job);
+  return job;
 }

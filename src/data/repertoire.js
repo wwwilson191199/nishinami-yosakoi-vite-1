@@ -64,7 +64,7 @@ export function sortPerformancesByPriority(performances = []) {
     .map((entry) => entry.item);
 }
 
-export const REPERTOIRE = [
+const RAW_REPERTOIRE = [
   {
     id: 'hac_rua',
     year: '2026',
@@ -97,10 +97,6 @@ export const REPERTOIRE = [
                   en: 'Day 1 (Aug 29) · Afternoon Turn (13:45)',
                   vi: 'Ngày 1 (29/08) · Turn chiều (13:45)'
                 },
-                venue: {
-                  en: 'NHK Mae Street · Tokyo',
-                  vi: 'Đại lộ NHK Mae Street · Tokyo'
-                },
                 url: 'https://www.youtube.com/watch?v=_GiLgEG6IzA'
               },
               {
@@ -108,10 +104,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Days 1–2 (Aug 29–30) · Avenue Parade & Stage Set',
                   vi: 'Ngày 1–2 (29–30/08) · Tổng hợp Diễu hành & Sân khấu'
-                },
-                venue: {
-                  en: 'Harajuku Omotesando · Tokyo',
-                  vi: 'Harajuku Omotesando · Tokyo'
                 },
                 url: 'https://www.youtube.com/watch?v=U_NcD1UDxNA'
               }
@@ -126,10 +118,6 @@ export const REPERTOIRE = [
                   en: 'Day 1 (Aug 29) · Midday Turn',
                   vi: 'Ngày 1 (29/08) · Turn trưa'
                 },
-                venue: {
-                  en: 'Jingu Kaikan Stage · Tokyo',
-                  vi: 'Sân khấu Jingu Kaikan · Tokyo'
-                },
                 url: 'https://www.youtube.com/watch?v=zIQI7tMgbDY'
               },
               {
@@ -137,10 +125,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Day 1 (Aug 29) · Afternoon Turn',
                   vi: 'Ngày 1 (29/08) · Turn chiều'
-                },
-                venue: {
-                  en: 'Yoyogi Park Stage · Tokyo',
-                  vi: 'Sân khấu Công viên Yoyogi · Tokyo'
                 },
                 url: 'https://www.youtube.com/watch?v=rPhLr-T4E0s'
               },
@@ -150,10 +134,6 @@ export const REPERTOIRE = [
                   en: 'Day 2 (Aug 30) · Morning Turn',
                   vi: 'Ngày 2 (30/08) · Turn sáng'
                 },
-                venue: {
-                  en: 'Harajuku Stage · Tokyo',
-                  vi: 'Sân khấu Harajuku · Tokyo'
-                },
                 url: 'https://www.youtube.com/watch?v=mZDFQbodwdU'
               },
               {
@@ -161,10 +141,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Day 2 (Aug 30) · Afternoon Turn [4K]',
                   vi: 'Ngày 2 (30/08) · Turn chiều [4K]'
-                },
-                venue: {
-                  en: 'Jingu Kaikan Stage · Tokyo',
-                  vi: 'Sân khấu Jingu Kaikan · Tokyo'
                 },
                 url: 'https://www.youtube.com/watch?v=DVf4527s8R0'
               }
@@ -188,10 +164,6 @@ export const REPERTOIRE = [
                   en: 'Day 1 (Apr 25) · Afternoon Turn',
                   vi: 'Ngày 1 (25/04) · Turn chiều'
                 },
-                venue: {
-                  en: 'Hoa Lư Ancient Town · Ninh Bình',
-                  vi: 'Phố cổ Hoa Lư · Ninh Bình'
-                },
                 url: 'https://www.youtube.com/watch?v=PxE8HaLDJFQ'
               },
               {
@@ -199,10 +171,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Day 2 (Apr 26) · Morning Turn (Set 1)',
                   vi: 'Ngày 2 (26/04) · Turn sáng (Lượt 1)'
-                },
-                venue: {
-                  en: 'AEON Mall Hà Đông · Hanoi',
-                  vi: 'AEON Mall Hà Đông · Hà Nội'
                 },
                 url: 'https://www.youtube.com/watch?v=QrFMws9z0RI'
               },
@@ -212,10 +180,6 @@ export const REPERTOIRE = [
                   en: 'Day 2 (Apr 26) · Afternoon Turn (Set 2)',
                   vi: 'Ngày 2 (26/04) · Turn chiều (Lượt 2)'
                 },
-                venue: {
-                  en: 'AEON Mall Hà Đông · Hanoi',
-                  vi: 'AEON Mall Hà Đông · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=4QKch2XYiBY'
               },
               {
@@ -223,10 +187,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Day 2 (Apr 26) · Evening Turn',
                   vi: 'Ngày 2 (26/04) · Turn tối'
-                },
-                venue: {
-                  en: 'AEON Mall Hà Đông · Hanoi',
-                  vi: 'AEON Mall Hà Đông · Hà Nội'
                 },
                 url: 'https://www.youtube.com/watch?v=mbg4VDlXinY'
               }
@@ -250,10 +210,6 @@ export const REPERTOIRE = [
                   en: 'May 10 · Morning Turn',
                   vi: 'Ngày 10/05 · Turn sáng'
                 },
-                venue: {
-                  en: 'Pont de Long Bien Walking Street · Hanoi',
-                  vi: 'Phố đi bộ Pont de Long Biên · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=-kqwa5uQwEk'
               }
             ]
@@ -276,10 +232,6 @@ export const REPERTOIRE = [
                   en: 'Day 1 (Nov 21) · Evening Turn',
                   vi: 'Ngày 1 (21/11) · Turn tối'
                 },
-                venue: {
-                  en: 'Ohayo Stage · Lynn Times Thanh Thủy',
-                  vi: 'Sân khấu Ohayo · Lynn Times Thanh Thủy'
-                },
                 url: 'https://www.youtube.com/watch?v=yHxFcsQqIyI'
               },
               {
@@ -287,10 +239,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Day 2 (Nov 22) · Morning Turn',
                   vi: 'Ngày 2 (22/11) · Turn sáng'
-                },
-                venue: {
-                  en: 'Lynn Times Thanh Thủy · Phú Thọ',
-                  vi: 'Lynn Times Thanh Thủy · Phú Thọ'
                 },
                 url: 'https://www.youtube.com/watch?v=iuMcdONSXV4'
               }
@@ -314,10 +262,6 @@ export const REPERTOIRE = [
                   en: 'Day 1 (Nov 14) · Afternoon Turn',
                   vi: 'Ngày 1 (14/11) · Turn chiều'
                 },
-                venue: {
-                  en: 'Thống Nhất Park · Hanoi',
-                  vi: 'Công viên Thống Nhất · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=oDyTJzfnycc'
               },
               {
@@ -325,10 +269,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Day 2 (Nov 15) · Morning Turn',
                   vi: 'Ngày 2 (15/11) · Turn sáng'
-                },
-                venue: {
-                  en: 'Thống Nhất Park · Hanoi',
-                  vi: 'Công viên Thống Nhất · Hà Nội'
                 },
                 url: 'https://www.youtube.com/watch?v=p7j1siOOB2c'
               }
@@ -351,10 +291,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Oct 31 · Evening Turn',
                   vi: 'Ngày 31/10 · Turn tối'
-                },
-                venue: {
-                  en: 'Thái Nguyên Central Walking Street',
-                  vi: 'Phố đi bộ Trung tâm Thái Nguyên'
                 },
                 url: 'https://www.youtube.com/watch?v=tbV0GS8ebgE'
               }
@@ -396,10 +332,6 @@ export const REPERTOIRE = [
                   en: 'Day 1 (Apr 26) · Afternoon Turn',
                   vi: 'Ngày 1 (26/04) · Turn chiều'
                 },
-                venue: {
-                  en: 'AEON Mall Hà Đông · Hanoi',
-                  vi: 'AEON Mall Hà Đông · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=ZNaDmmG0iFs'
               },
               {
@@ -407,10 +339,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Day 2 (Apr 27) · Morning Turn (Set 1)',
                   vi: 'Ngày 2 (27/04) · Turn sáng (Lượt 1)'
-                },
-                venue: {
-                  en: 'AEON Mall Hà Đông · Hanoi',
-                  vi: 'AEON Mall Hà Đông · Hà Nội'
                 },
                 url: 'https://www.youtube.com/watch?v=O4ajJJlONCE'
               },
@@ -420,10 +348,6 @@ export const REPERTOIRE = [
                   en: 'Day 2 (Apr 27) · Afternoon Turn (Set 2)',
                   vi: 'Ngày 2 (27/04) · Turn chiều (Lượt 2)'
                 },
-                venue: {
-                  en: 'AEON Mall Hà Đông · Hanoi',
-                  vi: 'AEON Mall Hà Đông · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=9U0GJm6-KfI'
               },
               {
@@ -431,10 +355,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Day 2 (Apr 27) · Evening Main Stage',
                   vi: 'Ngày 2 (27/04) · Turn tối sân khấu chính'
-                },
-                venue: {
-                  en: 'AEON Mall Hà Đông · Hanoi',
-                  vi: 'AEON Mall Hà Đông · Hà Nội'
                 },
                 url: 'https://www.youtube.com/watch?v=JzFX2YRlGec'
               }
@@ -458,10 +378,6 @@ export const REPERTOIRE = [
                   en: 'June 2025 · Daytime Stage Turn',
                   vi: 'Tháng 06/2025 · Turn ban ngày'
                 },
-                venue: {
-                  en: 'Hanoi Summer Stage',
-                  vi: 'Sân khấu mùa hè · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=OV71ZPrhIZI'
               }
             ]
@@ -483,10 +399,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Mar 2026 · Guest Stage Turn',
                   vi: 'Tháng 03/2026 · Turn sân khấu khách mời'
-                },
-                venue: {
-                  en: 'CTECH Campus Stage',
-                  vi: 'Sân khấu Lễ hội Mùa xuân CTECH'
                 },
                 url: 'https://www.youtube.com/watch?v=H-SC5qYTVRo'
               }
@@ -510,10 +422,6 @@ export const REPERTOIRE = [
                   en: 'Day 1 (Nov 29) · Afternoon Turn',
                   vi: 'Ngày 1 (29/11) · Turn chiều'
                 },
-                venue: {
-                  en: 'Lynn Times Thanh Thủy · Phú Thọ',
-                  vi: 'Lynn Times Thanh Thủy · Phú Thọ'
-                },
                 url: 'https://www.youtube.com/watch?v=aFYZ77JZxi0'
               },
               {
@@ -521,10 +429,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Day 2 (Nov 30) · Morning Turn',
                   vi: 'Ngày 2 (30/11) · Turn sáng'
-                },
-                venue: {
-                  en: 'Lynn Times Thanh Thủy · Phú Thọ',
-                  vi: 'Lynn Times Thanh Thủy · Phú Thọ'
                 },
                 url: 'https://www.youtube.com/watch?v=3nXt4qTvyN8'
               }
@@ -548,10 +452,6 @@ export const REPERTOIRE = [
                   en: 'Apr 16, 2017 · Joint Stage Turn',
                   vi: 'Ngày 16/04/2017 · Turn giao lưu cùng Bakankiheitai'
                 },
-                venue: {
-                  en: 'Hanoi Cultural Exchange Stage',
-                  vi: 'Sân khấu Giao lưu Văn hóa · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=xSXycgOCzBI'
               }
             ]
@@ -574,10 +474,6 @@ export const REPERTOIRE = [
                   en: 'Apr 2016 · Sakura Matsuri Main Stage',
                   vi: 'Tháng 04/2016 · Turn sân khấu Lễ hội Hoa Anh Đào'
                 },
-                venue: {
-                  en: 'Thăng Long Imperial Citadel · Hanoi',
-                  vi: 'Hoàng Thành Thăng Long · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=skDSVrLZ5IQ'
               },
               {
@@ -586,10 +482,6 @@ export const REPERTOIRE = [
                   en: 'May 2016 · Chu Văn An Closing Ceremony',
                   vi: 'Tháng 05/2016 · Turn Lễ Bế giảng THPT Chu Văn An'
                 },
-                venue: {
-                  en: 'Chu Văn An High School · Hanoi',
-                  vi: 'THPT Chu Văn An (Trường Bưởi) · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=BgvKy5Qmo4A'
               },
               {
@@ -597,10 +489,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: '2016 Season · Multi-Stage Compilation (Lyric)',
                   vi: 'Mùa 2016 · Tổng hợp các ca diễn (Lyric)'
-                },
-                venue: {
-                  en: 'Nishinami Official Archive',
-                  vi: 'Tư liệu chính thức Nishinami'
                 },
                 url: 'https://www.youtube.com/watch?v=uUAmpuPjos8'
               }
@@ -644,10 +532,6 @@ export const REPERTOIRE = [
                   en: 'May 2021 ·「大和魂」Yamatodamashii Official MV [4K]',
                   vi: 'Tháng 05/2021 · MV Chính thức「大和魂」Yamatodamashii [4K]'
                 },
-                venue: {
-                  en: 'Yoko Onsen Quang Hanh · Quảng Ninh',
-                  vi: 'Yoko Onsen Quang Hanh · Quảng Ninh'
-                },
                 url: 'https://www.youtube.com/watch?v=1tPsVgfNwu4'
               }
             ]
@@ -669,10 +553,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Apr 2024 · Joint Turn w/ Bakankiheitai & Mirai',
                   vi: 'Tháng 04/2024 · Turn giao lưu cùng Bakankiheitai & Mirai'
-                },
-                venue: {
-                  en: 'AEON Mall Hà Đông · Hanoi',
-                  vi: 'AEON Mall Hà Đông · Hà Nội'
                 },
                 url: 'https://www.youtube.com/watch?v=yikclvLYVT4'
               }
@@ -696,10 +576,6 @@ export const REPERTOIRE = [
                   en: 'May 2021 · Main Stage Turn [4K]',
                   vi: 'Tháng 05/2021 · Turn sân khấu chính [4K]'
                 },
-                venue: {
-                  en: 'Hanoi Festival Stage',
-                  vi: 'Sân khấu Lễ hội Yosakoi Việt Nam · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=juuZGXum3so'
               }
             ]
@@ -722,10 +598,6 @@ export const REPERTOIRE = [
                   en: 'Nov 2022 · Daytime Stage Turn',
                   vi: 'Tháng 11/2022 · Turn sân khấu ban ngày'
                 },
-                venue: {
-                  en: 'Hoàn Kiếm Walking Street · Hanoi',
-                  vi: 'Phố đi bộ Hồ Gươm · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=hN_oBjpE0yY'
               }
             ]
@@ -747,10 +619,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Jan 1, 2022 · New Year Stage Turn',
                   vi: 'Ngày 01/01/2022 · Turn biểu diễn đầu năm'
-                },
-                venue: {
-                  en: 'Yoko Onsen Quang Hanh · Quảng Ninh',
-                  vi: 'Yoko Onsen Quang Hanh · Quảng Ninh'
                 },
                 url: 'https://www.youtube.com/watch?v=2EiBvtt4sVk'
               }
@@ -792,10 +660,6 @@ export const REPERTOIRE = [
                   en: 'Apr 2024 · Main Stage Turn',
                   vi: 'Tháng 04/2024 · Turn sân khấu chính'
                 },
-                venue: {
-                  en: 'AEON Mall Hà Đông · Hanoi',
-                  vi: 'AEON Mall Hà Đông · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=k4g48C_7n10'
               }
             ]
@@ -817,10 +681,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'May 2024 · Daytime Parade Turn',
                   vi: 'Tháng 05/2024 · Turn diễu hành ban ngày'
-                },
-                venue: {
-                  en: 'Walking Street Parade · Hanoi',
-                  vi: 'Tuyến phố đi bộ · Hà Nội'
                 },
                 url: 'https://www.youtube.com/watch?v=mKxAGFQe2Hs'
               }
@@ -844,10 +704,6 @@ export const REPERTOIRE = [
                   en: 'Nov 2024 · Street Parade Turn',
                   vi: 'Tháng 11/2024 · Turn diễu hành'
                 },
-                venue: {
-                  en: 'Wyndham Lynn Times Thanh Thủy',
-                  vi: 'Phố đi bộ Lynn Times Thanh Thủy'
-                },
                 url: 'https://www.youtube.com/watch?v=8a5iM9sDX5Q'
               }
             ]
@@ -860,10 +716,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Nov 2024 · Main Stage Turn',
                   vi: 'Tháng 11/2024 · Turn sân khấu chính'
-                },
-                venue: {
-                  en: 'Wyndham Lynn Times Thanh Thủy',
-                  vi: 'Sân khấu Lynn Times Thanh Thủy'
                 },
                 url: 'https://www.youtube.com/watch?v=M7X3aFbL-zk'
               }
@@ -887,10 +739,6 @@ export const REPERTOIRE = [
                   en: 'Nov 2024 · Daytime Stage Turn',
                   vi: 'Tháng 11/2024 · Turn sân khấu ban ngày'
                 },
-                venue: {
-                  en: 'Thống Nhất Park · Hanoi',
-                  vi: 'Công viên Thống Nhất · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=XfY5Yc28fXg'
               }
             ]
@@ -912,10 +760,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Apr–May 2024 · Festival Stage Turn',
                   vi: 'Dịp 30/04–01/05/2024 · Turn sân khấu lễ hội'
-                },
-                venue: {
-                  en: 'Wyndham Lynn Times Thanh Thủy',
-                  vi: 'Wyndham Lynn Times Thanh Thủy'
                 },
                 url: 'https://www.youtube.com/watch?v=TACbSYDa2CQ'
               }
@@ -957,10 +801,6 @@ export const REPERTOIRE = [
                   en: 'Apr 23 · Morning Turn',
                   vi: 'Ngày 23/04 · Turn sáng'
                 },
-                venue: {
-                  en: 'AEON Mall Hà Đông · Hanoi',
-                  vi: 'AEON Mall Hà Đông · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=pGGeg5QLpXg'
               },
               {
@@ -969,10 +809,6 @@ export const REPERTOIRE = [
                   en: 'Apr 23 · Afternoon Turn',
                   vi: 'Ngày 23/04 · Turn chiều'
                 },
-                venue: {
-                  en: 'AEON Mall Hà Đông · Hanoi',
-                  vi: 'AEON Mall Hà Đông · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=ls6lCExkxl4'
               },
               {
@@ -980,10 +816,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Apr 2023 · Main Stage Showcase [4K]',
                   vi: 'Tháng 04/2023 · Turn sân khấu chính [4K]'
-                },
-                venue: {
-                  en: 'AEON Mall Hà Đông · Hanoi',
-                  vi: 'AEON Mall Hà Đông · Hà Nội'
                 },
                 url: 'https://www.youtube.com/watch?v=2WSnTO5flUc'
               }
@@ -1007,10 +839,6 @@ export const REPERTOIRE = [
                   en: 'May 19 · Evening Stage Turn',
                   vi: 'Ngày 19/05 · Turn sân khấu chính'
                 },
-                venue: {
-                  en: 'Hanoi Summer Festival Stage',
-                  vi: 'Sân khấu Yosakoi Summer · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=j7kk8ETTW5o'
               }
             ]
@@ -1033,10 +861,6 @@ export const REPERTOIRE = [
                   en: 'Nov 2023 · Stage Turn 1',
                   vi: 'Tháng 11/2023 · Turn sân khấu 1'
                 },
-                venue: {
-                  en: 'Hoàn Kiếm Walking Street · Hanoi',
-                  vi: 'Phố đi bộ Hồ Gươm · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=pGcIn-mjL2I'
               },
               {
@@ -1045,10 +869,6 @@ export const REPERTOIRE = [
                   en: 'Nov 2023 · Stage Turn 2',
                   vi: 'Tháng 11/2023 · Turn sân khấu 2'
                 },
-                venue: {
-                  en: 'Hoàn Kiếm Walking Street · Hanoi',
-                  vi: 'Phố đi bộ Hồ Gươm · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=-Dsh_gvjCck'
               },
               {
@@ -1056,10 +876,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Nov 2023 · Stage Turn 3',
                   vi: 'Tháng 11/2023 · Turn sân khấu 3'
-                },
-                venue: {
-                  en: 'Hoàn Kiếm Walking Street · Hanoi',
-                  vi: 'Phố đi bộ Hồ Gươm · Hà Nội'
                 },
                 url: 'https://www.youtube.com/watch?v=vzszFYjnXM8'
               }
@@ -1082,10 +898,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Sep 24 · Daytime Stage Turn',
                   vi: 'Ngày 24/09 · Turn sân khấu chính'
-                },
-                venue: {
-                  en: 'AEON Mall Long Biên · Hanoi',
-                  vi: 'AEON Mall Long Biên · Hà Nội'
                 },
                 url: 'https://www.youtube.com/watch?v=yOEPDL1AcN4'
               }
@@ -1127,10 +939,6 @@ export const REPERTOIRE = [
                   en: 'Day 1 (Mar 30) · Morning Turn',
                   vi: 'Ngày 1 (30/03) · Turn sáng'
                 },
-                venue: {
-                  en: 'Lý Thái Tổ Square · Hoàn Kiếm',
-                  vi: 'Vườn hoa Lý Thái Tổ · Phố Đinh Tiên Hoàng'
-                },
                 url: 'https://www.youtube.com/watch?v=CXFMZmKHimo'
               },
               {
@@ -1138,10 +946,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Day 1 (Mar 30) · Afternoon Turn',
                   vi: 'Ngày 1 (30/03) · Turn chiều'
-                },
-                venue: {
-                  en: 'Lý Thái Tổ Square · Hoàn Kiếm',
-                  vi: 'Tượng đài Lý Thái Tổ · Hồ Gươm'
                 },
                 url: 'https://www.youtube.com/watch?v=Slok8dzJ3Fg'
               },
@@ -1151,10 +955,6 @@ export const REPERTOIRE = [
                   en: 'Mar 30 · Main Stage Showcase [4K]',
                   vi: 'Ngày 30/03 · Turn sân khấu chính [4K]'
                 },
-                venue: {
-                  en: 'Lý Thái Tổ Square · Hoàn Kiếm',
-                  vi: 'Sân khấu chính Hồ Gươm · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=8MTtPXcMskw'
               },
               {
@@ -1162,10 +962,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: '2019 Season · Official Mix Stage Cut',
                   vi: 'Mùa 2019 · Bản tổng hợp Mix Stage'
-                },
-                venue: {
-                  en: 'Hoàn Kiếm Stage Compilation',
-                  vi: 'Tổng hợp các lượt diễn Lễ hội Hoa Anh Đào'
                 },
                 url: 'https://www.youtube.com/watch?v=vlBo0-yFHOo'
               }
@@ -1188,10 +984,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Summer 2019 · Daytime Parade Turn',
                   vi: 'Mùa hè 2019 · Turn diễu hành ban ngày'
-                },
-                venue: {
-                  en: 'Sun World Hạ Long · Quảng Ninh',
-                  vi: 'Sun World Hạ Long · Quảng Ninh'
                 },
                 url: 'https://www.youtube.com/watch?v=Rh239BrA2X0'
               }
@@ -1233,10 +1025,6 @@ export const REPERTOIRE = [
                   en: 'Spring 2018 · Yosakoi Contest Stage (3rd Prize)',
                   vi: 'Mùa xuân 2018 · Turn thi đấu Yosakoi Contest (Giải Ba)'
                 },
-                venue: {
-                  en: 'Lý Thái Tổ Square · Hanoi',
-                  vi: 'Sân khấu chính Hồ Gươm · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=tdmhO7bd7qk'
               }
             ]
@@ -1259,10 +1047,6 @@ export const REPERTOIRE = [
                   en: 'Nov 17, 2018 · Daytime Stage Turn',
                   vi: 'Ngày 17/11/2018 · Turn sân khấu ban ngày'
                 },
-                venue: {
-                  en: 'Lý Thái Tổ Square · Hanoi',
-                  vi: 'Phố đi bộ Hồ Gươm · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=0fBbEOP4rZ4'
               }
             ]
@@ -1284,10 +1068,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'May 13, 2018 · Daytime Stage Turn',
                   vi: 'Ngày 13/05/2018 · Turn sân khấu giao lưu'
-                },
-                venue: {
-                  en: 'Bách Việt Field · Cầu Giấy, Hanoi',
-                  vi: 'Sân Bách Việt · Cầu Giấy, Hà Nội'
                 },
                 url: 'https://www.youtube.com/watch?v=kkSN8w3JcVQ'
               }
@@ -1329,10 +1109,6 @@ export const REPERTOIRE = [
                   en: 'Apr 16, 2017 · Main Stage Turn (Vietsub)',
                   vi: 'Ngày 16/04/2017 · Turn sân khấu chính (Vietsub)'
                 },
-                venue: {
-                  en: 'Hanoi Festival Stage',
-                  vi: 'Sân khấu Giao lưu Yosakoi · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=4Zdbf66NWp0'
               },
               {
@@ -1340,10 +1116,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Apr 16, 2017 · Daytime Stage Cam',
                   vi: 'Ngày 16/04/2017 · Turn giao lưu ban ngày'
-                },
-                venue: {
-                  en: 'Hanoi Festival Stage',
-                  vi: 'Sân khấu Giao lưu Yosakoi · Hà Nội'
                 },
                 url: 'https://www.youtube.com/watch?v=s7D3KE08LhU'
               }
@@ -1366,10 +1138,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Aug 2017 · Morning Turn',
                   vi: 'Tháng 08/2017 · Turn sáng'
-                },
-                venue: {
-                  en: 'Chu Văn An High School · Hanoi',
-                  vi: 'Sân trường THPT Chu Văn An · Hà Nội'
                 },
                 url: 'https://www.youtube.com/watch?v=6CLaJElD1AA'
               }
@@ -1411,10 +1179,6 @@ export const REPERTOIRE = [
                   en: 'Day 1 (Apr 11) · Daytime Stage Turn',
                   vi: 'Ngày 1 (11/04) · Turn sân khấu chính'
                 },
-                venue: {
-                  en: 'Thăng Long Imperial Citadel · Hanoi',
-                  vi: 'Hoàng Thành Thăng Long · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=Bkmn1AxVVyo'
               },
               {
@@ -1422,10 +1186,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Day 2 (Apr 12) · Afternoon Stage Turn',
                   vi: 'Ngày 2 (12/04) · Turn chiều'
-                },
-                venue: {
-                  en: 'Thăng Long Imperial Citadel · Hanoi',
-                  vi: 'Hoàng Thành Thăng Long · Hà Nội'
                 },
                 url: 'https://www.youtube.com/watch?v=1uezh5aBc54'
               }
@@ -1448,10 +1208,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Mar 8, 2015 · Daytime Stage Turn',
                   vi: 'Ngày 08/03/2015 · Turn sân khấu giao lưu'
-                },
-                venue: {
-                  en: 'Hanoi Cultural Stage',
-                  vi: 'Sân khấu Giao lưu Văn hóa · Hà Nội'
                 },
                 url: 'https://www.youtube.com/watch?v=iRkCaIW-PdQ'
               }
@@ -1495,10 +1251,6 @@ export const REPERTOIRE = [
                   en: 'Mar 2014 · Daytime Stage Turn 1',
                   vi: 'Tháng 03/2014 · Turn sân khấu 1'
                 },
-                venue: {
-                  en: 'Hanoi Exhibition Stage',
-                  vi: 'Sân khấu Giao lưu Văn hóa · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=SBTtiyldJXc'
               },
               {
@@ -1506,10 +1258,6 @@ export const REPERTOIRE = [
                 turn: {
                   en: 'Mar 2014 · Daytime Stage Turn 2',
                   vi: 'Tháng 03/2014 · Turn sân khấu 2'
-                },
-                venue: {
-                  en: 'Hanoi Exhibition Stage',
-                  vi: 'Sân khấu Giao lưu Văn hóa · Hà Nội'
                 },
                 url: 'https://www.youtube.com/watch?v=TNB6pUD6IVw'
               }
@@ -1533,10 +1281,6 @@ export const REPERTOIRE = [
                   en: 'Nov 2012 · Guest Stage Turn',
                   vi: 'Tháng 11/2012 · Turn sân khấu giao lưu'
                 },
-                venue: {
-                  en: 'ULIS Campus Stage · Hanoi',
-                  vi: 'Sân khấu ĐH Ngoại ngữ (ULIS) · Hà Nội'
-                },
                 url: 'https://www.youtube.com/watch?v=jXx1v8F_TdE'
               }
             ]
@@ -1546,6 +1290,25 @@ export const REPERTOIRE = [
     ]
   }
 ];
+
+export const REPERTOIRE = RAW_REPERTOIRE.map((dance) => {
+  if (!dance.performances?.length) {
+    return { ...dance, totalVideos: 0 };
+  }
+  const sortedPerfs = sortPerformancesByPriority(dance.performances).map((fest) => {
+    let festVideos = 0;
+    for (const grp of fest.groups || []) {
+      festVideos += grp.turns?.length || 0;
+    }
+    return { ...fest, totalVideos: festVideos };
+  });
+  const totalVideos = sortedPerfs.reduce((sum, f) => sum + f.totalVideos, 0);
+  return {
+    ...dance,
+    performances: sortedPerfs,
+    totalVideos
+  };
+});
 
 export const GALLERY_ITEMS = [
   {

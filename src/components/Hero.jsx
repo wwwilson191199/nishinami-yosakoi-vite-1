@@ -1,7 +1,6 @@
-import { Fragment, memo, useState, useEffect } from 'react';
+import { Fragment, memo, useState, useEffect, useRef, useCallback } from 'react';
 import { ASSETS } from '../data/assets';
 import { KasumiCloud } from './JapaneseMotifs';
-import { upscaleHeroWithFacialIntegrity } from '../utils/upscaleHeroImage';
 
 function GoldFiligreeWing({ flip = false }) {
   const gradId = flip ? 'hwg-r' : 'hwg-l';
@@ -63,68 +62,127 @@ function SloganSeparator() {
   );
 }
 
-const HERO_SOURCES = [ASSETS.hero, ...(ASSETS.heroFallbacks || [])];
-
 export default memo(function Hero({ t }) {
-  const [srcIdx, setSrcIdx] = useState(0);
-  const [upscaledSrc, setUpscaledSrc] = useState('');
+  const [posterLoaded, setPosterLoaded] = useState(false);
+  const [shouldMountVideo, setShouldMountVideo] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
-  const rawSrc = HERO_SOURCES[srcIdx];
+  const sectionRef = useRef(null);
+  const posterRef = useRef(null);
+  const videoRef = useRef(null);
+  const isHeroInViewRef = useRef(true);
+
   const sloganParts = t.hero_slogan_parts || [t.hero_slogan];
 
+  const handlePosterReady = useCallback(() => {
+    setPosterLoaded(true);
+  }, []);
+
+  // Guarantee poster loads & paints FIRST before mounting or streaming the background loop video
   useEffect(() => {
-    let cancelled = false;
-    setUpscaledSrc('');
-
-    // Defer 4K Web Worker upscaler to idle time so initial scroll & animations get 100% frame budget
-    const runUpscale = () => {
-      if (cancelled) return;
-      const vw = window.innerWidth || 1920;
-      const dpr = Math.min(window.devicePixelRatio || 1.25, 1.75);
-      const minTarget = vw <= 820 ? 1280 : 2200;
-      const targetW = Math.min(3200, Math.max(minTarget, Math.round(vw * dpr)));
-      upscaleHeroWithFacialIntegrity(rawSrc, targetW).then((hdBlobUrl) => {
-        if (!cancelled && hdBlobUrl) {
-          setUpscaledSrc(hdBlobUrl);
-        }
-      });
-    };
-
-    let idleId = null;
-    let timer = null;
-    if ('requestIdleCallback' in window) {
-      idleId = window.requestIdleCallback(runUpscale, { timeout: 1400 });
-    } else {
-      timer = setTimeout(runUpscale, 650);
+    if (posterRef.current?.complete) {
+      setPosterLoaded(true);
+      return undefined;
     }
+    const fallbackTimer = window.setTimeout(() => {
+      setPosterLoaded(true);
+    }, 1800);
+    return () => window.clearTimeout(fallbackTimer);
+  }, []);
+
+  useEffect(() => {
+    if (!posterLoaded) return undefined;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return undefined;
+
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        setShouldMountVideo(true);
+      });
+    });
 
     return () => {
-      cancelled = true;
-      if (idleId !== null && 'cancelIdleCallback' in window) {
-        window.cancelIdleCallback(idleId);
-      }
-      if (timer !== null) clearTimeout(timer);
+      cancelAnimationFrame(raf1);
+      if (raf2) cancelAnimationFrame(raf2);
     };
-  }, [rawSrc]);
+  }, [posterLoaded]);
 
-  function handleHeroImgError() {
-    setUpscaledSrc('');
-    setSrcIdx((prev) => (prev + 1 < HERO_SOURCES.length ? prev + 1 : prev));
-  }
+  // Pause hero loop cleanly whenever #hero is scrolled off-screen or browser tab is hidden
+  useEffect(() => {
+    if (!shouldMountVideo) return undefined;
+    const secEl = sectionRef.current;
+
+    function syncPlayback() {
+      const vid = videoRef.current;
+      if (!vid) return;
+      if (isHeroInViewRef.current && !document.hidden) {
+        const p = vid.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else {
+        vid.pause();
+      }
+    }
+
+    let obs = null;
+    if (secEl && 'IntersectionObserver' in window) {
+      obs = new IntersectionObserver(
+        (entries) => {
+          if (entries[0]) {
+            isHeroInViewRef.current = entries[0].isIntersecting;
+            syncPlayback();
+          }
+        },
+        { rootMargin: '100px 0px 100px 0px' }
+      );
+      obs.observe(secEl);
+    }
+
+    document.addEventListener('visibilitychange', syncPlayback);
+    return () => {
+      if (obs) obs.disconnect();
+      document.removeEventListener('visibilitychange', syncPlayback);
+    };
+  }, [shouldMountVideo]);
 
   return (
-    <section className="hero" id="hero">
+    <section className="hero" id="hero" ref={sectionRef}>
       <div className="hbg">
+        {/* Step 1: Load & paint static hero-poster.jpg FIRST with high priority */}
         <img
-          src={upscaledSrc || rawSrc}
-          className={upscaledSrc ? 'is-upscaled' : 'is-raw'}
-          alt="Nishinami Yosakoi full team performing Hạc trên lưng rùa at Vietnam Yosakoi Festival 2026"
+          ref={posterRef}
+          src={ASSETS.heroPoster}
+          className="hbg-poster"
+          alt="Nishinami Yosakoi stage performance"
           fetchPriority="high"
-          decoding="async"
-          onError={handleHeroImgError}
+          decoding="sync"
+          onLoad={handlePosterReady}
+          onError={handlePosterReady}
         />
+
+        {/* Step 2: Mount & stream muted stage loop only AFTER poster has painted */}
+        {shouldMountVideo && (
+          <video
+            ref={videoRef}
+            className={`hbg-video ${videoReady ? 'is-ready' : ''}`}
+            poster={ASSETS.heroPoster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            onCanPlay={() => setVideoReady(true)}
+            onPlaying={() => setVideoReady(true)}
+          >
+            <source src={ASSETS.heroVideoWebm} type="video/webm" />
+            <source src={ASSETS.heroVideoMp4} type="video/mp4" />
+          </video>
+        )}
       </div>
-      <div className="hscrim" />
+
+      {/* Clean 50% Navy Dim Scrim */}
+      <div className="hscrim" aria-hidden="true" />
 
       <KasumiCloud className="h-cloud-l" variant="gold" shape="zuiun-wing" />
       <KasumiCloud className="h-cloud-r" variant="light" shape="suyari-a" flip />

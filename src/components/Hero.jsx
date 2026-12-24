@@ -112,7 +112,6 @@ export default memo(function Hero({ t }) {
             onCanPlay={() => setVideoReady(true)}
             onPlaying={() => setVideoReady(true)}
           >
-            <source src={ASSETS.heroVideoWebm} type="video/webm" />
             <source src={ASSETS.heroVideoMp4} type="video/mp4" />
           </video>
         )}

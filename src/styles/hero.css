@@ -24,6 +24,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center 46%;
+  filter: contrast(1.03) saturate(1.03);
 }
 
 .hbg-poster {
@@ -41,7 +42,7 @@
   opacity: 1;
 }
 
-/* Lightened Hero Scrim — Stage Dancers Remain Bright; Text Lockup Has Localized Cushion */
+/* Clean ~48-50% Navy Dim Scrim — Masks 666px Upscale Softness While Preserving Stage Lighting */
 .hscrim {
   position: absolute;
   inset: 0;
@@ -49,10 +50,10 @@
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(5, 11, 31, 0.42) 0%,
-    rgba(5, 11, 31, 0.24) 30%,
-    rgba(5, 11, 31, 0.18) 64%,
-    rgba(5, 11, 31, 0.68) 91%,
+    rgba(5, 11, 31, 0.55) 0%,
+    rgba(5, 11, 31, 0.48) 24%,
+    rgba(5, 11, 31, 0.48) 76%,
+    rgba(5, 11, 31, 0.84) 94%,
     var(--s950) 100%
   );
 }
@@ -78,7 +79,7 @@
   padding: var(--sp-2) var(--sp-4);
 }
 
-/* Localized Dark Contrast Cushion Strictly Behind Hero Text & CTAs */
+/* Subtle Contrast Cushion Behind Hero Text & CTAs (Balanced with 48-50% Scrim) */
 .htop::before {
   content: "";
   position: absolute;
@@ -87,9 +88,8 @@
   pointer-events: none;
   background: radial-gradient(
     ellipse closest-side at 50% 48%,
-    rgba(4, 10, 28, 0.54) 0%,
-    rgba(5, 12, 34, 0.32) 52%,
-    rgba(5, 12, 34, 0.08) 80%,
+    rgba(4, 10, 28, 0.28) 0%,
+    rgba(5, 12, 34, 0.14) 52%,
     rgba(5, 12, 34, 0) 100%
   );
 }

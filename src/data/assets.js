@@ -1,5 +1,4 @@
 import heroPoster from '../assets/hero-poster.jpg';
-import heroVideoWebm from '../assets/hero-loop.webm';
 import heroVideoMp4 from '../assets/hero-loop.mp4';
 import aboutBg2 from '../assets/about_bg_2.jpg';
 import otokonara1 from '../assets/era/otokonara_1.jpg';
@@ -13,7 +12,6 @@ import otokonara4Thumb from '../assets/era/otokonara_4_thumb.webp';
 
 export const ASSETS = {
   heroPoster,
-  heroVideoWebm,
   heroVideoMp4,
   hero: '/images/vyf2.jpg',
   heroFallbacks: [

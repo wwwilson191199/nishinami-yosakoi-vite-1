@@ -19,7 +19,7 @@
     rgba(2, 6, 20, 0.64) 76%,
     rgba(2, 6, 20, 0.34) 85%,
     rgba(2, 6, 20, 0.10) 93%,
-    transparent 100%
+    rgba(2, 6, 20, 0) 100%
   );
   mask-image: linear-gradient(
     to bottom,
@@ -29,7 +29,7 @@
     rgba(2, 6, 20, 0.64) 76%,
     rgba(2, 6, 20, 0.34) 85%,
     rgba(2, 6, 20, 0.10) 93%,
-    transparent 100%
+    rgba(2, 6, 20, 0) 100%
   );
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
@@ -197,13 +197,16 @@
   border-radius: 999px;
   background: radial-gradient(
     ellipse at center,
-    rgba(235, 245, 255, 0.92) 0%,
-    rgba(235, 245, 255, 0.56) 56%,
+    rgba(235, 245, 255, 0.95) 0%,
+    rgba(235, 245, 255, 0.62) 56%,
     rgba(235, 245, 255, 0) 100%
   );
+  z-index: -1;
+}
+
+#repertoire.is-settled .efade::before {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  z-index: -1;
 }
 
 .efade .gmore-btn {

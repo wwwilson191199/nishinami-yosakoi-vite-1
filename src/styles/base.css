@@ -426,23 +426,87 @@ button, input, select, textarea {
   100% { transform: translate3d(-200px, 0, 0); }
 }
 
-/* Subtle First-Time Scroll Reveal (with v52 Multi-Stage #about Reveal) */
-main > section:not(#hero):not(#about),
-#about .ab-stage,
-footer {
+/* First-Time Scroll Reveal — Section Backgrounds Stay 100% Opaque (Prevents Dark Body Bleed / Black Flash on Light Repertoire Section) */
+#about .ab-stage.ab-head .eye,
+#about .ab-stage.ab-head .st,
+#about .ab-stage.ab-head .ab-lead,
+#about .ab-stage.ab-side-quote,
+#about .ab-stage.ab-milestones .ab-ms-eye,
+#about .ab-stage.ab-milestones .ab-stats,
+#about .ab-stage.ab-pillars .ab-pillar,
+main > section:not(#hero):not(#about) .eye,
+main > section:not(#hero):not(#about) .st,
+main > section:not(#hero):not(#about) .ss,
+main > section:not(#hero):not(#about) .fbar .fc,
+main > section:not(#hero):not(#about) .htl-hint,
+main > section:not(#hero):not(#about) .gviewer,
+main > section:not(#hero):not(#about) .ecard,
+main > section:not(#hero):not(#about) .efade,
+main > section:not(#hero):not(#about) .htl-stage,
+main > section:not(#hero):not(#about) .htl-slot,
+main > section:not(#hero):not(#about) .cstrip .cbox,
+main > section:not(#hero):not(#about) .fcard,
+main > section:not(#hero):not(#about) .fgr,
+main > section:not(#hero):not(#about) .faq-i,
+footer .fin {
   opacity: 0;
   transform: translate3d(0, 16px, 0);
   transition:
     opacity var(--dur-reveal) var(--ease-reveal),
-    transform var(--dur-reveal) var(--ease-reveal);
+    transform var(--dur-reveal) var(--ease-reveal),
+    background-color var(--dur-contrast) var(--ease-contrast),
+    color var(--dur-btn) var(--ease-contrast),
+    border-color var(--dur-contrast) var(--ease-contrast),
+    box-shadow var(--dur-contrast) var(--ease-contrast);
 }
 
-main > section:not(#hero):not(#about).is-inview,
-#about .ab-stage.is-inview,
-footer.is-inview {
+#about .ab-stage.is-inview.ab-head .eye,
+#about .ab-stage.is-inview.ab-head .st,
+#about .ab-stage.is-inview.ab-head .ab-lead,
+#about .ab-stage.is-inview.ab-side-quote,
+#about .ab-stage.is-inview.ab-milestones .ab-ms-eye,
+#about .ab-stage.is-inview.ab-milestones .ab-stats,
+#about .ab-stage.is-inview.ab-pillars .ab-pillar,
+main > section:not(#hero):not(#about).is-inview .eye,
+main > section:not(#hero):not(#about).is-inview .st,
+main > section:not(#hero):not(#about).is-inview .ss,
+main > section:not(#hero):not(#about).is-inview .fbar .fc,
+main > section:not(#hero):not(#about).is-inview .htl-hint,
+main > section:not(#hero):not(#about).is-inview .gviewer,
+main > section:not(#hero):not(#about).is-inview .ecard,
+main > section:not(#hero):not(#about).is-inview .efade,
+main > section:not(#hero):not(#about).is-inview .htl-stage,
+main > section:not(#hero):not(#about).is-inview .htl-slot,
+main > section:not(#hero):not(#about).is-inview .cstrip .cbox,
+main > section:not(#hero):not(#about).is-inview .fcard,
+main > section:not(#hero):not(#about).is-inview .fgr,
+main > section:not(#hero):not(#about).is-inview .faq-i,
+footer.is-inview .fin {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
+
+/* Stagger delays during first-time arrival (:not(.is-settled)) */
+#about .ab-stage.ab-head.is-inview:not(.is-settled) .eye { transition-delay: 0.04s; }
+#about .ab-stage.ab-head.is-inview:not(.is-settled) .st { transition-delay: 0.12s; }
+#about .ab-stage.ab-head.is-inview:not(.is-settled) .ab-lead { transition-delay: 0.20s; }
+#about .ab-stage.ab-milestones.is-inview:not(.is-settled) .ab-stats { transition-delay: 0.12s; }
+#about .ab-stage.ab-pillars.is-inview:not(.is-settled) .ab-pillar:nth-child(2) { transition-delay: 0.10s; }
+#about .ab-stage.ab-pillars.is-inview:not(.is-settled) .ab-pillar:nth-child(3) { transition-delay: 0.20s; }
+
+main > section:not(#hero):not(#about).is-inview:not(.is-settled) .eye { transition-delay: 0.04s; }
+main > section:not(#hero):not(#about).is-inview:not(.is-settled) .st { transition-delay: 0.12s; }
+main > section:not(#hero):not(#about).is-inview:not(.is-settled) .ss { transition-delay: 0.18s; }
+main > section:not(#hero):not(#about).is-inview:not(.is-settled) .ecard:nth-child(1),
+main > section:not(#hero):not(#about).is-inview:not(.is-settled) .gviewer,
+main > section:not(#hero):not(#about).is-inview:not(.is-settled) .htl-stage,
+main > section:not(#hero):not(#about).is-inview:not(.is-settled) .fcard { transition-delay: 0.22s; }
+main > section:not(#hero):not(#about).is-inview:not(.is-settled) .ecard:nth-child(2),
+main > section:not(#hero):not(#about).is-inview:not(.is-settled) .htl-slot:nth-child(2) { transition-delay: 0.30s; }
+main > section:not(#hero):not(#about).is-inview:not(.is-settled) .ecard:nth-child(3),
+main > section:not(#hero):not(#about).is-inview:not(.is-settled) .htl-slot:nth-child(3) { transition-delay: 0.38s; }
+main > section:not(#hero):not(#about).is-inview:not(.is-settled) .ecard:nth-child(n+4),
+main > section:not(#hero):not(#about).is-inview:not(.is-settled) .efade { transition-delay: 0.42s; }
 
 @media (max-width: 900px) {
   .sec-fit {
@@ -471,9 +535,23 @@ footer.is-inview {
   .wv-garland-sparkles {
     animation: none !important;
   }
-  main > section:not(#hero):not(#about),
   #about .ab-stage,
-  footer {
+  #about .ab-stage *,
+  main > section:not(#hero):not(#about) .eye,
+  main > section:not(#hero):not(#about) .st,
+  main > section:not(#hero):not(#about) .ss,
+  main > section:not(#hero):not(#about) .fbar .fc,
+  main > section:not(#hero):not(#about) .htl-hint,
+  main > section:not(#hero):not(#about) .gviewer,
+  main > section:not(#hero):not(#about) .ecard,
+  main > section:not(#hero):not(#about) .efade,
+  main > section:not(#hero):not(#about) .htl-stage,
+  main > section:not(#hero):not(#about) .htl-slot,
+  main > section:not(#hero):not(#about) .cstrip .cbox,
+  main > section:not(#hero):not(#about) .fcard,
+  main > section:not(#hero):not(#about) .fgr,
+  main > section:not(#hero):not(#about) .faq-i,
+  footer .fin {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

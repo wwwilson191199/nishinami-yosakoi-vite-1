@@ -369,6 +369,8 @@ export default function App() {
       // Allow horizontal wheel/trackpad swipe on the horizontal Festivals timeline
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) return;
 
+      if (e.target?.closest?.('.rvp-pop')) return;
+
       const tag = e.target?.tagName;
       if (tag === 'TEXTAREA') {
         const ta = e.target;

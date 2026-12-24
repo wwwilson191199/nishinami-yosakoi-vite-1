@@ -241,8 +241,8 @@ export const FESTIVALS = [
       vi: 'Yosakoi Summer Festival 2026'
     },
     location: {
-      en: 'Hanoi, Vietnam',
-      vi: 'Hà Nội, Việt Nam'
+      en: 'Pont de Long Bien Walking Street · Hanoi, Vietnam',
+      vi: 'Phố đi bộ Pont de Long Biên · Hà Nội, Việt Nam'
     },
     note: {
       en: 'Bright early-summer festival showcase of “Hạc trên lưng Rùa” under favorable skies with fellow Hanoi Yosakoi teams.',
@@ -284,7 +284,7 @@ export const FESTIVALS = [
       vi: 'Hai ngày hội tưng bừng cuối tháng 04/2026 đánh dấu màn trình diễn “Hạc trên lưng Rùa” đầy cảm xúc của Nishinami tại Liên hoan Yosakoi Việt Nam 2026 cùng các đội Yosakoi đến từ Nhật Bản, Thái Lan và mọi miền Việt Nam, được ghi lại qua ống kính của anh Minh Đức và anh Nam.'
     },
     images: [ASSETS.festivals.vyf2, ASSETS.festivals.vyf3],
-    link: 'https://www.youtube.com/watch?v=mbg4VDIXinY'
+    link: 'https://www.youtube.com/watch?v=mbg4VDlXinY'
   },
   {
     id: 'vyf_2025',

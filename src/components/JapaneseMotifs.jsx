@@ -3,25 +3,25 @@ import { memo, useId } from 'react';
 function getCloudPalette(variant) {
   if (variant === 'navy') {
     return {
-      fillA: 'rgba(14, 165, 233, 0.09)',
-      fillB: 'rgba(23, 54, 120, 0.04)',
-      strokeMain: 'rgba(23, 54, 120, 0.36)',
-      strokeAccent: 'rgba(217, 155, 38, 0.44)'
+      fillA: 'rgba(14, 165, 233, 0.05)',
+      fillB: 'rgba(23, 54, 120, 0.02)',
+      strokeMain: 'rgba(23, 54, 120, 0.22)',
+      strokeAccent: 'rgba(217, 155, 38, 0.28)'
     };
   }
   if (variant === 'gold') {
     return {
-      fillA: 'rgba(253, 224, 141, 0.08)',
-      fillB: 'rgba(56, 189, 248, 0.04)',
-      strokeMain: 'rgba(245, 196, 81, 0.52)',
-      strokeAccent: 'rgba(253, 224, 141, 0.38)'
+      fillA: 'rgba(253, 224, 141, 0.05)',
+      fillB: 'rgba(56, 189, 248, 0.02)',
+      strokeMain: 'rgba(245, 196, 81, 0.34)',
+      strokeAccent: 'rgba(253, 224, 141, 0.24)'
     };
   }
   return {
-    fillA: 'rgba(147, 197, 253, 0.09)',
-    fillB: 'rgba(56, 189, 248, 0.03)',
-    strokeMain: 'rgba(147, 197, 253, 0.46)',
-    strokeAccent: 'rgba(253, 224, 141, 0.36)'
+    fillA: 'rgba(147, 197, 253, 0.05)',
+    fillB: 'rgba(56, 189, 248, 0.02)',
+    strokeMain: 'rgba(147, 197, 253, 0.28)',
+    strokeAccent: 'rgba(253, 224, 141, 0.22)'
   };
 }
 

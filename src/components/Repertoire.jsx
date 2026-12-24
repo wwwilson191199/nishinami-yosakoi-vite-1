@@ -246,7 +246,7 @@ export default memo(function Repertoire({ lang, t, onOpenModal, onNavigate }) {
                 return (
                   <article
                     key={dance.id}
-                    className="cl ecard"
+                    className={`cl ecard ${isMenuOpen ? 'is-active' : ''}`}
                     onClick={() => {
                       setOpenMenuDanceId(null);
                       onOpenModal({

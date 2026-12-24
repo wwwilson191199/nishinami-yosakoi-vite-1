@@ -1676,46 +1676,95 @@ button, input, select, textarea {
   position: relative;
   width: 100%;
   max-width: 960px;
-  margin: 0.9rem auto 0;
-  overflow: hidden;
+  margin: 1rem auto 0;
+  overflow: visible;
   border-radius: 20px;
-  border: 1.5px solid transparent;
+  border: 2px solid transparent;
   background:
-    linear-gradient(160deg, #07122e 0%, #030716 100%) padding-box,
+    linear-gradient(180deg, #071330 0%, #040a1d 100%) padding-box,
     linear-gradient(
       135deg,
-      rgba(253, 224, 141, 0.84) 0%,
-      rgba(56, 189, 248, 0.48) 36%,
-      rgba(147, 197, 253, 0.34) 64%,
-      rgba(245, 196, 81, 0.84) 100%
+      #fff7d6 0%,
+      #f5c451 20%,
+      rgba(125, 211, 252, 0.78) 50%,
+      #f5c451 80%,
+      #fff7d6 100%
     ) border-box;
   box-shadow:
+    0 0 0 1px rgba(253, 230, 138, 0.22),
     0 20px 44px rgba(2, 6, 23, 0.72),
-    0 0 26px rgba(56, 189, 248, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  contain: layout paint;
+    0 0 28px rgba(56, 189, 248, 0.16),
+    0 0 18px rgba(245, 196, 81, 0.14);
+  contain: layout;
   transition: box-shadow var(--dur-contrast) var(--ease-contrast);
 }
 
 .gviewer:hover {
   box-shadow:
+    0 0 0 1px rgba(255, 247, 214, 0.44),
     0 20px 46px rgba(2, 6, 23, 0.76),
-    0 0 26px 3px rgba(245, 196, 81, 0.24),
-    0 0 42px 5px rgba(56, 189, 248, 0.18),
-    inset 0 1px 0 rgba(255, 248, 214, 0.26);
+    0 0 28px 3px rgba(245, 196, 81, 0.28),
+    0 0 44px 6px rgba(56, 189, 248, 0.20);
+}
+
+/* Outer-Perimeter Kanagu Corner Mounts & Top/Bottom Rim Clasps (Zero Inner Overlap) */
+.gcorner {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  z-index: 7;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(245, 196, 81, 0.36));
+}
+
+.gcorner.is-tl {
+  top: -7px;
+  left: -7px;
+}
+
+.gcorner.is-tr {
+  top: -7px;
+  right: -7px;
+  transform: scaleX(-1);
+}
+
+.gcorner.is-bl {
+  bottom: -7px;
+  left: -7px;
+  transform: scaleY(-1);
+}
+
+.gcorner.is-br {
+  bottom: -7px;
+  right: -7px;
+  transform: scale(-1, -1);
+}
+
+.gframe-crest {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 112px;
+  height: 12px;
+  z-index: 7;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(245, 196, 81, 0.4));
+}
+
+.gframe-crest.is-top {
+  top: -7px;
+}
+
+.gframe-crest.is-bot {
+  bottom: -7px;
 }
 
 .gstage {
   position: relative;
   width: 100%;
   height: clamp(300px, 54svh, 500px);
-  background:
-    radial-gradient(
-      ellipse 68% 68% at 50% 52%,
-      rgba(14, 34, 82, 0.46) 0%,
-      rgba(4, 10, 26, 0.96) 72%,
-      #020510 100%
-    );
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(180deg, #071330 0%, #050d24 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1724,51 +1773,6 @@ button, input, select, textarea {
   user-select: none;
   touch-action: pan-y;
   contain: strict;
-}
-
-/* Crisp Architectural Inner Hairline Mat */
-.gstage::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border-radius: 13px;
-  border: 1px solid rgba(253, 224, 141, 0.16);
-  box-shadow: inset 0 0 24px rgba(2, 6, 20, 0.55);
-  pointer-events: none;
-  z-index: 3;
-}
-
-/* 4 Corner Kinpaku Lattice Brackets */
-.gcorner {
-  position: absolute;
-  width: 32px;
-  height: 32px;
-  z-index: 4;
-  pointer-events: none;
-  filter: drop-shadow(0 2px 6px rgba(2, 6, 20, 0.8));
-}
-
-.gcorner.is-tl {
-  top: 7px;
-  left: 7px;
-}
-
-.gcorner.is-tr {
-  top: 7px;
-  right: 7px;
-  transform: scaleX(-1);
-}
-
-.gcorner.is-bl {
-  bottom: 7px;
-  left: 7px;
-  transform: scaleY(-1);
-}
-
-.gcorner.is-br {
-  bottom: 7px;
-  right: 7px;
-  transform: scale(-1, -1);
 }
 
 /* Persistent 2-Slot Pre-Decoded Crossfade Layers */
@@ -2044,8 +2048,9 @@ body.is-gallery-fs-lock {
 .gstrip-wrap {
   position: relative;
   height: 66px;
-  background: linear-gradient(180deg, rgba(6, 14, 38, 0.98) 0%, rgba(3, 7, 20, 0.99) 100%);
-  border-top: 1px solid rgba(253, 224, 141, 0.22);
+  border-radius: 0 0 18px 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(6, 14, 38, 0.96) 0%, rgba(4, 9, 25, 0.99) 100%);
   padding: 6px 0.8rem;
   display: flex;
   align-items: center;
@@ -2177,21 +2182,25 @@ body.is-gallery-fs-lock {
   contain: layout paint;
 }
 
+.gviewer:fullscreen .gcorner,
+.gviewer:-webkit-full-screen .gcorner,
+.gviewer.is-fs .gcorner,
+.gviewer:fullscreen .gframe-crest,
+.gviewer:-webkit-full-screen .gframe-crest,
+.gviewer.is-fs .gframe-crest {
+  display: none;
+}
+
 .gviewer:fullscreen .gstage,
 .gviewer:-webkit-full-screen .gstage,
 .gviewer.is-fs .gstage {
   flex: 1 1 0%;
   min-height: 0;
   height: auto;
+  border-radius: 0;
   cursor: default;
   contain: layout paint;
-  background:
-    radial-gradient(
-      ellipse 72% 72% at 50% 52%,
-      rgba(12, 30, 74, 0.36) 0%,
-      rgba(3, 8, 22, 0.97) 74%,
-      #01030a 100%
-    );
+  background: linear-gradient(180deg, #050d24 0%, #020510 100%);
 }
 
 .gviewer:fullscreen .gstage-nav,
@@ -2218,6 +2227,7 @@ body.is-gallery-fs-lock {
 .gviewer.is-fs .gstrip-wrap {
   flex: 0 0 76px;
   height: 76px;
+  border-radius: 0;
   padding: 6px 1.1rem max(6px, env(safe-area-inset-bottom));
   background: linear-gradient(180deg, rgba(5, 12, 34, 0.98) 0%, #020510 100%);
 }
@@ -3723,9 +3733,8 @@ footer.is-inview:not(.is-settled) p { transition-delay: 0.20s; }
   .gstage {
     height: clamp(240px, 44svh, 340px);
   }
-  .gcorner {
-    width: 24px;
-    height: 24px;
+  .gframe-crest {
+    width: 88px;
   }
   .gmeta-row {
     left: 2.9rem;

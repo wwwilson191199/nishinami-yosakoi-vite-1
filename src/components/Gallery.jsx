@@ -24,36 +24,69 @@ function getActiveFullscreenEl() {
 }
 
 /**
- * Corner Kinpaku-Gold & Sky-Crystal Lattice Bracket (Kanagu Filigree)
+ * Outer-Perimeter Kinpaku-Gold & Sky-Crystal Kanagu Corner Mount
+ * Geometry hugs .gviewer's 20px outer border-radius (center 25,25; radii >= 19px)
+ * so 100% of the ornament lives on/outside the outer border with zero inner intrusion.
  */
 const GalleryCornerFiligree = memo(function GalleryCornerFiligree({ pos }) {
   return (
     <svg
       className={`gcorner ${pos}`}
-      viewBox="0 0 40 40"
+      viewBox="0 0 48 48"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* Outer sky-crystal halo arc (3.5px outside outer border) */}
+      <path
+        d="M 2.5 39 V 25 A 22.5 22.5 0 0 1 25 2.5 H 39"
+        stroke="#7dd3fc"
+        strokeOpacity="0.72"
+        strokeWidth="1.15"
+        strokeLinecap="round"
+      />
+      {/* Main Kinpaku-gold clasp hugging the 2px outer border centerline */}
+      <path
+        d="M 6 44 V 25 A 19 19 0 0 1 25 6 H 44"
+        stroke="#fde68a"
+        strokeOpacity="0.96"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+      />
+      {/* Outer 45-degree corner star jewel */}
+      <path
+        d="M 8.8 5.2 Q 8.8 8.8 12.4 8.8 Q 8.8 8.8 8.8 12.4 Q 8.8 8.8 5.2 8.8 Q 8.8 8.8 8.8 5.2 Z"
+        fill="#fff7d6"
+      />
+      <circle cx="39" cy="2.5" r="1.4" fill="#fde68a" />
+      <circle cx="2.5" cy="39" r="1.4" fill="#7dd3fc" />
+    </svg>
+  );
+});
+
+/**
+ * Top & Bottom Center Outer-Rim Filigree Clasp
+ */
+const GalleryOuterCrest = memo(function GalleryOuterCrest({ pos }) {
+  return (
+    <svg
+      className={`gframe-crest ${pos}`}
+      viewBox="0 0 112 12"
       fill="none"
       aria-hidden="true"
     >
       <path
-        d="M 2 35 V 9 C 2 5.134 5.134 2 9 2 H 35"
+        d="M 6 6 H 44 M 68 6 H 106"
         stroke="#fde68a"
-        strokeOpacity="0.86"
+        strokeOpacity="0.88"
         strokeWidth="1.5"
         strokeLinecap="round"
       />
+      <circle cx="47.5" cy="6" r="1.35" fill="#7dd3fc" />
+      <circle cx="64.5" cy="6" r="1.35" fill="#7dd3fc" />
       <path
-        d="M 6.5 26 V 11.5 C 6.5 8.739 8.739 6.5 11.5 6.5 H 26"
-        stroke="#7dd3fc"
-        strokeOpacity="0.62"
-        strokeWidth="1.05"
-        strokeLinecap="round"
+        d="M 56 1.2 Q 56 6 60.8 6 Q 56 6 56 10.8 Q 56 6 51.2 6 Q 56 6 56 1.2 Z"
+        fill="#fff7d6"
       />
-      <path
-        d="M 10.5 6.8 Q 10.5 10.5 14.2 10.5 Q 10.5 10.5 10.5 14.2 Q 10.5 10.5 6.8 10.5 Q 10.5 10.5 10.5 6.8 Z"
-        fill="#fde68a"
-      />
-      <circle cx="35" cy="2" r="1.45" fill="#fde68a" />
-      <circle cx="2" cy="35" r="1.45" fill="#7dd3fc" />
     </svg>
   );
 });
@@ -653,7 +686,15 @@ export default memo(function Gallery({
           aria-roledescription="carousel"
           aria-label={t.gal_title}
         >
-          {/* Main Stage: Locked Box Geometry + Persistent 2-Slot Decoded Crossfade */}
+          {/* Stylized Outer-Border-Only Kinpaku Corner Mounts & Rim Crests */}
+          <GalleryCornerFiligree pos="is-tl" />
+          <GalleryCornerFiligree pos="is-tr" />
+          <GalleryCornerFiligree pos="is-bl" />
+          <GalleryCornerFiligree pos="is-br" />
+          <GalleryOuterCrest pos="is-top" />
+          <GalleryOuterCrest pos="is-bot" />
+
+          {/* Main Stage: Clean Borderless Inner Canvas + Persistent 2-Slot Decoded Crossfade */}
           <div
             className="gstage"
             onPointerDown={onStagePointerDown}
@@ -664,11 +705,6 @@ export default memo(function Gallery({
             }}
             onClick={handleStageClick}
           >
-            {/* 4 Stylized Kinpaku Corner Lattice Brackets */}
-            <GalleryCornerFiligree pos="is-tl" />
-            <GalleryCornerFiligree pos="is-tr" />
-            <GalleryCornerFiligree pos="is-bl" />
-            <GalleryCornerFiligree pos="is-br" />
 
             {/* Whole-Pixel Flex-Centered Low-Opacity Frosted Metadata Pillbox */}
             <div className="gmeta-row">

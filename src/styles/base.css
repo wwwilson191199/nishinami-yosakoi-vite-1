@@ -430,7 +430,8 @@ button, input, select, textarea {
 #about .ab-stage.ab-head .eye,
 #about .ab-stage.ab-head .st,
 #about .ab-stage.ab-head .ab-lead,
-#about .ab-stage.ab-side-quote,
+#about .ab-stage.ab-pair .ab-pair-media,
+#about .ab-stage.ab-pair .ab-pair-quote,
 #about .ab-stage.ab-milestones .ab-ms-eye,
 #about .ab-stage.ab-milestones .ab-stats,
 #about .ab-stage.ab-pillars .ab-pillar,
@@ -463,7 +464,8 @@ footer .fin {
 #about .ab-stage.is-inview.ab-head .eye,
 #about .ab-stage.is-inview.ab-head .st,
 #about .ab-stage.is-inview.ab-head .ab-lead,
-#about .ab-stage.is-inview.ab-side-quote,
+#about .ab-stage.is-inview.ab-pair .ab-pair-media,
+#about .ab-stage.is-inview.ab-pair .ab-pair-quote,
 #about .ab-stage.is-inview.ab-milestones .ab-ms-eye,
 #about .ab-stage.is-inview.ab-milestones .ab-stats,
 #about .ab-stage.is-inview.ab-pillars .ab-pillar,
@@ -490,6 +492,7 @@ footer.is-inview .fin {
 #about .ab-stage.ab-head.is-inview:not(.is-settled) .eye { transition-delay: 0.04s; }
 #about .ab-stage.ab-head.is-inview:not(.is-settled) .st { transition-delay: 0.12s; }
 #about .ab-stage.ab-head.is-inview:not(.is-settled) .ab-lead { transition-delay: 0.20s; }
+#about .ab-stage.ab-pair.is-inview:not(.is-settled) .ab-pair-quote { transition-delay: 0.14s; }
 #about .ab-stage.ab-milestones.is-inview:not(.is-settled) .ab-stats { transition-delay: 0.12s; }
 #about .ab-stage.ab-pillars.is-inview:not(.is-settled) .ab-pillar:nth-child(2) { transition-delay: 0.10s; }
 #about .ab-stage.ab-pillars.is-inview:not(.is-settled) .ab-pillar:nth-child(3) { transition-delay: 0.20s; }

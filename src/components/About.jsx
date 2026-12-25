@@ -1,41 +1,89 @@
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { ASSETS } from '../data/assets';
 import { REPERTOIRE } from '../data/repertoire';
-import { handleImageFallback } from '../utils/imageFallback';
+import { FALLBACK_DATA_URI } from '../utils/imageFallback';
+
+function AboutStoryMedia({ src, fallbackA, fallbackB, imgPos }) {
+  const [resolvedSrc, setResolvedSrc] = useState(src);
+  const [step, setStep] = useState(0);
+
+  function handleError() {
+    if (step === 0 && fallbackA && resolvedSrc !== fallbackA) {
+      setStep(1);
+      setResolvedSrc(fallbackA);
+    } else if (step <= 1 && fallbackB && resolvedSrc !== fallbackB) {
+      setStep(2);
+      setResolvedSrc(fallbackB);
+    } else if (step < 3) {
+      setStep(3);
+      setResolvedSrc(FALLBACK_DATA_URI);
+    }
+  }
+
+  const posStyle = imgPos ? { objectPosition: imgPos } : undefined;
+
+  return (
+    <div className="ab-pair-media" aria-hidden="true">
+      <img
+        className="ab-media-sharp"
+        src={resolvedSrc}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        style={posStyle}
+        onError={handleError}
+      />
+      <img
+        className="ab-media-blur"
+        src={resolvedSrc}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        style={posStyle}
+      />
+      <div className="ab-media-dim" />
+    </div>
+  );
+}
 
 export default memo(function About({ t }) {
-  const quotes = [
-    { id: 'q1', side: 'is-left', text: t.ab_q1, by: t.ab_q1_by },
-    { id: 'q2', side: 'is-right', text: t.ab_q2, by: t.ab_q2_by },
-    { id: 'q3', side: 'is-left', text: t.ab_q3, by: t.ab_q3_by }
+  const stories = [
+    {
+      id: 's1',
+      variant: 'is-photo-left is-p1',
+      src: ASSETS.aboutBg,
+      fallbackA: ASSETS.aboutBg2,
+      fallbackB: FALLBACK_DATA_URI,
+      imgPos: 'center 28%',
+      quote: t.ab_q1,
+      by: t.ab_q1_by
+    },
+    {
+      id: 's2',
+      variant: 'is-photo-right is-p2',
+      src: ASSETS.aboutBg2 || ASSETS.aboutBg,
+      fallbackA: ASSETS.aboutBg,
+      fallbackB: FALLBACK_DATA_URI,
+      imgPos: 'center 20%',
+      quote: t.ab_q2,
+      by: t.ab_q2_by
+    },
+    {
+      id: 's3',
+      variant: 'is-photo-left is-p3',
+      src: ASSETS.aboutBg3,
+      fallbackA: ASSETS.aboutBg3Fallback,
+      fallbackB: ASSETS.aboutBg2,
+      imgPos: 'center 46%',
+      quote: t.ab_q3,
+      by: t.ab_q3_by
+    }
   ];
+
   const danceCountLabel = `${REPERTOIRE.length}+`;
 
   return (
     <section className="ab-sec" id="about" data-expanded="true">
-      {/* Staggered Side-by-Side Dual Photo Stage (Left-Upper & Right-Lower Offset, Lightened Scrim) */}
-      <div className="ab-bg-diptych" aria-hidden="true">
-        <div className="ab-bg-pane is-left">
-          <img
-            src={ASSETS.aboutBg}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            onError={(e) => handleImageFallback(e, ASSETS.aboutBg2)}
-          />
-        </div>
-        <div className="ab-bg-pane is-right">
-          <img
-            src={ASSETS.aboutBg2 || ASSETS.aboutBg}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            onError={(e) => handleImageFallback(e, ASSETS.aboutBg2)}
-          />
-        </div>
-        <div className="ab-scrim" />
-      </div>
-
       <div className="ab-flow">
         {/* Stage 1: Opening Origin & Heritage Header */}
         <div className="c">
@@ -46,13 +94,27 @@ export default memo(function About({ t }) {
           </div>
         </div>
 
-        {/* Stage 2: Detached Side-Rail Quotes Corridor */}
-        <div className="ab-quotes-rail">
-          {quotes.map((q) => (
-            <figure key={q.id} className={`ab-side-quote ${q.side} ab-stage`}>
-              <blockquote className="ab-quote">{q.text}</blockquote>
-              {q.by && <figcaption className="ab-quote-by">{q.by}</figcaption>}
-            </figure>
+        {/* Stage 2: 3 Alternating Staggered Photo + Overlapping Quote Pairs */}
+        <div className="ab-triptych">
+          {stories.map((item) => (
+            <div key={item.id} className={`ab-pair ${item.variant} ab-stage`}>
+              <AboutStoryMedia
+                src={item.src}
+                fallbackA={item.fallbackA}
+                fallbackB={item.fallbackB}
+                imgPos={item.imgPos}
+              />
+
+              <figure className="ab-pair-quote">
+                <blockquote className="ab-quote">{item.quote}</blockquote>
+                {item.by && (
+                  <figcaption className="ab-quote-by">
+                    <span className="ab-quote-rule" aria-hidden="true" />
+                    <span>{item.by}</span>
+                  </figcaption>
+                )}
+              </figure>
+            </div>
           ))}
         </div>
 

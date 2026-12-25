@@ -1,34 +1,45 @@
+/* Full-Viewport Repertoire Showcase (Fits 100svh Below Navbar + Expanded 1320px Grid) */
+#repertoire.sec-fit {
+  --rep-img-h: clamp(146px, 19.4svh, 224px);
+  min-height: calc(100svh - var(--nav));
+  padding: clamp(1.35rem, 2.8svh, 2.6rem) 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#repertoire .c {
+  max-width: 1320px;
+}
+
 .ewrap {
   position: relative;
-  margin-top: var(--sp-4);
+  margin-top: clamp(0.75rem, 1.8svh, 1.25rem);
 }
 
 .eclip {
-  padding: 28px 42px 32px;
-  margin: -28px -42px 0;
+  padding: 24px 38px 30px;
+  margin: -24px -38px 0;
 }
 
+/* Shows 2 Full Rows (6 Cards) Unobstructed + Soft Peek Into Row 3 Behind Show-More Halo */
 .eclip.is-collapsed {
-  max-height: 454px;
+  max-height: calc((2 * var(--rep-img-h)) + 344px);
   overflow: hidden;
   -webkit-mask-image: linear-gradient(
     to bottom,
     rgba(2, 6, 20, 1) 0%,
-    rgba(2, 6, 20, 1) 58%,
-    rgba(2, 6, 20, 0.88) 67%,
-    rgba(2, 6, 20, 0.64) 76%,
-    rgba(2, 6, 20, 0.34) 85%,
-    rgba(2, 6, 20, 0.10) 93%,
+    rgba(2, 6, 20, 1) 82%,
+    rgba(2, 6, 20, 0.84) 88%,
+    rgba(2, 6, 20, 0.44) 94%,
     rgba(2, 6, 20, 0) 100%
   );
   mask-image: linear-gradient(
     to bottom,
     rgba(2, 6, 20, 1) 0%,
-    rgba(2, 6, 20, 1) 58%,
-    rgba(2, 6, 20, 0.88) 67%,
-    rgba(2, 6, 20, 0.64) 76%,
-    rgba(2, 6, 20, 0.34) 85%,
-    rgba(2, 6, 20, 0.10) 93%,
+    rgba(2, 6, 20, 1) 82%,
+    rgba(2, 6, 20, 0.84) 88%,
+    rgba(2, 6, 20, 0.44) 94%,
     rgba(2, 6, 20, 0) 100%
   );
   -webkit-mask-size: 100% 100%;
@@ -40,7 +51,7 @@
 .egrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-4);
+  gap: 1.15rem;
 }
 
 .ecard {
@@ -60,7 +71,7 @@
 
 .eb {
   position: relative;
-  aspect-ratio: 16 / 9;
+  height: var(--rep-img-h, 204px);
   overflow: hidden;
   background: var(--s900);
 }
@@ -90,16 +101,19 @@
 
 .eb-cnt {
   position: absolute;
-  top: 0.55rem;
-  right: 0.65rem;
+  top: 0.58rem;
+  right: 0.72rem;
   z-index: 3;
-  padding: 0.12rem 0.48rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32em 0.76em;
   border-radius: 999px;
   background: var(--glass-dark);
   border: 1px solid var(--glass-border-hi);
   color: var(--gold-l);
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   font-weight: 700;
+  line-height: 1.38;
 }
 
 .ebs {
@@ -108,38 +122,46 @@
   z-index: 2;
   background: linear-gradient(
     180deg,
-    rgba(5, 13, 38, 0.34) 0%,
-    rgba(5, 13, 38, 0) 38%,
+    rgba(5, 13, 38, 0.36) 0%,
+    rgba(5, 13, 38, 0) 40%,
     rgba(5, 13, 38, 0) 100%
   );
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 0.4rem;
-  padding: 0.65rem 0.8rem 0.9rem;
+  padding: 0.58rem 0.72rem 0.85rem;
 }
 
-/* Reduced Size of Upper-Left Tag in Repertoire Cards */
+/* Compact Upper-Left Tag — Proportional em Pill Padding so Vietnamese Diacritics Never Clip */
 .ebs .gcat {
   margin: 0;
-  padding: 0.11rem 0.44rem;
-  font-size: 0.6rem;
-  line-height: 1.25;
-  letter-spacing: 0.035em;
-  background: var(--glass-dark);
+  max-width: calc(100% - 4.5rem);
+  padding: 0.36em 0.84em;
+  font-size: 0.6875rem;
+  line-height: 1.42;
+  letter-spacing: 0.03em;
+  background: rgba(5, 13, 34, 0.86);
   border-color: var(--glass-border-hi);
+  box-shadow: 0 3px 10px rgba(2, 6, 20, 0.28);
 }
 
 .ey {
-  padding: 0.13rem 0.5rem;
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32em 0.78em;
   border-radius: 999px;
-  background: var(--glass-dark);
-  border: 1px solid rgba(245, 196, 81, 0.42);
+  background: rgba(5, 13, 34, 0.86);
+  border: 1px solid rgba(245, 196, 81, 0.44);
   color: var(--gold-l);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 700;
+  line-height: 1.38;
   white-space: nowrap;
   flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(2, 6, 20, 0.28);
 }
 
 .ebody {
@@ -561,16 +583,31 @@
 }
 
 @media (max-width: 1000px) {
+  #repertoire.sec-fit {
+    --rep-img-h: clamp(160px, 21svh, 210px);
+  }
   .egrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* On 2-column tablets, 6 visible cards form 3 rows */
+  .eclip.is-collapsed {
+    max-height: calc((3 * var(--rep-img-h)) + 470px);
   }
 }
 
 @media (max-width: 560px) {
+  #repertoire.sec-fit {
+    min-height: auto;
+    padding: var(--sp-7) 0;
+  }
+  .eb {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
   .egrid {
     grid-template-columns: 1fr;
   }
   .eclip.is-collapsed {
-    max-height: 550px;
+    max-height: 980px;
   }
 }

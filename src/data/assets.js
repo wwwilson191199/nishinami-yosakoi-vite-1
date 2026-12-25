@@ -1,6 +1,7 @@
 import heroPoster from '../assets/hero-poster.jpg';
 import heroVideoMp4 from '../assets/hero-loop.mp4';
 import aboutBg2 from '../assets/about_bg_2.jpg';
+import aboutBg3 from '../assets/about_bg_3.jpg';
 import otokonara1 from '../assets/era/otokonara_1.jpg';
 import otokonara2 from '../assets/era/otokonara_2.jpg';
 import otokonara3 from '../assets/era/otokonara_3.jpg';
@@ -29,8 +30,8 @@ export const ASSETS = {
   teamPortrait: pub('/images/hero.jpg'),
   aboutBg: pub('/images/about_bg.jpg'),
   aboutBg2,
-  aboutBg3: pub('/images/hero.jpg'),
-  aboutBg3Fallback: pub('/images/festivals/super1.jpg'),
+  aboutBg3,
+  aboutBg3Fallback: pub('/images/festivals/super4.jpg'),
   crest: pub('/images/crest.png'),
   emblem: pub('/images/emblem.png'),
   era: {

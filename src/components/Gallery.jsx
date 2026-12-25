@@ -602,17 +602,17 @@ export default memo(function Gallery({
     const isFestPhoto = activeItem.category === 'fest26';
     const subText = activeItem.subtitle ? activeItem.subtitle[lang] : '';
     onOpenModal({
+      isGalleryPreview: true,
       image: activeItem.image,
       fallbackImage: activeItem.fallbackImage,
       images: activeItem.images || [activeItem.image],
       initialIndex: activeItem.initialIndex || 0,
       badge: activeItem.badge ? activeItem.badge[lang] : '',
-      meta: !isFestPhoto ? subText : '',
+      subtitle: !isFestPhoto ? subText : '',
       title: activeItem.title[lang],
       location: isFestPhoto ? subText : '',
       credit: activeItem.credit ? activeItem.credit[lang] : '',
-      description: activeItem.description ? activeItem.description[lang] : '',
-      link: activeItem.link
+      description: activeItem.description ? activeItem.description[lang] : ''
     });
   }
 

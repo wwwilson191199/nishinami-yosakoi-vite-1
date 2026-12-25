@@ -129,12 +129,21 @@ export default memo(function Modal({ item, onClose, t }) {
 
   const activeSrc = images[idx] || item?.image;
   const isPlayingEmbed = Boolean(showVideo && parsedYt?.videoId);
+  const isGalleryPreview = Boolean(item?.isGalleryPreview && !isPlayingEmbed);
 
   const embedSrc = isPlayingEmbed
     ? `https://www.youtube-nocookie.com/embed/${parsedYt.videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1${
         parsedYt.startSeconds > 0 ? `&start=${parsedYt.startSeconds}` : ''
       }`
     : '';
+
+  const showActionRow =
+    !isGalleryPreview &&
+    Boolean(
+      (parsedYt && !isPlayingEmbed) ||
+        (isPlayingEmbed && images.length > 0) ||
+        item?.link
+    );
 
   return (
     <div
@@ -145,7 +154,9 @@ export default memo(function Modal({ item, onClose, t }) {
       {item && (
         <div
           ref={dialogRef}
-          className={`mdg ${isPlayingEmbed ? 'is-video' : ''}`}
+          className={`mdg ${isPlayingEmbed ? 'is-video' : ''} ${
+            isGalleryPreview ? 'is-gallery-preview' : ''
+          }`}
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-title"
@@ -179,7 +190,13 @@ export default memo(function Modal({ item, onClose, t }) {
                 <img
                   src={activeSrc}
                   alt={item.title}
-                  onError={(e) => handleImageFallback(e, item.fallbackImage || ASSETS.aboutBg2, ASSETS.aboutBg2)}
+                  onError={(e) =>
+                    handleImageFallback(
+                      e,
+                      item.fallbackImage || ASSETS.aboutBg2,
+                      ASSETS.aboutBg2
+                    )
+                  }
                 />
 
                 {images.length > 1 && (
@@ -224,7 +241,13 @@ export default memo(function Modal({ item, onClose, t }) {
                       <img
                         src={src}
                         alt={`${item.title} ${i + 1}`}
-                        onError={(e) => handleImageFallback(e, item.fallbackImage || ASSETS.aboutBg2, ASSETS.aboutBg2)}
+                        onError={(e) =>
+                          handleImageFallback(
+                            e,
+                            item.fallbackImage || ASSETS.aboutBg2,
+                            ASSETS.aboutBg2
+                          )
+                        }
                       />
                     </button>
                   ))}
@@ -233,63 +256,94 @@ export default memo(function Modal({ item, onClose, t }) {
             </>
           )}
 
-          <div className={`mbody ${isPlayingEmbed ? 'is-video-body' : ''}`}>
-            <div className="mmeta-main">
-              <div className="mmeta-top">
-                <span className="gcat mcat">{item.badge}</span>
-                {item.meta && <span className="mmeta-tag">· {item.meta}</span>}
+          {isGalleryPreview ? (
+            <div className="mbody is-gallery-body">
+              <div className="mgal-head">
+                <div className="mmeta-top">
+                  {item.badge && <span className="gcat mcat">{item.badge}</span>}
+                  {item.credit && <span className="mcredit-inline">📷 {item.credit}</span>}
+                </div>
+
+                <h3 className="mtitle" id="modal-title">
+                  {item.title}
+                </h3>
+
+                {(item.subtitle || item.location || item.meta) && (
+                  <div className="mgal-subrow">
+                    {item.subtitle && <span className="mgal-sub">{item.subtitle}</span>}
+                    {item.location && <span className="mgal-loc">📍 {item.location}</span>}
+                    {item.meta && <span className="mmeta-tag">{item.meta}</span>}
+                  </div>
+                )}
               </div>
 
-              <h3 className="mtitle" id="modal-title">
-                {item.title}
-              </h3>
-
-              {!isPlayingEmbed && item.location && (
-                <div className="mloc">📍 {item.location}</div>
-              )}
-
-              {!isPlayingEmbed && item.credit && (
-                <div className="mcredit">📷 {item.credit}</div>
-              )}
-
-              {!isPlayingEmbed && item.description && (
-                <p className="mdesc">{item.description}</p>
+              {item.description && (
+                <div className="mgal-desc">
+                  <p className="mdesc">{item.description}</p>
+                </div>
               )}
             </div>
+          ) : (
+            <div className={`mbody ${isPlayingEmbed ? 'is-video-body' : ''}`}>
+              <div className="mmeta-main">
+                <div className="mmeta-top">
+                  <span className="gcat mcat">{item.badge}</span>
+                  {item.meta && <span className="mmeta-tag">· {item.meta}</span>}
+                </div>
 
-            <div className="mactions">
-              {parsedYt && !isPlayingEmbed && (
-                <button
-                  type="button"
-                  className="btn btn-g btn-sm"
-                  onClick={() => setShowVideo(true)}
-                >
-                  {t.m_play_here}
-                </button>
-              )}
+                <h3 className="mtitle" id="modal-title">
+                  {item.title}
+                </h3>
 
-              {isPlayingEmbed && images.length > 0 && (
-                <button
-                  type="button"
-                  className="btn btn-ol btn-sm"
-                  onClick={() => setShowVideo(false)}
-                >
-                  {t.m_view_photos}
-                </button>
-              )}
+                {!isPlayingEmbed && item.location && (
+                  <div className="mloc">📍 {item.location}</div>
+                )}
 
-              {item.link && (
-                <a
-                  href={item.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`btn ${parsedYt ? 'btn-ol' : 'btn-p'} btn-sm`}
-                >
-                  {parsedYt ? t.m_yt_ext : t.m_open}
-                </a>
+                {!isPlayingEmbed && item.credit && (
+                  <div className="mcredit">📷 {item.credit}</div>
+                )}
+
+                {!isPlayingEmbed && item.description && (
+                  <p className="mdesc">{item.description}</p>
+                )}
+              </div>
+
+              {showActionRow && (
+                <div className="mactions">
+                  {parsedYt && !isPlayingEmbed && (
+                    <button
+                      type="button"
+                      className="btn btn-g btn-sm"
+                      onClick={() => setShowVideo(true)}
+                    >
+                      {t.m_play_here}
+                    </button>
+                  )}
+
+                  {isPlayingEmbed && images.length > 0 && (
+                    <button
+                      type="button"
+                      className="btn btn-ol btn-sm"
+                      onClick={() => setShowVideo(false)}
+                    >
+                      {t.m_view_photos}
+                    </button>
+                  )}
+
+                  {item.link && (
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`btn ${parsedYt ? 'btn-ol' : 'btn-p'} btn-sm`}
+                    >
+                      {parsedYt ? t.m_yt_ext : t.m_open}
+                    </a>
+                  )}
+                </div>
               )}
             </div>
-          </div>
+          )}
         </div>
       )}
     </div>

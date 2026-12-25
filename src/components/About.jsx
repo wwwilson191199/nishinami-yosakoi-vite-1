@@ -3,7 +3,7 @@ import { ASSETS } from '../data/assets';
 import { REPERTOIRE } from '../data/repertoire';
 import { FALLBACK_DATA_URI } from '../utils/imageFallback';
 
-function AboutStoryMedia({ src, fallbackA, fallbackB, imgPos, zoomOrigin }) {
+function AboutStoryMedia({ src, fallbackA, fallbackB, imgPos, zoomOrigin, imgTransform }) {
   const [resolvedSrc, setResolvedSrc] = useState(src);
   const [step, setStep] = useState(0);
 
@@ -22,7 +22,8 @@ function AboutStoryMedia({ src, fallbackA, fallbackB, imgPos, zoomOrigin }) {
 
   const imgStyle = {
     objectPosition: imgPos || 'center center',
-    transformOrigin: zoomOrigin || 'center center'
+    transformOrigin: zoomOrigin || 'center center',
+    transform: imgTransform || 'scale(1.22)'
   };
 
   return (
@@ -59,8 +60,9 @@ export default memo(function About({ t }) {
       src: ASSETS.aboutBg,
       fallbackA: ASSETS.aboutBg2,
       fallbackB: FALLBACK_DATA_URI,
-      imgPos: '38% 28%',
-      zoomOrigin: '34% 32%',
+      imgPos: '50% 52%',
+      zoomOrigin: '50% 50%',
+      imgTransform: 'translate3d(-7%, 0, 0) scale(1.24)',
       quote: t.ab_q1,
       by: t.ab_q1_by
     },
@@ -72,17 +74,19 @@ export default memo(function About({ t }) {
       fallbackB: FALLBACK_DATA_URI,
       imgPos: '56% 22%',
       zoomOrigin: '58% 26%',
+      imgTransform: 'scale(1.22)',
       quote: t.ab_q2,
       by: t.ab_q2_by
     },
     {
       id: 's3',
-      sideClass: 'is-photo-left',
+      sideClass: 'is-photo-left is-ensemble',
       src: ASSETS.aboutBg3,
       fallbackA: ASSETS.aboutBg3Fallback,
       fallbackB: ASSETS.aboutBg2,
-      imgPos: '46% 52%',
-      zoomOrigin: '44% 56%',
+      imgPos: '0% 50%',
+      zoomOrigin: '24% 52%',
+      imgTransform: 'scale(1.03)',
       quote: t.ab_q3,
       by: t.ab_q3_by
     }
@@ -112,6 +116,7 @@ export default memo(function About({ t }) {
                 fallbackB={item.fallbackB}
                 imgPos={item.imgPos}
                 zoomOrigin={item.zoomOrigin}
+                imgTransform={item.imgTransform}
               />
 
               <div className="ab-pair-content">

@@ -324,14 +324,17 @@ button, input, select, textarea {
   color: var(--gold-l);
 }
 
-/* Shared Pill Tag Badge (>= 12px) */
+/* Shared Pill Tag Badge — Proportional em Padding & Diacritic-Safe Line Height */
 .gcat {
+  display: inline-flex;
+  align-items: center;
   align-self: flex-start;
-  padding: 0.2rem 0.62rem;
+  padding: 0.34em 0.82em;
   border-radius: 999px;
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.05em;
+  line-height: 1.4;
+  letter-spacing: 0.045em;
   text-transform: uppercase;
   background: var(--glass-dark);
   border: 1px solid var(--glass-border-hi);

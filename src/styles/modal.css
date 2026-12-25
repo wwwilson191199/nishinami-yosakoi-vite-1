@@ -73,6 +73,29 @@ footer {
   flex-direction: column;
 }
 
+/* Wide Theater Image View Pop-Up for Gallery Section */
+.mdg.is-gallery-preview {
+  width: min(1220px, 95vw);
+  max-width: 1220px;
+  max-height: 94svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mdg.is-gallery-preview .mimg {
+  aspect-ratio: auto;
+  flex: 1 1 auto;
+  min-height: 280px;
+  height: clamp(360px, 70svh, 740px);
+}
+
+.mdg.is-gallery-preview .mthumbs {
+  flex-shrink: 0;
+  padding: 0.48rem 1.35rem;
+  justify-content: center;
+}
+
 .mvid {
   position: relative;
   width: 100%;
@@ -276,12 +299,83 @@ footer {
   margin: 0 0 1rem;
 }
 
+/* Horizontal Info + Description Spread in Gallery Image Preview Pop-Up */
+.mbody.is-gallery-body {
+  flex-shrink: 0;
+  padding: 0.9rem 1.45rem 1.05rem;
+  border-top: 1px solid var(--glass-border);
+  display: grid;
+  grid-template-columns: minmax(270px, 0.92fr) minmax(360px, 1.48fr);
+  gap: 0.85rem 1.65rem;
+  align-items: center;
+}
+
+.mgal-head {
+  min-width: 0;
+}
+
+.mbody.is-gallery-body .mtitle {
+  font-size: 1.14rem;
+  margin: 0.32rem 0 0.22rem;
+}
+
+.mcredit-inline {
+  font-size: var(--fs-xs);
+  color: var(--gold-l);
+  font-weight: 600;
+}
+
+.mgal-subrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+}
+
+.mgal-sub,
+.mgal-loc {
+  font-size: var(--fs-sm);
+  color: var(--slate-hi);
+  line-height: 1.4;
+}
+
+.mgal-desc {
+  min-width: 0;
+  border-left: 1px solid var(--glass-border);
+  padding-left: 1.45rem;
+}
+
+.mbody.is-gallery-body .mdesc {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.58;
+}
+
 .mactions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.55rem;
   flex-shrink: 0;
+}
+
+@media (max-width: 820px) {
+  .mdg.is-gallery-preview {
+    overflow-y: auto;
+  }
+  .mdg.is-gallery-preview .mimg {
+    height: clamp(260px, 54svh, 520px);
+    flex: 0 0 auto;
+  }
+  .mbody.is-gallery-body {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+    padding: 0.9rem 1.15rem 1.05rem;
+  }
+  .mgal-desc {
+    border-left: 0;
+    padding-left: 0;
+  }
 }
 
 @media (max-width: 560px) {

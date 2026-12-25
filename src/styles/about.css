@@ -176,15 +176,60 @@
 .ab-pair.is-photo-left .ab-media-blur {
   -webkit-mask-image: linear-gradient(
     90deg,
-    rgba(2, 6, 20, 0) 34%,
-    rgba(2, 6, 20, 0.55) 56%,
-    rgba(2, 6, 20, 1) 78%
+    rgba(2, 6, 20, 0) 40%,
+    rgba(2, 6, 20, 0.55) 60%,
+    rgba(2, 6, 20, 1) 80%
   );
   mask-image: linear-gradient(
     90deg,
-    rgba(2, 6, 20, 0) 34%,
-    rgba(2, 6, 20, 0.55) 56%,
-    rgba(2, 6, 20, 1) 78%
+    rgba(2, 6, 20, 0) 40%,
+    rgba(2, 6, 20, 0.55) 60%,
+    rgba(2, 6, 20, 1) 80%
+  );
+}
+
+/* Keep the full 34-dancer Super Yosakoi ensemble crisp across the left-center wing before blurring under Quote 3 */
+.ab-pair.is-ensemble .ab-media-canvas {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    rgba(2, 6, 20, 1) 0%,
+    rgba(2, 6, 20, 1) 64%,
+    rgba(2, 6, 20, 0.72) 79%,
+    rgba(2, 6, 20, 0.24) 91%,
+    rgba(2, 6, 20, 0) 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    rgba(2, 6, 20, 1) 0%,
+    rgba(2, 6, 20, 1) 64%,
+    rgba(2, 6, 20, 0.72) 79%,
+    rgba(2, 6, 20, 0.24) 91%,
+    rgba(2, 6, 20, 0) 100%
+  );
+}
+
+.ab-pair.is-ensemble .ab-media-blur {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    rgba(2, 6, 20, 0) 62%,
+    rgba(2, 6, 20, 0.62) 76%,
+    rgba(2, 6, 20, 1) 88%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    rgba(2, 6, 20, 0) 62%,
+    rgba(2, 6, 20, 0.62) 76%,
+    rgba(2, 6, 20, 1) 88%
+  );
+}
+
+.ab-pair.is-ensemble .ab-media-dim {
+  background: linear-gradient(
+    90deg,
+    rgba(5, 11, 31, 0.03) 0%,
+    rgba(5, 11, 31, 0.10) 58%,
+    rgba(5, 11, 31, 0.56) 80%,
+    rgba(5, 11, 31, 0.88) 100%
   );
 }
 

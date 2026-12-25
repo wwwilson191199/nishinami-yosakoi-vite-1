@@ -9,8 +9,8 @@ import {
 import { parseYouTubeUrl } from './Modal';
 import { handleImageFallback } from '../utils/imageFallback';
 
-const COLLAPSED_DANCES = 3;
-const PEEK_DANCES = 6;
+const COLLAPSED_DANCES = 6;
+const PEEK_DANCES = 9;
 
 export default memo(function Repertoire({ lang, t, onOpenModal }) {
   const [expanded, setExpanded] = useState(false);

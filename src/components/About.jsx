@@ -3,7 +3,7 @@ import { ASSETS } from '../data/assets';
 import { REPERTOIRE } from '../data/repertoire';
 import { FALLBACK_DATA_URI } from '../utils/imageFallback';
 
-function AboutStoryMedia({ src, fallbackA, fallbackB, imgPos }) {
+function AboutStoryMedia({ src, fallbackA, fallbackB, imgPos, zoomOrigin }) {
   const [resolvedSrc, setResolvedSrc] = useState(src);
   const [step, setStep] = useState(0);
 
@@ -20,28 +20,33 @@ function AboutStoryMedia({ src, fallbackA, fallbackB, imgPos }) {
     }
   }
 
-  const posStyle = imgPos ? { objectPosition: imgPos } : undefined;
+  const imgStyle = {
+    objectPosition: imgPos || 'center center',
+    transformOrigin: zoomOrigin || 'center center'
+  };
 
   return (
     <div className="ab-pair-media" aria-hidden="true">
-      <img
-        className="ab-media-sharp"
-        src={resolvedSrc}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        style={posStyle}
-        onError={handleError}
-      />
-      <img
-        className="ab-media-blur"
-        src={resolvedSrc}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        style={posStyle}
-      />
-      <div className="ab-media-dim" />
+      <div className="ab-media-canvas">
+        <img
+          className="ab-media-sharp"
+          src={resolvedSrc}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          style={imgStyle}
+          onError={handleError}
+        />
+        <img
+          className="ab-media-blur"
+          src={resolvedSrc}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          style={imgStyle}
+        />
+        <div className="ab-media-dim" />
+      </div>
     </div>
   );
 }
@@ -50,31 +55,34 @@ export default memo(function About({ t }) {
   const stories = [
     {
       id: 's1',
-      variant: 'is-photo-left is-p1',
+      sideClass: 'is-photo-left',
       src: ASSETS.aboutBg,
       fallbackA: ASSETS.aboutBg2,
       fallbackB: FALLBACK_DATA_URI,
-      imgPos: 'center 28%',
+      imgPos: '38% 28%',
+      zoomOrigin: '34% 32%',
       quote: t.ab_q1,
       by: t.ab_q1_by
     },
     {
       id: 's2',
-      variant: 'is-photo-right is-p2',
+      sideClass: 'is-photo-right',
       src: ASSETS.aboutBg2 || ASSETS.aboutBg,
       fallbackA: ASSETS.aboutBg,
       fallbackB: FALLBACK_DATA_URI,
-      imgPos: 'center 20%',
+      imgPos: '56% 22%',
+      zoomOrigin: '58% 26%',
       quote: t.ab_q2,
       by: t.ab_q2_by
     },
     {
       id: 's3',
-      variant: 'is-photo-left is-p3',
+      sideClass: 'is-photo-left',
       src: ASSETS.aboutBg3,
       fallbackA: ASSETS.aboutBg3Fallback,
       fallbackB: ASSETS.aboutBg2,
-      imgPos: 'center 46%',
+      imgPos: '46% 52%',
+      zoomOrigin: '44% 56%',
       quote: t.ab_q3,
       by: t.ab_q3_by
     }
@@ -94,26 +102,29 @@ export default memo(function About({ t }) {
           </div>
         </div>
 
-        {/* Stage 2: 3 Alternating Staggered Photo + Overlapping Quote Pairs */}
+        {/* Stage 2: Full-Bleed Alternating Photo + Vertically Aligned Overlapping Quote Pairs */}
         <div className="ab-triptych">
           {stories.map((item) => (
-            <div key={item.id} className={`ab-pair ${item.variant} ab-stage`}>
+            <div key={item.id} className={`ab-pair ${item.sideClass} ab-stage`}>
               <AboutStoryMedia
                 src={item.src}
                 fallbackA={item.fallbackA}
                 fallbackB={item.fallbackB}
                 imgPos={item.imgPos}
+                zoomOrigin={item.zoomOrigin}
               />
 
-              <figure className="ab-pair-quote">
-                <blockquote className="ab-quote">{item.quote}</blockquote>
-                {item.by && (
-                  <figcaption className="ab-quote-by">
-                    <span className="ab-quote-rule" aria-hidden="true" />
-                    <span>{item.by}</span>
-                  </figcaption>
-                )}
-              </figure>
+              <div className="ab-pair-content">
+                <figure className="ab-pair-quote">
+                  <blockquote className="ab-quote">{item.quote}</blockquote>
+                  {item.by && (
+                    <figcaption className="ab-quote-by">
+                      <span className="ab-quote-rule" aria-hidden="true" />
+                      <span>{item.by}</span>
+                    </figcaption>
+                  )}
+                </figure>
+              </div>
             </div>
           ))}
         </div>

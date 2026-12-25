@@ -131,18 +131,36 @@ button, input, select, textarea {
   padding: var(--sp-8) 0;
 }
 
+/* Seamless Merged Ocean Gradient Across Festivals -> Gallery -> Booking */
 #festivals.sec-d {
-  background: linear-gradient(180deg, var(--s950) 0%, var(--s980) 48%, var(--s950) 100%);
-  border-bottom: 1px solid rgba(147, 197, 253, 0.10);
+  background: linear-gradient(
+    180deg,
+    var(--s950) 0%,
+    var(--s980) 36%,
+    #050d22 68%,
+    #07112c 100%
+  );
+  box-shadow: 0 1px 0 #07112c;
 }
 
 #gallery.sec-d {
-  background: linear-gradient(180deg, var(--s950) 0%, var(--s900) 50%, var(--s950) 100%);
-  border-bottom: 1px solid rgba(147, 197, 253, 0.10);
+  background: linear-gradient(
+    180deg,
+    #07112c 0%,
+    var(--s900) 32%,
+    #07112c 68%,
+    var(--s950) 100%
+  );
+  box-shadow: 0 1px 0 var(--s950);
 }
 
 #booking.sec-d {
-  background: linear-gradient(180deg, var(--s950) 0%, var(--s900) 48%, var(--s980) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--s950) 0%,
+    var(--s900) 48%,
+    var(--s980) 100%
+  );
 }
 
 .pg3 {
@@ -295,11 +313,7 @@ button, input, select, textarea {
   box-shadow: 0 6px 16px rgba(9, 21, 54, 0.2);
 }
 
-/* v52 Show-More Button & Inverting Counter Pill */
-.gmore-btn {
-  box-shadow: 0 12px 28px rgba(2, 6, 20, 0.52), 0 0 18px rgba(168, 35, 28, 0.26);
-}
-
+/* Show-More Inverting Counter Pill */
 .gmore-pill {
   display: inline-block;
   padding: 0.1rem 0.52rem;

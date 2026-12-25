@@ -1,9 +1,18 @@
+/* Full-Viewport Festivals & Timeline Showcase (Fits 100svh Below Navbar) */
+#festivals.sec-fit {
+  min-height: calc(100svh - var(--nav));
+  padding: clamp(1.2rem, 2.6svh, 2.4rem) 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 .htl-bar {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--sp-2);
-  margin: var(--sp-5) 0 var(--sp-4);
+  gap: 0.4rem;
+  margin: clamp(0.75rem, 1.8svh, 1.3rem) 0 clamp(0.55rem, 1.25svh, 0.9rem);
 }
 
 .fbar {
@@ -112,7 +121,7 @@
   align-items: stretch;
   gap: var(--htl-gap);
   overflow-x: auto;
-  padding: var(--sp-3) 0 var(--sp-5);
+  padding: var(--sp-2) 0 clamp(0.85rem, 2svh, 1.35rem);
   scroll-padding-inline: var(--htl-inset);
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
@@ -216,6 +225,7 @@
 .htl-thumb {
   position: relative;
   aspect-ratio: 16 / 9;
+  max-height: clamp(142px, 20.5svh, 184px);
   overflow: hidden;
   background: var(--s950);
   border-bottom: 1px solid var(--glass-border);
@@ -329,6 +339,13 @@
 }
 
 @media (max-width: 680px) {
+  #festivals.sec-fit {
+    min-height: auto;
+    padding: var(--sp-7) 0;
+  }
+  .htl-thumb {
+    max-height: none;
+  }
   .htl-hint {
     display: none;
   }

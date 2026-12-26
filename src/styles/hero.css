@@ -27,6 +27,11 @@
   filter: contrast(1.03) saturate(1.03);
 }
 
+.hero.is-mobile-vid .hbg-poster,
+.hero.is-mobile-vid .hbg-video {
+  object-position: 54% 46%;
+}
+
 .hbg-poster {
   z-index: 0;
 }

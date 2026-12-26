@@ -1,5 +1,5 @@
 import heroPoster from '../assets/hero-poster.jpg';
-import heroVideoMp4 from '../assets/hero-loop-hd.mp4';
+import heroVideoHd from '../assets/hero-loop-hd.mp4';
 import heroVideoMobile from '../assets/hero-loop-mobile.mp4';
 import aboutBg2 from '../assets/about_bg_2.jpg';
 import aboutBg3 from '../assets/about_bg_3.jpg';
@@ -21,7 +21,7 @@ const pub = (path) => `${path}?v=${ASSET_VER}`;
 
 export const ASSETS = {
   heroPoster,
-  heroVideoMp4,
+  heroVideoHd,
   heroVideoMobile,
   hero: pub('/images/vyf2.jpg'),
   heroFallbacks: [

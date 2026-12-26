@@ -2,17 +2,33 @@ import { memo, useState, useEffect, useRef, useCallback } from 'react';
 import { ASSETS } from '../data/assets';
 import { handleImageFallback, FALLBACK_DATA_URI } from '../utils/imageFallback';
 
+function detectMobileBrowser() {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') {
+    return false;
+  }
+  if (
+    navigator.userAgentData &&
+    typeof navigator.userAgentData.mobile === 'boolean' &&
+    navigator.userAgentData.mobile
+  ) {
+    return true;
+  }
+  const ua = navigator.userAgent || '';
+  if (/iPhone|iPod|Android.*Mobile|Windows Phone|IEMobile|Opera Mini/i.test(ua)) {
+    return true;
+  }
+  return Boolean(
+    window.matchMedia?.('(max-width: 767px) and (hover: none) and (pointer: coarse)').matches
+  );
+}
+
 export default memo(function Hero({ t }) {
   const [posterLoaded, setPosterLoaded] = useState(false);
   const [shouldMountVideo, setShouldMountVideo] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
+  const [isMobileVideo, setIsMobileVideo] = useState(detectMobileBrowser);
 
-  // Narrow portrait screens get the smaller vertical cut; chosen once on load.
-  const [videoSrc] = useState(() =>
-    window.matchMedia('(max-aspect-ratio: 7/10)').matches
-      ? ASSETS.heroVideoMobile
-      : ASSETS.heroVideoMp4
-  );
+  const videoSrc = isMobileVideo ? ASSETS.heroVideoMobile : ASSETS.heroVideoHd;
 
   const sectionRef = useRef(null);
   const posterRef = useRef(null);
@@ -21,6 +37,25 @@ export default memo(function Hero({ t }) {
 
   const handlePosterReady = useCallback(() => {
     setPosterLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia?.('(max-width: 767px) and (hover: none) and (pointer: coarse)');
+    if (!mq) return undefined;
+    const syncDeviceMode = () => {
+      const nextIsMobile = detectMobileBrowser();
+      setIsMobileVideo((prev) => {
+        if (prev !== nextIsMobile) {
+          setVideoReady(false);
+        }
+        return nextIsMobile;
+      });
+    };
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', syncDeviceMode);
+      return () => mq.removeEventListener('change', syncDeviceMode);
+    }
+    return undefined;
   }, []);
 
   useEffect(() => {
@@ -67,6 +102,8 @@ export default memo(function Hero({ t }) {
       }
     }
 
+    syncPlayback();
+
     let obs = null;
     if (secEl && 'IntersectionObserver' in window) {
       obs = new IntersectionObserver(
@@ -86,10 +123,14 @@ export default memo(function Hero({ t }) {
       if (obs) obs.disconnect();
       document.removeEventListener('visibilitychange', syncPlayback);
     };
-  }, [shouldMountVideo]);
+  }, [shouldMountVideo, videoSrc]);
 
   return (
-    <section className="hero" id="hero" ref={sectionRef}>
+    <section
+      className={`hero ${isMobileVideo ? 'is-mobile-vid' : ''}`}
+      id="hero"
+      ref={sectionRef}
+    >
       <div className="hbg">
         <img
           ref={posterRef}
@@ -107,20 +148,21 @@ export default memo(function Hero({ t }) {
 
         {shouldMountVideo && (
           <video
+            key={videoSrc}
             ref={videoRef}
             className={`hbg-video ${videoReady ? 'is-ready' : ''}`}
             poster={ASSETS.heroPoster}
+            src={videoSrc}
             autoPlay
             muted
             loop
             playsInline
             preload="auto"
             aria-hidden="true"
+            onLoadedData={() => setVideoReady(true)}
             onCanPlay={() => setVideoReady(true)}
             onPlaying={() => setVideoReady(true)}
-          >
-            <source src={videoSrc} type="video/mp4" />
-          </video>
+          />
         )}
       </div>
 

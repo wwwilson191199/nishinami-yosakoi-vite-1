@@ -559,7 +559,7 @@ export const CHRONICLE_MILESTONES = [
     },
     details: {
       en: 'Won Third Prize in the Yosakoi Contest at Cherry Blossom Festival (Sakura Matsuri) 2018 with Irodori Runway – The Dream Matenrou.',
-      vi: 'Giành Giải Ba trong cuộc thi Yosakoi Contest của Lễ hội Hoa anh đào 2018 cùng bài diễn Irodori Runway - The Dream Mantenrou.'
+      vi: 'Giành Giải Ba trong cuộc thi Yosakoi Contest của Lễ hội Hoa anh đào 2018 cùng bài diễn Irodori Runway - The Dream Matenrou.'
     },
     images: [ASSETS.era.the_dream],
     thumbs: [ASSETS.eraThumbs.the_dream],

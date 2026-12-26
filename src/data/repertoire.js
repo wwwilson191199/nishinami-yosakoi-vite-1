@@ -783,7 +783,7 @@ const RAW_REPERTOIRE = [
     image: ASSETS.era.neverland,
     description: {
       en: 'Neverland is a fairy-tale realm where time seems to stand still, where children play freely and preserve their pure innocence away from daily worries. For Nishinami, the House of Waves is our own Neverland—where we can set aside adult burdens, shed the thorny armor of growing up, and return to being carefree kids united by our love for Yosakoi every time we meet. That is the very inspiration and meaning Nishi poured into creating Neverland.',
-      vi: 'Neverland là vùng đất thần tiên, nơi thời gian dường như ngừng trôi, nơi trẻ em được thoả sức vui đùa, giữ mãi sự hồn nhiên, ngây thơ của mình mà không cần phải lo nghĩ về những bộn bề của cuộc sống thường ngày. Với Nishinami, nhà Sóng chính là một Neverland của chúng mình, nơi chúng mình có thể gạt hết mọi gánh nặng của người lớn, cởi bỏ chiếc áo gai góc của sự trưởng thành, để trở lại thành những cô nhóc, cậu nhóc cùng chung niềm đam mê Yosakoi mỗi khi gặp nhau. Đó cũng chính là cảm hứng và ý nghĩa mà Nishi mong muốn thể hiện khi dựng lên bài diễn Neverland này.'
+      vi: 'Neverland là vùng đất thần tiên, nơi thời gian dường như ngừng trôi, nơi trẻ em được thỏa sức vui đùa, giữ mãi sự hồn nhiên, ngây thơ của mình mà không cần phải lo nghĩ về những bộn bề của cuộc sống thường ngày. Với Nishinami, nhà Sóng chính là một Neverland của chúng mình, nơi chúng mình có thể gạt hết mọi gánh nặng của người lớn, cởi bỏ chiếc áo gai góc của sự trưởng thành, để trở lại thành những cô nhóc, cậu nhóc cùng chung niềm đam mê Yosakoi mỗi khi gặp nhau. Đó cũng chính là cảm hứng và ý nghĩa mà Nishi mong muốn thể hiện khi dựng lên bài diễn Neverland này.'
     },
     link: 'https://www.youtube.com/watch?v=2WSnTO5flUc',
     performances: [
@@ -1007,7 +1007,7 @@ const RAW_REPERTOIRE = [
     image: ASSETS.era.the_dream,
     description: {
       en: 'Titled in full Irodori Runway – The Dream Matenrou and licensed from Saitama-based team Yubukai (Yuumaikai), this routine carries a message of dreams and aspiration toward a bright future where everyone can hold their head high and walk confidently along their chosen path. It also marked a transformative milestone for Nishinami—our first time exploring a new theatrical style with distinct male and female performance roles.',
-      vi: 'Bài diễn có tên đầy đủ là Irodori Runway - The Dream Mantenrou, với bản quyền thuộc đội Yuumaika ở tỉnh Saitama. Bài diễn mang thông điệp về ước mơ và khát vọng về một tương lai tươi sáng, nơi mỗi người trong chúng ta có thể tự tin ngẩng cao đầu, vững bước trên con đường mình đã chọn. Bài diễn cũng đánh dấu một bước chuyển mình của Nishinami, khi lần đầu trải nghiệm một phong cách biểu diễn mới và có sự phân vai trò nam nữ.'
+      vi: 'Bài diễn có tên đầy đủ là Irodori Runway - The Dream Matenrou, với bản quyền thuộc đội Yuumaika ở tỉnh Saitama. Bài diễn mang thông điệp về ước mơ và khát vọng về một tương lai tươi sáng, nơi mỗi người trong chúng ta có thể tự tin ngẩng cao đầu, vững bước trên con đường mình đã chọn. Bài diễn cũng đánh dấu một bước chuyển mình của Nishinami, khi lần đầu trải nghiệm một phong cách biểu diễn mới và có sự phân vai trò nam nữ.'
     },
     link: 'https://www.youtube.com/watch?v=tdmhO7bd7qk',
     performances: [
@@ -1091,7 +1091,7 @@ const RAW_REPERTOIRE = [
     image: ASSETS.era.shunpuu,
     description: {
       en: 'Licensed from Bakankiheitai, Shunpuu no Todoroki bears the signature style of the team—uniting the fierce strength of the samurai with the captivating grace of the geisha in Japanese culture.',
-      vi: 'Là bài diễn thuộc bản quyền của Bakankiheitai, Shunpuu no Todoroki mang đậm phong cách của đội, vừa có sự mạnh mẽ của các samurai, vừa có nét kiều diễm của các geisha trong văn hoá Nhật Bản.'
+      vi: 'Là bài diễn thuộc bản quyền của Bakankiheitai, Shunpuu no Todoroki mang đậm phong cách của đội, vừa có sự mạnh mẽ của các samurai, vừa có nét kiều diễm của các geisha trong văn hóa Nhật Bản.'
     },
     link: 'https://www.youtube.com/watch?v=4Zdbf66NWp0',
     performances: [

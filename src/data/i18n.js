@@ -62,7 +62,7 @@ export const I18N = {
     ff_chronicle: 'Nishinami Chronicle',
     ff_wave_lbl: 'Festivals & Stage Timeline',
     f_photos: 'photos',
-    f_view: 'View Details & Photos →',
+    f_view: 'Details →',
     f_hint: 'Drag or scroll horizontally across the timeline →',
     bk_eye: 'Official Contact',
     bk_title: 'Invite Nishinami Yosakoi',
@@ -118,7 +118,7 @@ export const I18N = {
     ab_eye: 'Giới thiệu về Nishinami',
     ab_title: 'Sóng Hồ Tây, Tinh thần Yosakoi',
     ab_sub:
-      'Nishinami Yosakoi được thành lập vào ngày 27/06/2011 với tên gọi ban đầu là C-Yo dưới mái trường THPT Chu Văn An, Hà Nội. Với khởi đầu là một câu lạc bộ nhỏ tại CVA, Nishi đã từng bước phát triển, mở rộng mạnh mẽ và khẳng định dấu ấn của mình trong suốt 15 năm qua. Tính đến nay, đội đã tích luỹ hơn 10 bài diễn chính thức, trong đó có 02 bài diễn do chính các thành viên Nishinami tự biên đạo, mang đậm màu sắc và bản sắc riêng của nhà Sóng.',
+      'Nishinami Yosakoi được thành lập vào ngày 27/06/2011 với tên gọi ban đầu là C-Yo dưới mái trường THPT Chu Văn An, Hà Nội. Với khởi đầu là một câu lạc bộ nhỏ tại CVA, Nishinami đã từng bước phát triển, mở rộng mạnh mẽ và khẳng định dấu ấn của mình trong suốt 15 năm qua. Tính đến nay, đội đã tích lũy hơn 10 bài diễn chính thức, trong đó có 02 bài diễn do chính các thành viên Nishinami tự biên đạo, mang đậm màu sắc và bản sắc riêng của nhà Sóng.',
     ab_q1:
       '“Tuổi trẻ, nhiệt huyết, năng động” không chỉ là một khẩu hiệu mà còn chính là tinh thần của Nishinami luôn hướng đến trong suốt hành trình của chúng mình. Dù ở bất cứ sân khấu nào, nhà Sóng luôn mong muốn mang đến những nguồn năng lượng tích cực, tinh thần hết mình cùng sức trẻ đến khán giả.',
     ab_q1_by: 'Tinh thần nhà Sóng',
@@ -137,7 +137,7 @@ export const I18N = {
       'Chính thức kết nghĩa chị em cùng đội Bakankiheitai (Nhật Bản) từ năm 2015 và cùng sát cánh trên sân khấu Lễ hội Kochi 2023.',
     p3_t: 'Bản sắc Tự biên & Vươn xa',
     p3_d:
-      'Tích luỹ hơn 10 bài diễn chính thức cùng 02 tác phẩm tự biên đạo — Neverland (2023) và Hạc trên lưng Rùa (2026) tỏa sáng tại Super Yosakoi Nhật Bản.',
+      'Tích lũy hơn 10 bài diễn chính thức cùng 02 tác phẩm tự biên đạo — Neverland (2023) và Hạc trên lưng Rùa (2026) tỏa sáng tại Super Yosakoi Nhật Bản.',
     gal_eye: 'Lưu trữ Hình ảnh',
     gal_title: 'Thư viện Đội hình, Lễ hội 2026 & Các Thời kỳ',
     gal_prev: 'Ảnh trước',
@@ -164,7 +164,7 @@ export const I18N = {
     ff_chronicle: 'Nishinami Chronicle',
     ff_wave_lbl: 'Lịch sử Lễ hội & Sân khấu',
     f_photos: 'ảnh',
-    f_view: 'Xem chi tiết & Ảnh →',
+    f_view: 'Chi tiết →',
     f_hint: 'Kéo hoặc lướt ngang để theo dõi dòng thời gian →',
     bk_eye: 'Liên hệ Chính thức',
     bk_title: 'Mời Nishinami Yosakoi Biểu diễn',

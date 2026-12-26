@@ -7,6 +7,13 @@ export default memo(function Hero({ t }) {
   const [shouldMountVideo, setShouldMountVideo] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
 
+  // Narrow portrait screens get the smaller vertical cut; chosen once on load.
+  const [videoSrc] = useState(() =>
+    window.matchMedia('(max-aspect-ratio: 7/10)').matches
+      ? ASSETS.heroVideoMobile
+      : ASSETS.heroVideoMp4
+  );
+
   const sectionRef = useRef(null);
   const posterRef = useRef(null);
   const videoRef = useRef(null);
@@ -112,7 +119,7 @@ export default memo(function Hero({ t }) {
             onCanPlay={() => setVideoReady(true)}
             onPlaying={() => setVideoReady(true)}
           >
-            <source src={ASSETS.heroVideoMp4} type="video/mp4" />
+            <source src={videoSrc} type="video/mp4" />
           </video>
         )}
       </div>

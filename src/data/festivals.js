@@ -412,3 +412,246 @@ export const FESTIVAL_GALLERY_ITEMS = FESTIVALS.filter((f) => f.group === 'hl').
       link: fest.link
     }))
 );
+
+export const CHRONICLE_MILESTONES = [
+  {
+    id: 'chr_2011',
+    isChronicle: true,
+    highlight: true,
+    date: { en: 'June 27, 2011', vi: '27/06/2011' },
+    title: {
+      en: '2011 · Founding',
+      vi: '2011 · Thành lập'
+    },
+    location: {
+      en: 'Chu Văn An High School · Hanoi, Vietnam',
+      vi: 'THPT Chu Văn An · Hà Nội, Việt Nam'
+    },
+    note: {
+      en: 'Nishinami Yosakoi was founded at Chu Văn An High School under its original name, C-Yo.',
+      vi: 'Nishinami Yosakoi được thành lập tại THPT Chu Văn An, với tên gọi ban đầu là C-Yo.'
+    },
+    details: {
+      en: 'Founded on June 27, 2011 at Chu Văn An High School in Hanoi under the original name C-Yo, laying the foundation for Nishinami Yosakoi’s 15-year journey.',
+      vi: 'Nishinami Yosakoi được thành lập vào ngày 27/06/2011 tại trường THPT Chu Văn An, Hà Nội với tên gọi ban đầu là C-Yo — viên gạch khởi đầu cho hành trình 15 năm rực rỡ của nhà Sóng.'
+    },
+    images: [ASSETS.festivals.begiangcva1],
+    thumbs: [ASSETS.festivalThumbs.begiangcva1],
+    credit: { en: 'Photo: Nishinami Media', vi: 'Ảnh: Tư liệu Nishinami' },
+    link: 'https://www.facebook.com/Nishinamiyosakoi'
+  },
+  {
+    id: 'chr_2014',
+    isChronicle: true,
+    highlight: true,
+    date: { en: '2014', vi: '2014' },
+    title: {
+      en: '2014 · First Major Stage',
+      vi: '2014 · Sân khấu lớn đầu tiên'
+    },
+    location: {
+      en: 'Sakura Matsuri · Hanoi, Vietnam',
+      vi: 'Lễ hội Hoa anh đào · Hà Nội, Việt Nam'
+    },
+    note: {
+      en: 'Stepped onto a major festival stage for the first time at Cherry Blossom Festival (Sakura Matsuri) 2014.',
+      vi: 'Lần đầu đứng trên sân khấu Lễ hội Hoa anh đào 2014.'
+    },
+    details: {
+      en: 'Stepped onto a major festival stage for the first time at Hanoi Cherry Blossom Festival (Sakura Matsuri) 2014 with our first official routine, Otokonara—sparking our fateful connection with Bakankiheitai.',
+      vi: 'Lần đầu đứng trên sân khấu lớn tại Lễ hội Hoa anh đào (Sakura Matsuri) 2014 cùng bài diễn chính thức đầu tiên Otokonara — mở ra điểm khởi đầu cho mối lương duyên với đội Bakankiheitai.'
+    },
+    images: ASSETS.era.otokonaraGallery,
+    thumbs: ASSETS.era.otokonaraThumbs,
+    link: 'https://www.youtube.com/watch?v=SBTtiyldJXc'
+  },
+  {
+    id: 'chr_2015',
+    isChronicle: true,
+    highlight: true,
+    date: { en: '2015', vi: '2015' },
+    title: {
+      en: '2015 · Sister-Team Bond with Bakankiheitai',
+      vi: '2015 · Kết nghĩa chị em với Bakankiheitai'
+    },
+    location: {
+      en: 'Hanoi, Vietnam & Shimonoseki, Japan',
+      vi: 'Hà Nội, Việt Nam & Shimonoseki, Nhật Bản'
+    },
+    note: {
+      en: 'Officially formed a sister-team bond with Bakankiheitai, beginning an enduring relationship between the two teams.',
+      vi: 'Nishinami chính thức kết nghĩa chị em với đội Bakankiheitai, mở đầu cho mối quan hệ gắn bó bền chặt của hai đội.'
+    },
+    details: {
+      en: 'With Bakan no Kodou, Nishinami officially established its sister-team bond with Bakankiheitai (Shimonoseki, Japan), beginning an enduring cross-border relationship between the two teams.',
+      vi: 'Cùng dấu mốc bài diễn Bakan no Kodou, Nishinami chính thức kết nghĩa chị em với đội Bakankiheitai, mở đầu cho mối quan hệ gắn bó bền chặt của hai đội.'
+    },
+    images: [ASSETS.era.bakan_no_kodou],
+    thumbs: [ASSETS.eraThumbs.bakan_no_kodou],
+    link: 'https://www.youtube.com/watch?v=Bkmn1AxVVyo'
+  },
+  {
+    id: 'chr_2016',
+    isChronicle: true,
+    highlight: true,
+    date: { en: '2016', vi: '2016' },
+    title: {
+      en: '2016 · First Festival Award',
+      vi: '2016 · Giải thưởng đầu tiên'
+    },
+    location: {
+      en: 'Cherry Blossom Festival · Hanoi, Vietnam',
+      vi: 'Lễ hội Hoa anh đào · Hà Nội, Việt Nam'
+    },
+    note: {
+      en: 'Won Second Prize at Cherry Blossom Festival 2016 performing Ishin no Kotodama.',
+      vi: 'Giành giải Nhì tại Lễ hội Hoa anh đào 2016 với bài diễn Ishin no Kotodama.'
+    },
+    details: {
+      en: 'Earned Nishinami’s first competition award—Second Prize at the 2016 Cherry Blossom Festival (Sakura Matsuri)—performing Ishin no Kotodama.',
+      vi: 'Giành giải Nhì tại Lễ hội Hoa anh đào 2016 với bài diễn Ishin no Kotodama — cột mốc giải thưởng đầu tiên của nhà Sóng.'
+    },
+    images: [ASSETS.era.ishinLegacy],
+    thumbs: [ASSETS.eraThumbs.ishin],
+    link: 'https://www.youtube.com/watch?v=skDSVrLZ5IQ'
+  },
+  {
+    id: 'chr_2017',
+    isChronicle: true,
+    highlight: false,
+    date: { en: '2017', vi: '2017' },
+    title: {
+      en: '2017 · First Joint Stage with Bakankiheitai',
+      vi: '2017 · Lần đầu nhảy cùng Bakankiheitai'
+    },
+    location: {
+      en: 'Vietnam–Japan Yosakoi Exchange · Hanoi, Vietnam',
+      vi: 'Giao lưu Yosakoi Việt – Nhật · Hà Nội, Việt Nam'
+    },
+    note: {
+      en: 'Shared a performance stage side by side with Bakankiheitai for the very first time.',
+      vi: 'Lần đầu tiên Nishinami có cơ hội nhảy cùng Bakankiheitai trên một sân khấu.'
+    },
+    details: {
+      en: 'Nishinami had the opportunity to dance side by side with sister team Bakankiheitai on the same stage for the very first time during the 2017 exchange season.',
+      vi: 'Lần đầu tiên Nishinami có cơ hội đứng chung và nhảy cùng các bác Bakankiheitai trên một sân khấu giao lưu năm 2017.'
+    },
+    images: [ASSETS.era.shunpuu],
+    thumbs: [ASSETS.eraThumbs.shunpuu],
+    link: 'https://www.youtube.com/watch?v=xSXycgOCzBI'
+  },
+  {
+    id: 'chr_2018',
+    isChronicle: true,
+    highlight: true,
+    date: { en: '2018', vi: '2018' },
+    title: {
+      en: '2018 · Third Prize — Yosakoi Contest',
+      vi: '2018 · Giải Ba Yosakoi Contest'
+    },
+    location: {
+      en: 'Cherry Blossom Festival · Hanoi, Vietnam',
+      vi: 'Lễ hội Hoa anh đào · Hà Nội, Việt Nam'
+    },
+    note: {
+      en: 'Won Third Prize in the Yosakoi Contest at Cherry Blossom Festival 2018.',
+      vi: 'Giải Ba trong cuộc thi Yosakoi Contest của Lễ hội Hoa anh đào 2018.'
+    },
+    details: {
+      en: 'Won Third Prize in the Yosakoi Contest at Cherry Blossom Festival (Sakura Matsuri) 2018 with Irodori Runway – The Dream Matenrou.',
+      vi: 'Giành Giải Ba trong cuộc thi Yosakoi Contest của Lễ hội Hoa anh đào 2018 cùng bài diễn Irodori Runway - The Dream Mantenrou.'
+    },
+    images: [ASSETS.era.the_dream],
+    thumbs: [ASSETS.eraThumbs.the_dream],
+    link: 'https://www.youtube.com/watch?v=tdmhO7bd7qk'
+  },
+  {
+    id: 'chr_2019',
+    isChronicle: true,
+    highlight: true,
+    date: { en: '2019', vi: '2019' },
+    title: {
+      en: '2019 · First Prize — Rising Sun Festival',
+      vi: '2019 · Giải Nhất Lễ hội Mặt trời Mọc'
+    },
+    location: {
+      en: 'Sun World Hạ Long · Quảng Ninh, Vietnam',
+      vi: 'Sunworld Hạ Long · Quảng Ninh, Việt Nam'
+    },
+    note: {
+      en: 'Won First Prize at the 2019 Rising Sun Festival at Sun World Hạ Long.',
+      vi: 'Giải Nhất tại Lễ hội Mặt trời Mọc 2019 tại Sunworld Hạ Long.'
+    },
+    details: {
+      en: 'Claimed First Prize at the 2019 Rising Sun Festival held at Sun World Hạ Long alongside standout performances of Hitotsu.',
+      vi: 'Giành Giải Nhất tại Lễ hội Mặt trời Mọc 2019 tổ chức tại Sunworld Hạ Long cùng dấu ấn rực rỡ của bài diễn Hitotsu.'
+    },
+    images: [ASSETS.era.hitotsu],
+    thumbs: [ASSETS.eraThumbs.hitotsu],
+    link: 'https://www.youtube.com/watch?v=Rh239BrA2X0'
+  },
+  {
+    id: 'chr_2023',
+    isChronicle: true,
+    highlight: true,
+    date: { en: '2023', vi: '2023' },
+    title: {
+      en: '2023 · First Original Choreography',
+      vi: '2023 · Bài diễn tự biên đạo đầu tiên'
+    },
+    location: {
+      en: 'Hanoi & Hải Phòng, Vietnam · Kochi, Japan',
+      vi: 'Hà Nội & Hải Phòng, Việt Nam · Kochi, Nhật Bản'
+    },
+    note: {
+      en: 'Premiered original routine “Neverland”, won two Third Prizes (Hải Phòng & Aki Matsuri), and performed at Kochi Festival with Bakankiheitai.',
+      vi: 'Ra mắt bài diễn tự biên đạo “Neverland”; giành hai giải Ba tại Hải Phòng & Aki Matsuri; và biểu diễn tại Lễ hội Kochi cùng Bakankiheitai.'
+    },
+    details: {
+      en: 'Premiered Nishinami’s first self-choreographed routine “Neverland”; won Third Prize at the Yosakoi Dance Contest in the Hải Phòng Japan Festival series and Third Prize at Aki Matsuri; and performed on stage at the Kochi Yosakoi Festival in Japan alongside Bakankiheitai.',
+      vi: 'Ra mắt bài diễn tự biên đạo đầu tiên “Neverland”; giành giải Ba cuộc thi Yosakoi Dance Contest trong chuỗi Lễ hội Nhật Bản tại Hải Phòng, giải Ba Lễ hội Aki Matsuri; và biểu diễn tại sân khấu Lễ hội Kochi cùng các bác Bakankiheitai.'
+    },
+    images: [ASSETS.era.neverland],
+    thumbs: [ASSETS.eraThumbs.neverland],
+    link: 'https://www.youtube.com/watch?v=2WSnTO5flUc'
+  },
+  {
+    id: 'chr_2026',
+    isChronicle: true,
+    highlight: true,
+    date: { en: '2026', vi: '2026' },
+    title: {
+      en: '2026 · Second Original Choreography',
+      vi: '2026 · Bài diễn tự biên đạo thứ hai'
+    },
+    location: {
+      en: 'Hanoi, Vietnam & Harajuku, Tokyo, Japan',
+      vi: 'Hà Nội, Việt Nam & Tokyo, Nhật Bản'
+    },
+    note: {
+      en: 'Premiered “Hạc trên lưng Rùa”, won Third Prize at Japan Yosakoi Exchange Festival 2026, and debuted our original work at Super Yosakoi 2026 in Japan.',
+      vi: 'Ra mắt “Hạc trên lưng Rùa”; giành giải Ba Lễ hội Giao lưu Yosakoi Nhật Bản 2026; và lần đầu mang bài tự biên lên sân khấu Super Yosakoi 2026, Nhật Bản.'
+    },
+    details: {
+      en: 'Premiered Nishinami’s second self-choreographed routine “Hạc trên lưng Rùa”; won Third Prize at the 2026 Japan Yosakoi Exchange Festival; and performed our own original choreography for the first time at Harajuku Super Yosakoi 2026 in Japan.',
+      vi: 'Ra mắt bài diễn tự biên đạo thứ hai “Hạc trên lưng Rùa”; giành giải Ba trong Lễ hội Giao lưu Yosakoi Nhật Bản 2026; và lần đầu biểu diễn bài diễn tự biên đạo tại sân khấu Super Yosakoi 2026, Nhật Bản.'
+    },
+    images: [
+      ASSETS.era.hac_rua,
+      ASSETS.festivals.super1,
+      ASSETS.festivals.super4,
+      ASSETS.festivals.vyf2
+    ],
+    thumbs: [
+      ASSETS.eraThumbs.hac_rua,
+      ASSETS.festivalThumbs.super1,
+      ASSETS.festivalThumbs.super4,
+      ASSETS.festivalThumbs.vyf2
+    ],
+    credit: {
+      en: 'Photos: Long Hải, Minh Hien Nguyen, Minh Đức & Nam',
+      vi: 'Ảnh: Long Hải, Minh Hien Nguyen, Minh Đức & Nam'
+    },
+    link: 'https://www.youtube.com/watch?v=DVf4527s8R0'
+  }
+];

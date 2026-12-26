@@ -40,10 +40,10 @@
 .ab-lead {
   font-size: var(--fs-base);
   font-weight: 500;
-  line-height: 1.72;
+  line-height: 1.74;
   color: var(--tdm);
-  max-width: 720px;
-  margin: 0.35rem auto 0;
+  max-width: 780px;
+  margin: 0.45rem auto 0;
 }
 
 /* Stage 2: Edge-to-Edge Full-Bleed Triptych (Zero Outer Side Gap or Borderline) */
@@ -306,8 +306,8 @@
   font-family: var(--fd);
   font-style: italic;
   font-weight: 600;
-  font-size: clamp(1.1rem, 1.66vw, 1.35rem);
-  line-height: 1.58;
+  font-size: clamp(1.02rem, 1.48vw, 1.24rem);
+  line-height: 1.64;
   color: var(--td);
   text-shadow:
     0 2px 16px rgba(2, 6, 20, 0.95),

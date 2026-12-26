@@ -23,7 +23,11 @@
 }
 
 .fc {
-  padding: 0.5rem 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0.48rem 1.15rem;
   border-radius: 999px;
   font-size: var(--fs-sm);
   font-weight: 600;
@@ -35,6 +39,16 @@
     background-color var(--dur-btn) var(--ease-contrast),
     color var(--dur-btn) var(--ease-contrast),
     border-color var(--dur-btn) var(--ease-contrast);
+}
+
+.fc-wave {
+  padding: 0.48rem 0.92rem;
+}
+
+.fc-wave-svg {
+  width: 21px;
+  height: 14px;
+  display: block;
 }
 
 .fc.act {
@@ -271,10 +285,19 @@
   color: var(--td);
 }
 
-.tloc {
+.tloc,
+.tnote {
+  margin: 0;
   font-size: var(--fs-sm);
   color: var(--tdm);
   line-height: 1.45;
+}
+
+.tnote {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .tmore {

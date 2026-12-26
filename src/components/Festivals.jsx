@@ -1,6 +1,6 @@
-import { memo, useMemo, useState, useRef, useEffect, useCallback } from 'react';
+import { memo, useState, useRef, useEffect, useCallback } from 'react';
 import { ASSETS } from '../data/assets';
-import { FESTIVALS } from '../data/festivals';
+import { FESTIVALS, CHRONICLE_MILESTONES } from '../data/festivals';
 import { handleImageFallback } from '../utils/imageFallback';
 
 function ChevronGlyph({ direction = 'left' }) {
@@ -22,8 +22,32 @@ function ChevronGlyph({ direction = 'left' }) {
   );
 }
 
+function WaveFilterIcon() {
+  return (
+    <svg
+      className="fc-wave-svg"
+      viewBox="0 0 24 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M1.5 6.2C4.1 3.4 6.9 3.4 9.5 6.2C12.1 9 14.9 9 17.5 6.2C19.3 4.3 21.1 3.8 22.5 4.6"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+      />
+      <path
+        d="M1.5 11.4C4.1 8.6 6.9 8.6 9.5 11.4C12.1 14.2 14.9 14.2 17.5 11.4C19.3 9.5 21.1 9 22.5 9.8"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export default memo(function Festivals({ lang, t, onOpenModal }) {
-  const [filter, setFilter] = useState('all');
+  const [timelineMode, setTimelineMode] = useState('chronicle');
   const [fadeState, setFadeState] = useState({ left: false, right: true });
   const trackRef = useRef(null);
   const dragState = useRef({ active: false, pointerId: -1, startX: 0, scrollStart: 0, moved: false });
@@ -32,18 +56,7 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
   const targetIdxRef = useRef({ idx: 0, until: 0 });
   const scrollRafRef = useRef(0);
 
-  const hlCount = useMemo(
-    () => FESTIVALS.filter((item) => item.group === 'hl').length,
-    []
-  );
-
-  const items = useMemo(
-    () =>
-      filter === 'all'
-        ? FESTIVALS
-        : FESTIVALS.filter((item) => item.group === filter),
-    [filter]
-  );
+  const items = timelineMode === 'chronicle' ? CHRONICLE_MILESTONES : FESTIVALS;
 
   const getTrackMetrics = useCallback(() => {
     const el = trackRef.current;
@@ -97,7 +110,7 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
       if (snapReleaseTimerRef.current) clearTimeout(snapReleaseTimerRef.current);
       if (dragResetTimerRef.current) clearTimeout(dragResetTimerRef.current);
     };
-  }, [filter, items.length, getTrackMetrics, updateEdgeFades]);
+  }, [timelineMode, items.length, getTrackMetrics, updateEdgeFades]);
 
   function scrollByCards(direction) {
     const m = getTrackMetrics();
@@ -126,7 +139,7 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
       initialIndex: 0,
       badge: item.date[lang],
       title: item.title[lang],
-      location: item.location[lang],
+      location: item.location ? item.location[lang] : '',
       credit: item.credit ? item.credit[lang] : '',
       description: item.details ? item.details[lang] : item.note[lang],
       link: item.link
@@ -231,21 +244,27 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
         </div>
 
         <div className="htl-bar">
-          <div className="fbar">
-            {[
-              { id: 'all', label: t.ff_all },
-              { id: 'hl', label: `${t.ff_hl} (${hlCount})` },
-              { id: 'ar', label: t.ff_ar }
-            ].map((btn) => (
-              <button
-                key={btn.id}
-                type="button"
-                className={`fc ${filter === btn.id ? 'act' : ''}`}
-                onClick={() => setFilter(btn.id)}
-              >
-                {btn.label}
-              </button>
-            ))}
+          <div className="fbar" role="tablist" aria-label={t.f_title}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={timelineMode === 'chronicle'}
+              className={`fc ${timelineMode === 'chronicle' ? 'act' : ''}`}
+              onClick={() => setTimelineMode('chronicle')}
+            >
+              {t.ff_chronicle}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={timelineMode === 'festivals'}
+              aria-label={t.ff_wave_lbl}
+              title={t.ff_wave_lbl}
+              className={`fc fc-wave ${timelineMode === 'festivals' ? 'act' : ''}`}
+              onClick={() => setTimelineMode('festivals')}
+            >
+              <WaveFilterIcon />
+            </button>
           </div>
           <div className="htl-hint">{t.f_hint}</div>
         </div>
@@ -256,7 +275,7 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
             className="htl-side-btn is-left"
             onClick={() => scrollByCards(-1)}
             disabled={!fadeState.left}
-            aria-label="Newer festivals"
+            aria-label="Previous milestones"
           >
             <ChevronGlyph direction="left" />
           </button>
@@ -318,7 +337,11 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
 
                       <div className="htl-body">
                         <h3>{item.title[lang]}</h3>
-                        <div className="tloc">📍 {item.location[lang]}</div>
+                        {item.isChronicle ? (
+                          <p className="tnote">{item.note[lang]}</p>
+                        ) : (
+                          <div className="tloc">📍 {item.location[lang]}</div>
+                        )}
                         <div className="tmore">{t.f_view}</div>
                       </div>
                     </article>
@@ -333,7 +356,7 @@ export default memo(function Festivals({ lang, t, onOpenModal }) {
             className="htl-side-btn is-right"
             onClick={() => scrollByCards(1)}
             disabled={!fadeState.right}
-            aria-label="Past festivals"
+            aria-label="Next milestones"
           >
             <ChevronGlyph direction="right" />
           </button>

@@ -76,8 +76,8 @@ const RAW_REPERTOIRE = [
     },
     image: ASSETS.era.hac_rua,
     description: {
-      en: 'Original 2026 flagship production inspired by the sacred Vietnamese motif of the crane perched upon the longevity turtle at the Temple of Literature, dressed in Đông Sơn bronze green and Lê Trung Hưng lacquer red.',
-      vi: 'Bài diễn tự biên tiêu điểm năm 2026 lấy cảm hứng từ hình tượng Hạc chầu trên lưng Rùa nơi Văn Miếu – Quốc Tử Giám, nổi bật với sắc xanh đồng Đông Sơn và đỏ son Lê Trung Hưng, đại diện Nishinami biểu diễn tại Super Yosakoi 2026 (Tokyo).'
+      en: 'In Vietnamese culture, the Crane and the Turtle symbolize an enduring bond. The crane embodies motion—soaring gracefully across open skies on the wind of ambition—while the turtle embodies stillness—rooted in water and Mother Earth with steadfast resilience. Seemingly opposite, the two unite in unconditional friendship, turning difference into mutual strength rather than a barrier. The routine tells Nishinami’s own story: members meeting, standing side by side through every challenge, and carrying the passionate spirit of the House of Waves out into a wider world.',
+      vi: 'Trong văn hoá Việt Nam, Hạc và Rùa là biểu tượng mang nhiều ý nghĩa khác nhau, trong đó có sự gắn kết bền chặt. Một bên là hạc - biểu tượng của yếu tố động, là cánh chim duyên dáng liệng giữa bầu trời rộng lớn, lướt theo ngọn gió mang theo khát vọng vươn xa. Một bên là rùa - biểu tượng của yếu tố tĩnh, là sinh vật của nước gần gũi với đất mẹ mang trong mình sự vững vàng, kiên định. Hai cá thể tưởng chừng trái ngược lại gắn kết với nhau bằng một tình bằng hữu vô điều kiện. Hạc và rùa không chỉ giúp nhau vượt qua khó khăn mà còn tạo nên một mối liên kết không thể tách rời - nơi sự khác biệt không phải rào cản, mà là sức mạnh tương trợ lẫn nhau để cùng nhau tiến bước. Bài diễn thể hiện câu chuyện của Nishinami, nơi các thành viên nhà Sóng đã gặp gỡ nhau và sát cánh bên nhau để vượt qua mọi khó khăn, thử thách, cùng cố gắng vươn xa mang tinh thần nhiệt huyết của nhà Sóng ra thế giới mới.'
     },
     link: 'https://www.youtube.com/watch?v=mbg4VDlXinY',
     performances: [
@@ -313,8 +313,8 @@ const RAW_REPERTOIRE = [
     fallbackImage: ASSETS.era.ishinLegacy,
     imgPos: 'center 70%',
     description: {
-      en: 'Licensed from sister team Bakankiheitai (Yamaguchi). First debuted at Thăng Long Imperial Citadel and earned Nishinami’s first award at Sakura Festival 2016; revived in 2025–2026 for our 10-year sister-team anniversary.',
-      vi: 'Bài diễn bản quyền từ đội kết nghĩa Bakankiheitai (Yamaguchi) từng mang về giải thưởng đầu tiên tại Lễ hội Hoa Anh Đào 2016 và được tái hiện đầy tự hào năm 2025–2026 kỷ niệm 10 năm kết nghĩa.'
+      en: 'Ishin no Kotodama is an anthem of yearning for freedom—of those who dare to dream and dare to act. The Restoration patriots of old lived with everything they had and left an indelible mark on history, echoing the lyric: “Let us make this colorless world brim with meaning.” The routine conveys a message of living wholeheartedly, creating purpose in life, and leaving behind a mark of one’s own.',
+      vi: 'Ishin no Kotodama là một khúc ca của khát vọng tự do, của những con người dám ước mơ và dám thực hiện. Những Duy Tân Chí Sĩ năm xưa đã sống hết mình và để lại dấu ấn không thể phai trong dòng chảy lịch sử – đúng như câu hát: “Ta phải làm cho thế giới vô vị này trở nên đầy ý vị”. Bài diễn gửi gắm thông điệp về khát vọng sống hết mình, tạo ý nghĩa cho đời và để lại dấu ấn của riêng mình.'
     },
     link: 'https://www.youtube.com/watch?v=JzFX2YRlGec',
     performances: [
@@ -511,8 +511,8 @@ const RAW_REPERTOIRE = [
     },
     image: ASSETS.era.yamatodamashii,
     description: {
-      en: 'A commanding, high-intensity routine licensed from sister team Bakankiheitai (music by Tagawa), performed across the 2020–2022 seasons including Vietnam Yosakoi Festival 2021 and reunited on stage with Bakankiheitai dancers in Hanoi.',
-      vi: 'Bài diễn bản quyền mang khí chất mạnh mẽ của đội chị em Bakankiheitai, gắn liền với giai đoạn 2020–2022 của Nishinami tại Lễ hội Yosakoi Việt Nam 2021 và các sân khấu giao lưu cùng thành viên Bakankiheitai.'
+      en: 'Yamato Damashii revives the heroic spirit of Japanese patriots and samurai deeply devoted to their nation’s destiny and driven to reform and uplift their homeland. The routine conveys unwavering willpower and determination in the face of hardship: no matter how turbulent the world or how thorny the road ahead, we press forward and hold fast to our spirit, worthy of the “Yamato ethos.”',
+      vi: 'Yamato Damashii tái hiện tinh thần hào hùng của những danh sĩ và samurai Nhật Bản, những con người luôn đau đáu với vận mệnh đất nước và khát vọng cải cách, đưa đất nước đi lên. Bài diễn truyền tải thông điệp về ý chí kiên cường và lòng quyết tâm trước mọi khó khăn, thử thách. Dù thế giới có biến động hay con đường phía trước có chông gai đến đâu, chúng ta vẫn phải tiến lên, và giữ vững tinh thần, để không thẹn với “khí phách Yamato”.'
     },
     link: 'https://www.youtube.com/watch?v=1tPsVgfNwu4',
     performances: [
@@ -641,8 +641,8 @@ const RAW_REPERTOIRE = [
     },
     image: ASSETS.era.genpei,
     description: {
-      en: 'Licensed from Sanuki Maibito (Kagawa Prefecture, Japan), dramatizing the epic Genpei Hanagatari (源平花語) floral chronicle with sweeping fan choreography at Vietnam Yosakoi Festival 2024 and Kanagawa Festival 2024.',
-      vi: 'Thuộc bản quyền đội Sanuki Maibito (tỉnh Kagawa, Nhật Bản), tái hiện khúc tráng ca Genpei Hanagatari (源平花語) hào hùng và bi tráng tại Liên hoan Yosakoi Việt Nam 2024 và Lễ hội Kanagawa 2024.'
+      en: 'Retells the Genpei War between the Taira and Minamoto clans, culminating in the naval Battle of Dan-no-ura where the Minamoto victory ushered in a new era of the samurai. Out of this historical conflict, the routine expresses a longing for a peaceful world—where only the sound of Naruko clappers echoes, never the gunfire of war.',
+      vi: 'Bài diễn kể lại cuộc chiến Genpei, cuộc chiến tranh giữa hai gia tộc Taira và Minamoto, kết thúc bằng trận hải chiến Dan-no-ura với thắng lợi dành cho gia tộc Minamoto, mở ra một thời đại mới của samurai. Từ cuộc chiến này, bài diễn thể hiện khát vọng về một thế giới hoà bình, nơi chỉ có tiếng Naruko vang lên chứ không phải tiếng súng đạn của chiến tranh.'
     },
     link: 'https://www.youtube.com/watch?v=k4g48C_7n10',
     performances: [
@@ -782,8 +782,8 @@ const RAW_REPERTOIRE = [
     },
     image: ASSETS.era.neverland,
     description: {
-      en: 'Original 2023 theatrical routine by Nishinami celebrating boundless youth, adventure, and radiant smiles on the Vietnam Yosakoi Festival 2023 main stage.',
-      vi: 'Bài diễn tự biên năm 2023 của Nishinami rực rỡ sắc màu cổ tích và năng lượng tuổi trẻ bùng nổ trên sân khấu Liên hoan Yosakoi Việt Nam 2023.'
+      en: 'Neverland is a fairy-tale realm where time seems to stand still, where children play freely and preserve their pure innocence away from daily worries. For Nishinami, the House of Waves is our own Neverland—where we can set aside adult burdens, shed the thorny armor of growing up, and return to being carefree kids united by our love for Yosakoi every time we meet. That is the very inspiration and meaning Nishi poured into creating Neverland.',
+      vi: 'Neverland là vùng đất thần tiên, nơi thời gian dường như ngừng trôi, nơi trẻ em được thoả sức vui đùa, giữ mãi sự hồn nhiên, ngây thơ của mình mà không cần phải lo nghĩ về những bộn bề của cuộc sống thường ngày. Với Nishinami, nhà Sóng chính là một Neverland của chúng mình, nơi chúng mình có thể gạt hết mọi gánh nặng của người lớn, cởi bỏ chiếc áo gai góc của sự trưởng thành, để trở lại thành những cô nhóc, cậu nhóc cùng chung niềm đam mê Yosakoi mỗi khi gặp nhau. Đó cũng chính là cảm hứng và ý nghĩa mà Nishi mong muốn thể hiện khi dựng lên bài diễn Neverland này.'
     },
     link: 'https://www.youtube.com/watch?v=2WSnTO5flUc',
     performances: [
@@ -920,8 +920,8 @@ const RAW_REPERTOIRE = [
     },
     image: ASSETS.era.hitotsu,
     description: {
-      en: 'Licensed from WAN! Yosakoi and performed at Hanoi Cherry Blossom Festival (Sakura Matsuri) 2019, embodying solidarity as dozens of dancers move and strike naruko as a single pulse.',
-      vi: 'Bài diễn bản quyền từ đội WAN! Yosakoi ghi dấu ấn rực rỡ tại Lễ hội Hoa Anh Đào Hà Nội 2019, thể hiện tinh thần gắn kết khi hàng chục vũ công cùng gõ nhịp Naruko hòa làm một.'
+      en: 'Hitotsu begins with a story of young romance where two people find each other through Yosakoi, before expanding into a celebration of friendship and camaraderie among teammates united side by side through the dance. Even as each person walks a different path in life with their own choices and reflections, affection for one’s teammates remains an enduring thread transcending distance and time.',
+      vi: 'Hitotsu bắt đầu từ câu chuyện tình yêu đôi lứa, nơi hai người tìm thấy nhau nhờ Yosakoi. Để từ đó, bài diễn mở rộng thành câu chuyện về tình bạn, tình đồng đội nhờ Yosakoi mà gặp được nhau, sát cánh bên nhau. Dù mỗi người có thể đi trên những con đường khác nhau, mang theo những tâm tư và lựa chọn riêng, tình cảm dành cho những người đồng đội vẫn luôn là sợi dây gắn kết vượt qua mọi khoảng cách về không gian và thời gian.'
     },
     link: 'https://www.youtube.com/watch?v=8MTtPXcMskw',
     performances: [
@@ -1006,8 +1006,8 @@ const RAW_REPERTOIRE = [
     },
     image: ASSETS.era.the_dream,
     description: {
-      en: 'Licensed from Yubukai (勇舞会), this dynamic 2018 showcase fuses modern theatrical flair and sharp synchronized formations under the banner “THE DREAM — Matenrou”.',
-      vi: 'Bài diễn bản quyền từ đội Yubukai (勇舞会) trong mùa lễ hội 2018, mang phong cách hiện đại, đội hình biến hóa sắc nét cùng khát vọng vươn cao không ngừng của đại gia đình nhà Sóng.'
+      en: 'Titled in full Irodori Runway – The Dream Matenrou and licensed from Saitama-based team Yubukai (Yuumaikai), this routine carries a message of dreams and aspiration toward a bright future where everyone can hold their head high and walk confidently along their chosen path. It also marked a transformative milestone for Nishinami—our first time exploring a new theatrical style with distinct male and female performance roles.',
+      vi: 'Bài diễn có tên đầy đủ là Irodori Runway - The Dream Mantenrou, với bản quyền thuộc đội Yuumaika ở tỉnh Saitama. Bài diễn mang thông điệp về ước mơ và khát vọng về một tương lai tươi sáng, nơi mỗi người trong chúng ta có thể tự tin ngẩng cao đầu, vững bước trên con đường mình đã chọn. Bài diễn cũng đánh dấu một bước chuyển mình của Nishinami, khi lần đầu trải nghiệm một phong cách biểu diễn mới và có sự phân vai trò nam nữ.'
     },
     link: 'https://www.youtube.com/watch?v=tdmhO7bd7qk',
     performances: [
@@ -1090,8 +1090,8 @@ const RAW_REPERTOIRE = [
     },
     image: ASSETS.era.shunpuu,
     description: {
-      en: 'Licensed from sister team Bakankiheitai — Shunpuu no Todoroki (瞬風の轟) was performed by Nishinami during the 2017 season, pairing surging rhythms with fierce, gale-force Yosakoi energy.',
-      vi: 'Bài diễn bản quyền từ đội kết nghĩa Bakankiheitai — Shunpuu no Todoroki (瞬風の轟) được Nishinami trình diễn trong mùa lễ hội 2017 với nhịp phách dồn dập và khí thế mạnh mẽ như ngọn gió lốc.'
+      en: 'Licensed from Bakankiheitai, Shunpuu no Todoroki bears the signature style of the team—uniting the fierce strength of the samurai with the captivating grace of the geisha in Japanese culture.',
+      vi: 'Là bài diễn thuộc bản quyền của Bakankiheitai, Shunpuu no Todoroki mang đậm phong cách của đội, vừa có sự mạnh mẽ của các samurai, vừa có nét kiều diễm của các geisha trong văn hoá Nhật Bản.'
     },
     link: 'https://www.youtube.com/watch?v=4Zdbf66NWp0',
     performances: [
@@ -1160,8 +1160,8 @@ const RAW_REPERTOIRE = [
     },
     image: ASSETS.era.bakan_no_kodou,
     description: {
-      en: 'Licensed from Bakankiheitai for Nishinami’s 2015 season, featuring resounding taiko percussion and bold martial Yosakoi stances celebrating Shimonoseki (Bakan) and our enduring sister-team bond.',
-      vi: 'Bài diễn bản quyền từ đội kết nghĩa Bakankiheitai năm 2015 với tiếng trống hào sảng và thế đứng mạnh mẽ tôn vinh vùng đất Shimonoseki (Bakan), mở đầu cho chặng đường gắn kết giữa hai đội.'
+      en: 'Carrying the spirit of Takasugi Shinsaku through the verse “Sanzen sekai no karasu wo koroshi” alongside Shimonoseki’s signature Heike Odori folk dance, Bakan no Kodou blends the unyielding valor of samurai, the supple grace of geisha, and the festive joy of Heike Odori. Above all, it marks the official milestone of the enduring sister-team bond between Nishinami and Bakankiheitai.',
+      vi: 'Bài diễn mang tinh thần của Takasugi Shinsaku với câu vè “Sanzen sekai no karasu wo koroshi” và điệu múa Heike Odori đặc trưng của vùng đất Shimonoseki. Bài diễn là sự kết hợp độc đáo giữa khí phách mạnh mẽ, kiên cường của những samurai, nét duyên dáng, uyển chuyển của các geisha và không khí tươi vui, rộn ràng của điệu múa Heike Odori. Đặc biệt, Bakan no Kodou là cột mốc chính thức của tình chị em kết nghĩa bền chặt giữa Nishinami và các bác Bakankiheitai.'
     },
     link: 'https://www.youtube.com/watch?v=Bkmn1AxVVyo',
     performances: [
@@ -1234,8 +1234,8 @@ const RAW_REPERTOIRE = [
     thumbs: ASSETS.era.otokonaraThumbs,
     imgPos: 'center 42%',
     description: {
-      en: 'The classic Yosakoi ensemble routine (Sō-odori) Otokonara (男なら) from Nishinami’s 2014 season—cherished memories of early-generation members performing in the team’s signature blue-and-white Chu Văn An pomelo-crest costumes.',
-      vi: 'Bài nhảy tập thể (Sō-odori) Otokonara (男なら) gắn liền với mùa hoạt động năm 2014—lưu giữ kỷ niệm của những thế hệ đầu tiên nhà Sóng trong tà áo xanh trắng mang họa tiết hoa và lá bưởi Chu Văn An.'
+      en: 'Nishinami Yosakoi’s very first official routine, licensed from Bakankiheitai, conveying a message of willpower, courage, and resilient determination. Otokonara also marked the House of Waves’ first appearance on a major stage at Sakura Matsuri 2014 and sparked the fateful bond between Nishinami and Bakankiheitai.',
+      vi: 'Là bài diễn chính thức đầu tiên của Nishinami Yosakoi với bản quyền thuộc về đội Bakankiheitai, mang thông điệp về ý chí, bản lĩnh và tinh thần kiên cường của một người đàn ông. Bài diễn cũng đánh dấu cột mốc lần đầu tiên đứng trên sân khấu lớn tại Lễ hội Sakura Matsuri 2014 của nhà Sóng và là điểm khởi đầu của mối lương duyên với Bakankiheitai.'
     },
     link: 'https://www.youtube.com/watch?v=SBTtiyldJXc',
     performances: [
